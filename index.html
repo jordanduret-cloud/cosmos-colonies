@@ -910,9 +910,15 @@ h2.v3h{margin:0;font-family:var(--disp);font-weight:800;font-size:28px;letter-sp
 .calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}.cd{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:10px;color:#9fb3cc}
 .cd b{font-size:12px;color:#e6f0ff}.cd small{font-size:8.5px}.cd.bg{border-color:rgba(255,182,72,.5)}.cd.got{background:rgba(143,224,138,.15);border-color:#8fe08a}.cd.got b::after{content:' ✓';color:#8fe08a}.cd.td{box-shadow:0 0 0 2px #ffb648}
 .calf{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-#tut{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:150;padding:0 max(12px,env(safe-area-inset-left,0px));pointer-events:none}
+#tut{position:fixed;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:150;padding:0 max(12px,env(safe-area-inset-left,0px));pointer-events:none}
 .tutin{pointer-events:auto;max-width:440px;margin:0 auto;padding:12px 14px;background:linear-gradient(160deg,rgba(20,34,62,.97),rgba(8,14,28,.97));border:1px solid #46e1ff;box-shadow:0 0 24px rgba(70,225,255,.35);display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
 .tutin p{margin:0;font-size:13px;line-height:1.45;color:#e6f0ff}.tutin>div{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;margin-top:6px}.tuta{font-style:normal;color:#46e1ff;font-size:18px}
+
+#tuthole{position:fixed;z-index:149;pointer-events:none;border:2px solid #46e1ff;border-radius:8px;box-shadow:0 0 0 200vmax rgba(2,5,12,.72),0 0 18px #46e1ff;transition:all .25s;animation:tutp 1.4s ease-in-out infinite}
+#tuthole.full{inset:0;border:0;border-radius:0;box-shadow:none;background:rgba(2,5,12,.72);animation:none}
+@keyframes tutp{50%{box-shadow:0 0 0 200vmax rgba(2,5,12,.72),0 0 30px 4px #46e1ff}}
+#tut.top{bottom:auto;top:calc(70px + env(safe-area-inset-top,0px))}#tut.mid{bottom:auto;top:50%;transform:translateY(-50%)}
+.tutin small{display:block;font-size:10px;letter-spacing:.12em;color:#46e1ff;margin-bottom:2px}
 </style>
 
 <canvas id="gl"></canvas>
@@ -1626,13 +1632,21 @@ function shopTab(){shopInit();
  if(packTab==='ct')return `<div class="panel"><b>Contrat de mercenaires</b><p class="mut">Des mercenaires rejoignent ton prochain assaut contre un gardien : ses dégâts sont doublés. Jusqu’à 3 contrats d’avance (${S.ctr||0}/3).</p><button class="btn" data-act="ctbuy" ${S.shards<60||S.ctr>=3?'disabled':''}>60 ${SHD}</button></div>`;
  return null}
 const tutBox=(txt,btn)=>`<div class="tutin"><i class="tuta" aria-hidden="true">✦</i><p>${txt}</p><div>${btn?`<button class="btn" data-act="tutnext">${btn}</button>`:''}<button class="btn ghost" data-act="tutskip">${btn==='Terminer'?'Fermer':'Passer le tutoriel'}</button></div></div>`;
-const TUT=[['Bienvenue, commandant ! Ta mission : bâtir des colonies sur les mondes du système solaire. Je te montre l’essentiel en quelques étapes.','Suivant'],
- ['Touche une parcelle libre de la colonie Terre et construis un extracteur.',null,()=>colOf('terre').some(c=>c&&c.t!=='qg')],
- ['Les extracteurs produisent en continu, même quand le jeu est fermé. Tes stocks sont affichés sur le côté gauche.','Suivant'],
- ['Améliore le centre de commandement : son niveau fixe le niveau maximum de tous les autres bâtiments.',null,()=>{const q=colOf('terre')[QG];return q&&(q.l>=1||q.end)}],
- ['Ouvre l’onglet Boutique et récupère ton pack gratuit : il contient des personnages.',null,()=>S.pk1],
- ['Affecte un personnage à un poste d’équipage sur ta colonie : son bonus s’applique tout de suite. Trois personnages du même peuple au même endroit activent un lien de peuple.',null,()=>Object.values(S.slots).some(a=>a&&a.some(Boolean))],
- ['Dernière étape : pour atteindre la Lune, améliore les pièces du vaisseau dans l’Atelier, puis lance le voyage depuis la carte Système. Récupère aussi chaque jour ta récompense dans le calendrier de la Boutique. Bon vent !','Terminer']];
+const tgtCol=()=>{if(view!=='col')return '[data-v="col"]';if(sel!=='terre'){sel='terre';plot=0;render()}return null};
+const TUT=[
+ {t:'Bienvenue, commandant ! Ta mission : bâtir des colonies sur les mondes du système solaire. Je vais te guider pas à pas : fais simplement ce que je te montre.',b:'C’est parti'},
+ {t:'Construis ton premier extracteur : touche le bouton « Construire » en surbrillance.',done:()=>colOf('terre').some(c=>c&&c.t!=='qg'),
+  tg:()=>{const c=tgtCol();if(c)return c;if(colOf('terre')[plot]){const f=colOf('terre').findIndex(x=>!x);if(f>=0){plot=f;picker=null;render()}}return '[data-act^="build:ext"]:not([data-block])'}},
+ {t:'Bravo ! Les extracteurs produisent en continu, même quand le jeu est fermé. Tes stocks s’affichent sur le côté gauche de l’écran.',b:'Suivant'},
+ {t:'Le centre de commandement fixe le niveau maximum de tous tes bâtiments. Lance son amélioration avec le bouton en surbrillance.',done:()=>{const q=colOf('terre')[QG];return q&&(q.end||q.l>(S.tutQ??q.l))},
+  start:()=>{S.tutQ=colOf('terre')[QG].l},tg:()=>{const c=tgtCol();if(c)return c;if(plot!==QG){plot=QG;picker=null;render()}return '[data-act="upg"]'}},
+ {t:'Tes personnages donnent des bonus. Touche un poste d’équipage libre de la colonie, puis choisis un personnage dans la liste.',done:()=>Object.values(S.slots).some(a=>a&&a.some(Boolean)),skip:()=>!Object.keys(S.crew).length,
+  tg:()=>{const c=tgtCol();if(c)return c;if(picker&&picker.w==='terre')return '[data-act^="assign:"]';return '[data-act^="slot:terre:"]'}},
+ {t:'Parfait ! Trois personnages du même peuple au même endroit activent un lien de peuple. Pour atteindre la Lune, améliore les pièces du vaisseau dans l’Atelier, puis lance le voyage depuis la carte Système. Pense aussi à récupérer chaque jour ta récompense dans le calendrier de la Boutique. Bon vent !',b:'Terminer'}];
+let tutKey='',tutEl=null;
+function tutHole(r){let h=$('#tuthole');if(!h){h=document.createElement('div');h.id='tuthole';document.body.appendChild(h)}
+ if(!r){h.className='full';h.removeAttribute('style');h.hidden=false;return}h.className='';h.hidden=false;const m=6;Object.assign(h.style,{left:(r.left-m)+'px',top:(r.top-m)+'px',width:(r.width+2*m)+'px',height:(r.height+2*m)+'px'})}
+function tutOff(){const h=$('#tuthole');if(h)h.hidden=true;tutEl=null}
 const UNL=[['ops',()=>S.unlocked>=3,'Nouveau : opérations militaires','Sur chaque colonie, envoie tes troupes en expédition pour rapporter or, ressources et éclats. Choisis un commandant parmi tes personnages.'],
  ['gard',()=>S.unlocked>=4,'Nouveau : gardiens','Chaque monde est protégé par un gardien très résistant. Il faudra une dizaine d’assauts bien préparés pour le vaincre : la victoire rapporte un trophée et une grosse récompense.'],
  ['lab',()=>qgL('terre')>=3,'Nouveau : recherche','Le laboratoire est accessible depuis la colonie : chaque recherche améliore durablement la production, l’armée ou les coûts.']];
@@ -1644,11 +1658,26 @@ function saveBox(mode){save();let el=$('#psd');if(!el){el=document.createElement
  const code=mode==='exp'?'CC1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S)))):'';
  el.innerHTML=mode==='exp'?`<div class="calin psdin"><div class="calh"><small>SAUVEGARDE</small><b>Exporter ma partie</b></div><p class="mut">Copie ce code et garde-le en lieu sûr (notes, message à toi-même). Il permet de retrouver ta partie sur n’importe quel téléphone avec « Importer ».</p><textarea id="svc" readonly rows="5">${code}</textarea><button class="btn big" data-act="svcopy">Copier le code</button><button class="btn ghost" data-act="psdclose">Fermer</button></div>`
  :`<div class="calin psdin"><div class="calh"><small>SAUVEGARDE</small><b>Importer une partie</b></div><p class="mut">Colle ici un code de sauvegarde. <b>Attention :</b> la partie actuelle de ce téléphone sera remplacée.</p><textarea id="svi" rows="5" placeholder="CC1:…"></textarea><p class="mut" id="sverr"></p><button class="btn big" data-act="svimp">Remplacer ma partie par celle-ci</button><button class="btn ghost" data-act="psdclose">Annuler</button></div>`;el.hidden=false}
-function tutTick(){if(!S.pseudo){if(!$('#psd')||$('#psd').hidden)pseudoShow();return}if(S.tut===undefined)S.tut=(S.unlocked>1||colOf('terre').filter(Boolean).length>2)?99:0;S.seen=S.seen||{};
+function tutTick(){if(!S.pseudo){tutOff();if(!$('#psd')||$('#psd').hidden)pseudoShow();return}if(S.tut===undefined)S.tut=(S.unlocked>1||colOf('terre').filter(Boolean).length>2)?99:0;S.seen=S.seen||{};
  let el=$('#tut');if(!el){el=document.createElement('div');el.id='tut';document.body.appendChild(el)}
- if(S.tut<TUT.length){const T=TUT[S.tut];if(T[2]&&T[2]()){S.tut++;save();return tutTick()}el.innerHTML=tutBox(T[0],T[1]);el.hidden=false;return}
- const u=UNL.find(x=>!S.seen[x[0]]&&x[1]());if(u){el.innerHTML=`<div class="tutin"><i class="tuta" aria-hidden="true">✦</i><p><b>${u[2]}</b><br>${u[3]}</p><div><button class="btn" data-act="tutseen:${u[0]}">Compris</button></div></div>`;el.hidden=false;return}
- el.hidden=true;if(calState().can&&S.calSeen!==dayKey()){S.calSeen=dayKey();save();calShow()}}
+ const blk=!$('#ov').hidden||(document.querySelector('#psd')&&!$('#psd').hidden)||(document.querySelector('#viewer')&&!$('#viewer').hidden);
+ if(S.tut<TUT.length){if(blk){el.hidden=true;tutOff();return}const T=TUT[S.tut];
+  if((T.done&&T.done())||(T.skip&&T.skip())){S.tut++;tutKey='';save();return tutTick()}
+  const sel2=T.tg?T.tg():null,nav=sel2==='[data-v="col"]';const k=S.tut+'|'+nav;if(tutKey!==k){if(!tutKey.startsWith(S.tut+'|')&&T.start)T.start();tutKey=k;el.innerHTML=`<div class="tutin"><i class="tuta" aria-hidden="true">✦</i><p><small>ÉTAPE ${S.tut+1} / ${TUT.length}</small>${nav?'Ouvre d’abord l’onglet <b>Colonie</b> en surbrillance, en bas de l’écran.':T.t}</p><div>${T.b?`<button class="btn" data-act="tutnext">${T.b}</button>`:''}<button class="btn ghost" data-act="tutskip">${T.b==='Terminer'?'Fermer':'Passer le tutoriel'}</button></div></div>`}
+  el.hidden=false;
+  if(!T.tg){tutEl=null;tutHole(null);el.className='mid';return}
+  const t=sel2&&document.querySelector(sel2);
+  if(t&&t!==tutEl){tutEl=t;t.scrollIntoView({block:'center',behavior:'smooth'})}
+  if(!t)tutEl=null;tutPos();return}
+ tutOff();el.className='';
+ const u=UNL.find(x=>!S.seen[x[0]]&&x[1]());if(u&&!blk){el.innerHTML=`<div class="tutin"><i class="tuta" aria-hidden="true">✦</i><p><b>${u[2]}</b><br>${u[3]}</p><div><button class="btn" data-act="tutseen:${u[0]}">Compris</button></div></div>`;el.hidden=false;return}
+ el.hidden=true;if(!blk&&calState().can&&S.calSeen!==dayKey()){S.calSeen=dayKey();save();calShow()}}
+function tutPos(){const el=$('#tut');if(!el||S.tut>=TUT.length)return;if(!tutEl||!document.body.contains(tutEl)){tutHole(null);el.className='mid';return}
+ const r=tutEl.getBoundingClientRect();tutHole(r);el.className=r.top+r.height/2>innerHeight*.5?'top':''}
+const tutActive=()=>S&&S.pseudo&&S.tut<TUT.length&&$('#tut')&&!$('#tut').hidden;
+['pointerdown','click','touchstart'].forEach(ev=>document.addEventListener(ev,e=>{if(!tutActive())return;const b=$('#tut');if(b.contains(e.target))return;
+ const T=TUT[S.tut];if(T.b){e.stopPropagation();e.preventDefault();return}if(tutEl&&tutEl.contains(e.target))return;e.stopPropagation();e.preventDefault()},{capture:true,passive:false}));
+setInterval(()=>{try{if(S.pseudo&&S.tut<TUT.length)tutTick();else tutPos()}catch(e){}},350);
 setTimeout(()=>{try{tutTick()}catch(e){}},1500);
 
 /* ===== cartes : peuples, collections, talents de commandant, métiers, monde de prédilection, éveil ===== */
@@ -1943,8 +1972,8 @@ document.addEventListener('click',e=>{
  else if(a==='calopen'){calShow();return}
  else if(a==='calclose'){$('#cal').hidden=true;return}
  else if(a==='calclaim'){calClaim();return}
- else if(a==='tutnext'){S.tut++;save();tutTick();return}
- else if(a==='tutskip'){S.tut=99;save();tutTick();return}
+ else if(a==='tutnext'){S.tut++;tutKey='';save();tutTick();return}
+ else if(a==='tutskip'){S.tut=99;tutKey='';save();tutOff();tutTick();return}
  else if(a==='tutseen'){S.seen[x]=1;save();tutTick();return}
  else if(a==='sbuy'){shopInit();const c=CH[x],pr=c&&OPRICE[c.rar];if(c&&S.shop.offers.includes(x)&&!S.shop.bought.includes(x)&&S.shards>=pr&&lvlOf(x)<10){S.shards-=pr;S.crew[x]=(S.crew[x]||0)+1;S.shop.bought.push(x);toast(`${c.n} rejoint ton équipage`)}}
  else if(a==='fbuy'){shopInit();const c=CH[x],pe=c&&pplOf(c),pr=c&&FCOST[c.rar];if(c&&(S.frag[pe]||0)>=pr&&lvlOf(x)<10){S.frag[pe]-=pr;const nw=!S.crew[x];S.crew[x]=(S.crew[x]||0)+1;toast(nw?`${c.n} rejoint ton équipage`:`${c.n} gagne une copie (niveau ${lvlOf(x)})`)}}
