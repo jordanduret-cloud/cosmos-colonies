@@ -903,6 +903,7 @@ h2.v3h{margin:0;font-family:var(--disp);font-weight:800;font-size:28px;letter-sp
 .dqbox{margin:10px 0;padding:8px 10px;border:1px solid rgba(255,182,72,.3);background:rgba(255,182,72,.06)}.dqbox>b{font-size:12px;letter-spacing:.08em;color:#ffd28a}
 .dqr{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:4px 0;color:#cfe0f5}.dqr em{font-style:normal;color:#9fb3cc}.dqr.ok{color:#8fe08a}
 .lockp b{color:#9fb3cc}.lockp{opacity:.85}.ctok{display:block;margin:6px 0;font-size:12px;color:#ffd28a}
+#psd{position:fixed;inset:0;z-index:190;background:rgba(4,8,18,.94);display:flex;align-items:center;justify-content:center;padding:16px}.psdin{display:grid;gap:10px}.psdin input{background:#0a1222;color:#e6f0ff;border:1px solid #46e1ff;padding:12px;font:16px inherit;font-size:16px}
 #cal{position:fixed;inset:0;z-index:180;background:rgba(4,8,18,.9);display:flex;align-items:center;justify-content:center;padding:16px}
 .calin{width:100%;max-width:420px;max-height:92vh;overflow:auto;padding:14px;background:linear-gradient(180deg,#121c33,#0a1222);border:1px solid rgba(255,182,72,.4)}
 .calh small{display:block;font-size:10px;letter-spacing:.14em;color:#ffb648}.calh b{font-size:18px;color:#fff;text-transform:capitalize}
@@ -1561,7 +1562,7 @@ function vPacks(){
  <div class="shbox">${SHD}<div><b>Éclats stellaires : <span data-shards></span></b><span class="mut">Rares : +1 par niveau du centre de commandement, +3 par niveau de pièce de vaisseau, +2 par recherche, +30 par nouveau monde, +2 par carte en trop au niveau 10. L’or vient des comptoirs et de chaque nouveau monde (+500).</span></div></div>`;
  return h}
 function vOpts(){
- let h=head('Stocks','Ressources et armée')+`<div class="panel"><div class="ph"><b class="bt"><img class="bimg" src="${RI('or-pile')}" alt="">Or</b><span class="lvb">${fmt(S.gold)}</span></div><p class="mut">Produit par les comptoirs commerciaux. Sert aux packs élite, aux pièces du vaisseau et à terminer un chantier tout de suite.</p></div>`+`<div class="panel"><div class="ph"><b>Armée</b><span class="lvb">Puissance ${fmt(power())}</span></div><p class="mut">${armyTxt()}</p><h4 class="th4">Troupes de base</h4><div class="tgrid">${troopCard('soldat')}${troopCard('drone')}</div></div>`;
+ let h=head('Stocks','Ressources et armée')+`<div class="panel"><div class="ph"><b>Commandant ${S.pseudo||'—'}</b><button class="btn ghost" data-act="psdedit">Changer de pseudo</button></div></div>`+`<div class="panel"><div class="ph"><b class="bt"><img class="bimg" src="${RI('or-pile')}" alt="">Or</b><span class="lvb">${fmt(S.gold)}</span></div><p class="mut">Produit par les comptoirs commerciaux. Sert aux packs élite, aux pièces du vaisseau et à terminer un chantier tout de suite.</p></div>`+`<div class="panel"><div class="ph"><b>Armée</b><span class="lvb">Puissance ${fmt(power())}</span></div><p class="mut">${armyTxt()}</p><h4 class="th4">Troupes de base</h4><div class="tgrid">${troopCard('soldat')}${troopCard('drone')}</div></div>`;
  BODIES.forEach((b,i)=>{h+=`<h3>${b.name}</h3>`;
   if(i>=S.unlocked){h+=`<p class="mut">Monde non atteint.</p>`;return}
   h+=`<div class="resline">${b.res.map(id=>`<div class="rchip"><b><img class="ric" src="${RI(id)}" alt="">${RES[id].n}</b><span class="stock" data-res="${id}"></span><span class="mut" data-rate="${id}"></span></div>`).join('')}</div><div class="tgrid">${troopCard('u_'+b.id,b.id)}</div>`});
@@ -1635,7 +1636,11 @@ const TUT=[['Bienvenue, commandant ! Ta mission : bâtir des colonies sur les mo
 const UNL=[['ops',()=>S.unlocked>=3,'Nouveau : opérations militaires','Sur chaque colonie, envoie tes troupes en expédition pour rapporter or, ressources et éclats. Choisis un commandant parmi tes personnages.'],
  ['gard',()=>S.unlocked>=4,'Nouveau : gardiens','Chaque monde est protégé par un gardien très résistant. Il faudra une dizaine d’assauts bien préparés pour le vaincre : la victoire rapporte un trophée et une grosse récompense.'],
  ['lab',()=>qgL('terre')>=3,'Nouveau : recherche','Le laboratoire est accessible depuis la colonie : chaque recherche améliore durablement la production, l’armée ou les coûts.']];
-function tutTick(){if(S.tut===undefined)S.tut=(S.unlocked>1||colOf('terre').filter(Boolean).length>2)?99:0;S.seen=S.seen||{};
+function pseudoShow(re){let el=$('#psd');if(!el){el=document.createElement('div');el.id='psd';document.body.appendChild(el)}
+ el.innerHTML=`<form class="calin psdin" id="psdf"><div class="calh"><small>${re?'PROFIL':'BIENVENUE À BORD'}</small><b>${re?'Changer de pseudo':'Comment t’appelles-tu, commandant ?'}</b></div><p class="mut">Ton pseudo sert à t’identifier dans le jeu${re?'':', et un Pack Nova de bienvenue t’attend juste après'}.</p><input id="psdi" maxlength="20" autocomplete="nickname" placeholder="Ton pseudo" value="${re&&S.pseudo?S.pseudo.replace(/"/g,''):''}" aria-label="Pseudo"><button class="btn big" type="submit">${re?'Enregistrer':'Commencer'}</button>${re?'<button class="btn ghost" type="button" data-act="psdclose">Annuler</button>':''}</form>`;el.hidden=false;
+ $('#psdf').onsubmit=e=>{e.preventDefault();const v=$('#psdi').value.trim().replace(/[<>&"]/g,'').slice(0,20);if(v.length<2){$('#psdi').focus();return}S.pseudo=v;el.hidden=true;
+  if(!S.welcome){S.welcome=1;save();openPack('nova',1);toast(`Bienvenue, commandant ${v} ! Voici ton Pack Nova offert.`)}else{save();render()}};setTimeout(()=>{const i=$('#psdi');if(i)i.focus()},50)}
+function tutTick(){if(!S.pseudo){if(!$('#psd')||$('#psd').hidden)pseudoShow();return}if(S.tut===undefined)S.tut=(S.unlocked>1||colOf('terre').filter(Boolean).length>2)?99:0;S.seen=S.seen||{};
  let el=$('#tut');if(!el){el=document.createElement('div');el.id='tut';document.body.appendChild(el)}
  if(S.tut<TUT.length){const T=TUT[S.tut];if(T[2]&&T[2]()){S.tut++;save();return tutTick()}el.innerHTML=tutBox(T[0],T[1]);el.hidden=false;return}
  const u=UNL.find(x=>!S.seen[x[0]]&&x[1]());if(u){el.innerHTML=`<div class="tutin"><i class="tuta" aria-hidden="true">✦</i><p><b>${u[2]}</b><br>${u[3]}</p><div><button class="btn" data-act="tutseen:${u[0]}">Compris</button></div></div>`;el.hidden=false;return}
@@ -1763,7 +1768,7 @@ function render(){collCheck();shopInit();
  if(view!=='dev'&&BODIES.findIndex(b=>b.id===shipSel)>=S.unlocked)shipSel='terre';
  if(view==='ship'||view==='dev')mountShip();
  if(view==='dev'){try{syncShip()}catch(e){}}
- {const T={sys:['CARTE STELLAIRE','SYSTÈME'],col:['CMDT · COLONIE',`COLONIE ${BY[sel].name.toUpperCase()}`],ship:[`CHANTIER ORBITAL · ${BY[shipSel].name.toUpperCase()}`,'ATELIER'],dev:['OUTILS','DÉVELOPPEMENT'],crew:['REGISTRE DE BORD','ÉQUIPAGE'],packs:['COMPTOIR','BOUTIQUE'],opts:['INVENTAIRE','STOCKS'],lab:['LABORATOIRE','RECHERCHE']}[view]||['COSMOS','COLONIES'];$('#hudK').textContent=T[0];$('#hudT').textContent=T[1]}
+ {const T={sys:['CARTE STELLAIRE','SYSTÈME'],col:[S.pseudo?`CMDT ${S.pseudo.toUpperCase()} · COLONIE`:'CMDT · COLONIE',`COLONIE ${BY[sel].name.toUpperCase()}`],ship:[`CHANTIER ORBITAL · ${BY[shipSel].name.toUpperCase()}`,'ATELIER'],dev:['OUTILS','DÉVELOPPEMENT'],crew:['REGISTRE DE BORD','ÉQUIPAGE'],packs:['COMPTOIR','BOUTIQUE'],opts:['INVENTAIRE','STOCKS'],lab:['LABORATOIRE','RECHERCHE']}[view]||['COSMOS','COLONIES'];$('#hudK').textContent=T[0];$('#hudT').textContent=T[1]}
  S.mast=S.mast||{};for(let k=0;k<S.unlocked;k++){const b=BODIES[k];if(!S.mast[b.id]&&mastered(b.id)){S.mast[b.id]=1;S.shards+=150;S.gold+=5000;save();setTimeout(()=>toast(`${b.name} maîtrisée ! Production ×1,5 sur ce monde, +5 % partout · +150 éclats · +5 000 or`),300)}}
  try{BODIES.forEach((b,k)=>{const o=byId[b.id];if(!o||!o.lab)return;const t=k<S.unlocked?mxTag(b.id):'',x=t?`${t} ${b.name}`:b.name;if(o.lab.textContent!==x)o.lab.textContent=x;o.lab.classList.toggle('mx',!!t)})}catch(e){}
  document.body.classList.toggle('railoff',!S.rail);
@@ -1925,6 +1930,8 @@ document.addEventListener('click',e=>{
  else if(a==='devship'){devShip=x;shipSel=x;render();return}
  else if(a==='devpk'){devPack(el.dataset.act.slice(6));return}
  else if(a==='altt'){S.alt=S.alt||{};S.alt[x]=S.alt[x]?0:1;save();if($('#viewer')&&!$('#viewer').hidden)$('#vinfo').innerHTML=vInfo(x);render();return}
+ else if(a==='psdedit'){pseudoShow(1);return}
+ else if(a==='psdclose'){$('#psd').hidden=true;return}
  else if(a==='calopen'){calShow();return}
  else if(a==='calclose'){$('#cal').hidden=true;return}
  else if(a==='calclaim'){calClaim();return}
