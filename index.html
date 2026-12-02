@@ -1651,7 +1651,13 @@ const TUT=[
   start:()=>{const q=colOf('terre')[QG];S.tutQ=q.l;S.tutE=!!q.end},tg:()=>{const c=tgtCol();if(c)return c;if(plot!==QG){plot=QG;picker=null;render()}return '[data-act="upg"]'}},
  {t:'Tes personnages donnent des bonus. Touche un poste d’équipage libre de la colonie, puis choisis un personnage dans la liste.',start:()=>{S.tutA=Object.values(S.slots).flat().filter(Boolean).length},done:()=>Object.values(S.slots).flat().filter(Boolean).length>(S.tutA??99),can:()=>Object.keys(S.crew).length>Object.values(S.slots).flat().filter(Boolean).length&&slotsOf('terre').some(x=>!x),
   tg:()=>{const c=tgtCol();if(c)return c;if(picker&&picker.w==='terre')return '[data-act^="assign:"]';return '[data-act^="slot:terre:"]'}},
- {t:'Parfait ! Trois personnages du même peuple au même endroit activent un lien de peuple. Pour atteindre la Lune, améliore les pièces du vaisseau dans l’Atelier, puis lance le voyage depuis la carte Système. Pense aussi à récupérer chaque jour ta récompense dans le calendrier de la Boutique. Bon vent !',b:'Terminer'}];
+ {t:'<b>Système</b> : la carte du système solaire. Tu y vois tes mondes, tu lances les voyages vers de nouveaux mondes et tu affrontes leurs gardiens.',b:'Suivant',tg:()=>'nav [data-v="sys"]'},
+ {t:'<b>Colonie</b> : là où tu construis et améliores tes bâtiments, places ton équipage, fais tes recherches et envoies tes troupes en opération.',b:'Suivant',tg:()=>'nav [data-v="col"]'},
+ {t:'<b>Atelier</b> : améliore les pièces de ton vaisseau. Quand il est prêt, il peut partir vers le monde suivant.',b:'Suivant',tg:()=>'nav [data-v="ship"]'},
+ {t:'<b>Équipage</b> : ta collection de personnages. Les doublons les font monter de niveau, et trois personnages d’un même peuple réunis activent un lien.',b:'Suivant',tg:()=>'nav [data-v="crew"]'},
+ {t:'<b>Boutique</b> : ouvre des packs de personnages, récupère ta récompense quotidienne dans le calendrier, échange tes ressources et achète des accélérateurs.',b:'Suivant',tg:()=>'nav [data-v="packs"]'},
+ {t:'<b>Stocks et options</b> : tes ressources, ton armée, ton pseudo, la sauvegarde de ta partie et le bouton pour revoir ce tutoriel.',b:'Suivant',tg:()=>'#gear'},
+ {t:'Parfait, tu connais l’essentiel ! Prochain objectif : améliorer ton vaisseau dans l’Atelier pour rejoindre la Lune. Bon vent, commandant !',b:'Terminer'}];
 let tutKey='',tutEl=null,tutMiss=0,tutSt=-1;
 function tutHole(r){let h=$('#tuthole');if(!h){h=document.createElement('div');h.id='tuthole';document.body.appendChild(h)}
  if(!r){h.className='full';h.removeAttribute('style');h.hidden=false;return}h.className='';h.hidden=false;const m=6;Object.assign(h.style,{left:(r.left-m)+'px',top:(r.top-m)+'px',width:(r.width+2*m)+'px',height:(r.height+2*m)+'px'})}
@@ -2012,7 +2018,7 @@ document.addEventListener('click',e=>{
  else if(a==='devimg'){const c=ALLC().find(k=>k.id===x);if(!c||!c.art)return;let L=$('#devlb');if(!L){L=document.createElement('div');L.id='devlb';L.onclick=()=>L.hidden=true;document.body.appendChild(L)}L.innerHTML=`<img src="${fullOf(c)}" onerror="this.onerror=null;this.src='${c.art}'" alt="" style="border-color:var(--${c.rar})"><b>${c.n}</b><small>${RAR[c.rar]}${c.job?' · '+c.job:''} · toucher pour fermer</small>`;L.hidden=false;return}
  else if(a==='devev'){devEv=x;render();setTimeout(()=>{const e=$('#devevc');if(e)e.scrollIntoView({block:'start',behavior:'smooth'})},60);return}
  else if(a==='goplot'){plot=+x;picker=null;demo=-1;render();setTimeout(()=>{const e=document.querySelector('#page .scene');if(e)e.scrollIntoView({block:'start',behavior:'smooth'})},50);return}
- else if(a==='reset'){if(resetArm){S=fresh();RC=null;resetArm=false;sel='terre';shipSel='terre';plot=0;syncLocks();toast('Partie réinitialisée')}else resetArm=true}
+ else if(a==='reset'){if(resetArm){S=fresh();save();try{localStorage.removeItem(KEY)}catch(e){}location.reload();return}else resetArm=true}
  tick();syncShip();save();render()});
 
 /* ---------- scène 3D du système ---------- */
