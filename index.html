@@ -1576,7 +1576,7 @@ function vPacks(){
  <div class="shbox">${SHD}<div><b>Éclats stellaires : <span data-shards></span></b><span class="mut">Rares : +1 par niveau du centre de commandement, +3 par niveau de pièce de vaisseau, +2 par recherche, +30 par nouveau monde, +2 par carte en trop au niveau 10. L’or vient des comptoirs et de chaque nouveau monde (+500).</span></div></div>`;
  return h}
 function vOpts(){
- let h=head('Stocks','Ressources et armée')+`<div class="panel"><div class="ph"><b>Commandant ${S.pseudo||'—'}</b><button class="btn ghost" data-act="psdedit">Changer de pseudo</button></div><p class="mut">Ta partie est enregistrée dans ce téléphone. Exporte-la de temps en temps pour pouvoir la retrouver ailleurs.</p><div class="svrow"><button class="btn" data-act="svexp">Exporter ma partie</button><button class="btn ghost" data-act="svin">Importer une partie</button></div></div>`+`<div class="panel"><div class="ph"><b class="bt"><img class="bimg" src="${RI('or-pile')}" alt="">Or</b><span class="lvb">${fmt(S.gold)}</span></div><p class="mut">Produit par les comptoirs commerciaux. Sert aux packs élite, aux pièces du vaisseau et à terminer un chantier tout de suite.</p></div>`+`<div class="panel"><div class="ph"><b>Armée</b><span class="lvb">Puissance ${fmt(power())}</span></div><p class="mut">${armyTxt()}</p><h4 class="th4">Troupes de base</h4><div class="tgrid">${troopCard('soldat')}${troopCard('drone')}</div></div>`;
+ let h=head('Stocks','Ressources et armée')+`<div class="panel"><div class="ph"><b>Commandant ${S.pseudo||'—'}</b><button class="btn ghost" data-act="psdedit">Changer de pseudo</button></div><p class="mut">Ta partie est enregistrée dans ce téléphone. Exporte-la de temps en temps pour pouvoir la retrouver ailleurs.</p><div class="svrow"><button class="btn" data-act="svexp">Exporter ma partie</button><button class="btn ghost" data-act="svin">Importer une partie</button><button class="btn ghost" data-act="tutreplay">Revoir le tutoriel</button></div></div>`+`<div class="panel"><div class="ph"><b class="bt"><img class="bimg" src="${RI('or-pile')}" alt="">Or</b><span class="lvb">${fmt(S.gold)}</span></div><p class="mut">Produit par les comptoirs commerciaux. Sert aux packs élite, aux pièces du vaisseau et à terminer un chantier tout de suite.</p></div>`+`<div class="panel"><div class="ph"><b>Armée</b><span class="lvb">Puissance ${fmt(power())}</span></div><p class="mut">${armyTxt()}</p><h4 class="th4">Troupes de base</h4><div class="tgrid">${troopCard('soldat')}${troopCard('drone')}</div></div>`;
  BODIES.forEach((b,i)=>{h+=`<h3>${b.name}</h3>`;
   if(i>=S.unlocked){h+=`<p class="mut">Monde non atteint.</p>`;return}
   h+=`<div class="resline">${b.res.map(id=>`<div class="rchip"><b><img class="ric" src="${RI(id)}" alt="">${RES[id].n}</b><span class="stock" data-res="${id}"></span><span class="mut" data-rate="${id}"></span></div>`).join('')}</div><div class="tgrid">${troopCard('u_'+b.id,b.id)}</div>`});
@@ -1644,15 +1644,15 @@ const tutBox=(txt,btn)=>`<div class="tutin"><i class="tuta" aria-hidden="true">�
 const tgtCol=()=>{if(view!=='col')return '[data-v="col"]';if(sel!=='terre'){sel='terre';plot=0;render()}return null};
 const TUT=[
  {t:'Bienvenue, commandant ! Ta mission : bâtir des colonies sur les mondes du système solaire. Je vais te guider pas à pas : fais simplement ce que je te montre.',b:'C’est parti'},
- {t:'Construis ton premier extracteur : touche le bouton « Construire » en surbrillance.',done:()=>colOf('terre').some(c=>c&&c.t!=='qg'),
+ {t:'Construis un extracteur : touche le bouton « Construire » en surbrillance.',start:()=>{S.tutN=colOf('terre').filter(c=>c&&c.t!=='qg').length},done:()=>colOf('terre').filter(c=>c&&c.t!=='qg').length>(S.tutN??99),can:()=>colOf('terre').some(x=>!x),
   tg:()=>{const c=tgtCol();if(c)return c;if(colOf('terre')[plot]){const f=colOf('terre').findIndex(x=>!x);if(f>=0){plot=f;picker=null;render()}}return '[data-act^="build:ext"]:not([data-block])'}},
  {t:'Bravo ! Les extracteurs produisent en continu, même quand le jeu est fermé. Tes stocks s’affichent sur le côté gauche de l’écran.',b:'Suivant'},
- {t:'Le centre de commandement fixe le niveau maximum de tous tes bâtiments. Lance son amélioration avec le bouton en surbrillance.',done:()=>{const q=colOf('terre')[QG];return q&&(q.end||q.l>(S.tutQ??q.l))},
-  start:()=>{S.tutQ=colOf('terre')[QG].l},tg:()=>{const c=tgtCol();if(c)return c;if(plot!==QG){plot=QG;picker=null;render()}return '[data-act="upg"]'}},
- {t:'Tes personnages donnent des bonus. Touche un poste d’équipage libre de la colonie, puis choisis un personnage dans la liste.',done:()=>Object.values(S.slots).some(a=>a&&a.some(Boolean)),skip:()=>!Object.keys(S.crew).length,
+ {t:'Le centre de commandement fixe le niveau maximum de tous tes bâtiments. Lance son amélioration avec le bouton en surbrillance.',done:()=>{const q=colOf('terre')[QG];return q&&((q.end&&!S.tutE)||q.l>(S.tutQ??q.l))},can:()=>!S.tutE,
+  start:()=>{const q=colOf('terre')[QG];S.tutQ=q.l;S.tutE=!!q.end},tg:()=>{const c=tgtCol();if(c)return c;if(plot!==QG){plot=QG;picker=null;render()}return '[data-act="upg"]'}},
+ {t:'Tes personnages donnent des bonus. Touche un poste d’équipage libre de la colonie, puis choisis un personnage dans la liste.',start:()=>{S.tutA=Object.values(S.slots).flat().filter(Boolean).length},done:()=>Object.values(S.slots).flat().filter(Boolean).length>(S.tutA??99),can:()=>Object.keys(S.crew).length>Object.values(S.slots).flat().filter(Boolean).length&&slotsOf('terre').some(x=>!x),
   tg:()=>{const c=tgtCol();if(c)return c;if(picker&&picker.w==='terre')return '[data-act^="assign:"]';return '[data-act^="slot:terre:"]'}},
  {t:'Parfait ! Trois personnages du même peuple au même endroit activent un lien de peuple. Pour atteindre la Lune, améliore les pièces du vaisseau dans l’Atelier, puis lance le voyage depuis la carte Système. Pense aussi à récupérer chaque jour ta récompense dans le calendrier de la Boutique. Bon vent !',b:'Terminer'}];
-let tutKey='',tutEl=null;
+let tutKey='',tutEl=null,tutMiss=0,tutSt=-1;
 function tutHole(r){let h=$('#tuthole');if(!h){h=document.createElement('div');h.id='tuthole';document.body.appendChild(h)}
  if(!r){h.className='full';h.removeAttribute('style');h.hidden=false;return}h.className='';h.hidden=false;const m=6;Object.assign(h.style,{left:(r.left-m)+'px',top:(r.top-m)+'px',width:(r.width+2*m)+'px',height:(r.height+2*m)+'px'})}
 function tutOff(){const h=$('#tuthole');if(h)h.hidden=true;tutEl=null}
@@ -1671,8 +1671,14 @@ function tutTick(){if(!S.pseudo){tutOff();if(!$('#psd')||$('#psd').hidden)pseudo
  let el=$('#tut');if(!el){el=document.createElement('div');el.id='tut';document.body.appendChild(el)}
  const blk=!$('#ov').hidden||(document.querySelector('#psd')&&!$('#psd').hidden)||(document.querySelector('#viewer')&&!$('#viewer').hidden);
  if(S.tut<TUT.length){if(blk){el.hidden=true;tutOff();return}const T=TUT[S.tut];
-  if((T.done&&T.done())||(T.skip&&T.skip())){S.tut++;tutKey='';save();return tutTick()}
-  const sel2=T.tg?T.tg():null,nav=sel2==='[data-v="col"]';const k=S.tut+'|'+nav;if(tutKey!==k){if(!tutKey.startsWith(S.tut+'|')&&T.start)T.start();tutKey=k;el.innerHTML=`<div class="tutin"><i class="tuta" aria-hidden="true">✦</i><p><small>ÉTAPE ${S.tut+1} / ${TUT.length}</small>${nav?'Ouvre d’abord l’onglet <b>Colonie</b> en surbrillance, en bas de l’écran.':T.t}</p><div>${T.b?`<button class="btn" data-act="tutnext">${T.b}</button>`:''}<button class="btn ghost" data-act="tutskip">${T.b==='Terminer'?'Fermer':'Passer le tutoriel'}</button></div></div>`}
+  if(tutSt!==S.tut){tutSt=S.tut;if(T.start)T.start()}
+  if(T.done&&T.done()){S.tut++;tutKey='';tutMiss=0;tutSt=-1;save();return tutTick()}
+  const sel2=T.tg?T.tg():null,nav=sel2==='[data-v="col"]',t0=sel2&&!nav&&document.querySelector(sel2);tutMiss=T.tg&&!nav&&!t0?tutMiss+1:0;
+  const imp=!T.b&&((T.can&&!T.can())||tutMiss>8),nb=T.b||(imp?'Suivant':'');const k=S.tut+'|'+nav+'|'+imp;
+  if(tutKey!==k){tutKey=k;
+   const txt=nav?'Ouvre d’abord l’onglet <b>Colonie</b> en surbrillance, en bas de l’écran.':imp?T.t+'<br><i class="mut">Cette action n’est pas possible pour le moment (place, ressources ou personnages insuffisants) : passe à la suite.</i>':T.t;
+   const last=S.tut===TUT.length-1;
+   el.innerHTML=`<div class="tutin"><i class="tuta" aria-hidden="true">✦</i><p><small>ÉTAPE ${S.tut+1} / ${TUT.length}${S.tutR?' · RÉVISION':''}</small>${txt}</p><div>${S.tut>0?'<button class="btn ghost" data-act="tutback">← Précédent</button>':''}${(S.tutR||last)?`<button class="btn ghost" data-act="tutskip">${last?'Fermer':'Quitter'}</button>`:''}${nb?`<button class="btn" data-act="tutnext">${nb}</button>`:''}</div></div>`}
   el.hidden=false;
   if(!T.tg){tutEl=null;tutHole(null);el.className='mid';return}
   const t=sel2&&document.querySelector(sel2);
@@ -1685,7 +1691,7 @@ function tutPos(){const el=$('#tut');if(!el||S.tut>=TUT.length)return;if(!tutEl|
  const r=tutEl.getBoundingClientRect();tutHole(r);el.className=r.top+r.height/2>innerHeight*.5?'top':''}
 const tutActive=()=>S&&S.pseudo&&S.tut<TUT.length&&$('#tut')&&!$('#tut').hidden;
 ['pointerdown','click','touchstart'].forEach(ev=>document.addEventListener(ev,e=>{if(!tutActive())return;const b=$('#tut');if(b.contains(e.target))return;
- const T=TUT[S.tut];if(T.b){e.stopPropagation();e.preventDefault();return}if(tutEl&&tutEl.contains(e.target))return;e.stopPropagation();e.preventDefault()},{capture:true,passive:false}));
+ const T=TUT[S.tut];if(T.b||tutKey.endsWith('|true')){e.stopPropagation();e.preventDefault();return}if(tutEl&&tutEl.contains(e.target))return;e.stopPropagation();e.preventDefault()},{capture:true,passive:false}));
 setInterval(()=>{try{if(S.pseudo&&S.tut<TUT.length)tutTick();else tutPos()}catch(e){}},350);
 setTimeout(()=>{try{tutTick()}catch(e){}},1500);
 
@@ -1992,8 +1998,10 @@ document.addEventListener('click',e=>{
  else if(a==='calopen'){calShow();return}
  else if(a==='calclose'){$('#cal').hidden=true;return}
  else if(a==='calclaim'){calClaim();return}
- else if(a==='tutnext'){S.tut++;tutKey='';save();tutTick();return}
- else if(a==='tutskip'){S.tut=99;tutKey='';save();tutOff();tutTick();return}
+ else if(a==='tutnext'){S.tut++;tutKey='';tutMiss=0;tutSt=-1;if(S.tut>=TUT.length)S.tutR=0;save();tutTick();return}
+ else if(a==='tutback'){S.tut=Math.max(0,S.tut-1);tutKey='';tutMiss=0;tutSt=-1;save();tutTick();return}
+ else if(a==='tutreplay'){S.tut=0;S.tutR=1;tutKey='';tutMiss=0;tutSt=-1;view='col';sel='terre';plot=0;picker=null;save();render();tutTick();return}
+ else if(a==='tutskip'){S.tut=99;S.tutR=0;tutKey='';save();tutOff();tutTick();return}
  else if(a==='tutseen'){S.seen[x]=1;save();tutTick();return}
  else if(a==='sbuy'){shopInit();const c=CH[x],pr=c&&OPRICE[c.rar];if(c&&S.shop.offers.includes(x)&&!S.shop.bought.includes(x)&&S.shards>=pr&&lvlOf(x)<10){S.shards-=pr;S.crew[x]=(S.crew[x]||0)+1;S.shop.bought.push(x);toast(`${c.n} rejoint ton équipage`)}}
  else if(a==='fbuy'){shopInit();const c=CH[x],pe=c&&pplOf(c),pr=c&&FCOST[c.rar];if(c&&(S.frag[pe]||0)>=pr&&lvlOf(x)<10){S.frag[pe]-=pr;const nw=!S.crew[x];S.crew[x]=(S.crew[x]||0)+1;toast(nw?`${c.n} rejoint ton équipage`:`${c.n} gagne une copie (niveau ${lvlOf(x)})`)}}
