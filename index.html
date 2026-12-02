@@ -1933,7 +1933,7 @@ document.addEventListener('click',e=>{
  else if(a==='char'){if(S.crew[x])openViewer(x);else toast('Personnage à recruter dans un pack');return}
  else if(a==='b3d'){view3d(x);return}
  else if(a==='gfull'){const d=document.createElement('div');d.className='fullimg';d.setAttribute('role','dialog');d.setAttribute('aria-label',GARD[x][0]);d.innerHTML=`<img src="art/gardiens/${x}.webp" alt="${GARD[x][0]}"><button data-act="fullclose" aria-label="Fermer">×</button>`;d.addEventListener('click',()=>d.remove());document.body.appendChild(d);return}
- else if(a==='full'){const c=CH[x],d=document.createElement('div');d.className='fullimg';d.setAttribute('role','dialog');d.setAttribute('aria-label',c.n);d.innerHTML=`<img src="${fullOf(c)}" alt="${c.n}"><button data-act="fullclose" aria-label="Fermer">×</button>`;d.addEventListener('click',()=>d.remove());document.body.appendChild(d);return}
+ else if(a==='full'){const c=CH[x],d=document.createElement('div');d.className='fullimg';d.setAttribute('role','dialog');d.setAttribute('aria-label',c.n);d.innerHTML=`<img src="${fullOf(c)}" onerror="this.onerror=null;this.src='${c.art}'" alt="${c.n}"><button data-act="fullclose" aria-label="Fermer">×</button>`;d.addEventListener('click',()=>d.remove());document.body.appendChild(d);return}
  else if(a==='fullclose'){return}
  else if(a==='crewf'){crewF=x;render();return}
  else if(a==='ptab'){packTab=x;render();return}
@@ -2001,7 +2001,7 @@ document.addEventListener('click',e=>{
  else if(a==='tk'){shopInit();const[k,fa,fu]=x.split('|'),T=TKS[k];const o=fa==='fin'?p:fa==='tfin'?S.train[sel+':'+fu]:fa==='lfin'?S.lab.job:fa==='jfin'?shipOf(shipSel).job:null;if(T&&o&&o.end&&S.tk[k]>0){S.tk[k]--;o.end=Math.max(now(),o.end-T[1]);toast(`⏩ ${T[0]} appliqué`)}}
  else if(a==='cx'){const n=Math.floor(cxN),g=cxGet();if(n>0&&cxA!==cxB&&(S.res[cxA]||0)>=n&&g>0){S.res[cxA]-=n;S.res[cxB]=(S.res[cxB]||0)+g;toast(`Échange : −${fmt(n)} ${RES[cxA].n}, +${fmt(g)} ${RES[cxB].n}`)}else toast('Stock insuffisant')}
  else if(a==='ctbuy'){if(S.shards>=60&&(S.ctr||0)<3){S.shards-=60;S.ctr=(S.ctr||0)+1;toast('Contrat signé : ton prochain assaut de gardien fera double dégâts')}}
- else if(a==='devimg'){const c=ALLC().find(k=>k.id===x);if(!c||!c.art)return;let L=$('#devlb');if(!L){L=document.createElement('div');L.id='devlb';L.onclick=()=>L.hidden=true;document.body.appendChild(L)}L.innerHTML=`<img src="${fullOf(c)}" alt="" style="border-color:var(--${c.rar})"><b>${c.n}</b><small>${RAR[c.rar]}${c.job?' · '+c.job:''} · toucher pour fermer</small>`;L.hidden=false;return}
+ else if(a==='devimg'){const c=ALLC().find(k=>k.id===x);if(!c||!c.art)return;let L=$('#devlb');if(!L){L=document.createElement('div');L.id='devlb';L.onclick=()=>L.hidden=true;document.body.appendChild(L)}L.innerHTML=`<img src="${fullOf(c)}" onerror="this.onerror=null;this.src='${c.art}'" alt="" style="border-color:var(--${c.rar})"><b>${c.n}</b><small>${RAR[c.rar]}${c.job?' · '+c.job:''} · toucher pour fermer</small>`;L.hidden=false;return}
  else if(a==='devev'){devEv=x;render();setTimeout(()=>{const e=$('#devevc');if(e)e.scrollIntoView({block:'start',behavior:'smooth'})},60);return}
  else if(a==='goplot'){plot=+x;picker=null;demo=-1;render();setTimeout(()=>{const e=document.querySelector('#page .scene');if(e)e.scrollIntoView({block:'start',behavior:'smooth'})},50);return}
  else if(a==='reset'){if(resetArm){S=fresh();RC=null;resetArm=false;sel='terre';shipSel='terre';plot=0;syncLocks();toast('Partie réinitialisée')}else resetArm=true}
