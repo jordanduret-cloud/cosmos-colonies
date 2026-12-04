@@ -2420,7 +2420,7 @@ function view3d(k){const d=document.createElement('div');d.className='fullimg v3
  const go=j=>{obj=mk(j);sc.add(obj);obj.geometry.computeBoundingSphere();rad=obj.geometry.boundingSphere.radius;g.scale.setScalar(rad*.62);tip.textContent='Fais glisser pour tourner'};
  if(M3C[k])go(M3C[k]);else fetch(M3D[k]).then(r=>r.json()).then(j=>{M3C[k]=j;if(live)go(j)}).catch(()=>tip.textContent='Modèle indisponible');
  (function loop(){if(!live)return;requestAnimationFrame(loop);if(auto)yaw+=.004;const t16=Math.tan(16*Math.PI/180),dist=zm*1.12*rad/Math.sin(Math.min(Math.atan(t16),Math.atan(t16*cam.aspect)));const h=obj?obj.geometry.boundingBox.max.y*.45:.3;cam.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,h+Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);cam.lookAt(0,h,0);R.render(sc,cam)})()}
-const SHIPM={terre:'vaisseau',lune:'ship-lune',mars:'ship-mars',europe:'ship-europe',ganymede:'ship-ganymede',phobos:'ship-phobos',venus:'ship-venus',pluton:'ship-pluton',eris:'ship-eris',charon:'ship-charon',ceres:'ship-ceres'},shipMName=id=>SHIPM[id]||'vaisseau';
+const SHIPM={terre:'vaisseau',lune:'ship-lune',mars:'ship-mars',europe:'ship-europe',ganymede:'ship-ganymede',phobos:'ship-phobos',venus:'ship-venus',pluton:'ship-pluton',eris:'ship-eris',charon:'ship-charon',ceres:'ship-ceres',encelade:'ship-encelade',titania:'ship-titania',triton:'ship-triton'},shipMName=id=>SHIPM[id]||'vaisseau';
 function loadShip(){const nm=shipMName(shipSel);if(shipBusy===nm||(shipName===nm&&shipModel))return;shipBusy=nm;
  const b64=(t,T)=>{const bin=atob(t),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new T(u.buffer)};
  fetch(`models/${nm}.json`).then(r=>r.json()).then(j=>{if(shipBusy!==nm)return;
