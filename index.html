@@ -1794,7 +1794,7 @@ const FAVC={};
 function favOf(c){if(FAVC[c.id])return FAVC[c.id];const j=(c.job+' '+c.bio).toLowerCase();let L=FAVP[c.ev];
  if(!L){const m=FAVK.find(([r])=>r.test(j));L=m?m[1]:['terre','lune','mars','phobos','venus','mercure','ceres','vesta','io','europe','ganymede','callisto','titan']}return FAVC[c.id]=L[hsh(c.id)%L.length]}
 /* éveil : au niveau 10, les légendaires et célestes débloquent une illustration alternative à activer ou non */
-const ALTS=new Set(['selene','atlas','rhea','tisseur','vaelis','orion','astree','eon','nyx-sevra','nyx-kaelor','nyx-ylae','lumen','kairos','vh-aska','vh-helvara','ax-fractale','ax-entropie','ax-omega','dra-khorr','dra-sythra','dra-vazkar','vae-thalyne','vae-sorahn','vae-aurelys','vh-runa','tha-karkhar','sol-ysmera','sol-orelan','sol-calyxa','sol-vesperine','sol-lumeria','sol-helion','sol-auralis']);
+const ALTS=new Set(['selene','atlas','rhea','tisseur','vaelis','orion','astree','eon','nyx-sevra','nyx-kaelor','nyx-ylae','lumen','kairos','vh-aska','vh-helvara','ax-fractale','ax-entropie','ax-omega','dra-khorr','dra-sythra','dra-vazkar','vae-thalyne','vae-sorahn','vae-aurelys','vh-runa','tha-karkhar','sol-ysmera','sol-orelan','sol-calyxa','sol-vesperine','sol-lumeria','sol-helion','sol-auralis','tha-octavia','tha-abyssa','chr-paradoxe','chr-sablier','chr-aeon']);
 const AWK=c=>'lux'.includes(c.rar)&&lvlOf(c.id)>=10;
 const altOn=c=>ALTS.has(c.id)&&AWK(c)&&!!(S.alt&&S.alt[c.id]);
 const cArt=c=>altOn(c)?`art/alt/${c.id}-card.webp`:c.art;
