@@ -1815,15 +1815,15 @@ function devPack(kind){const ev=kind.startsWith('ev:')?kind.slice(3):kind==='nyx
  packShow(kind,got)}
 function vDev(){if(shipSel!==devShip)shipSel=devShip;const b=BY[devShip],evc=ALLC().filter(c=>c.ev===devEv);
  let h=head('Développement','Page de test, hors partie : rien n’est enregistré ni dépensé ici.');
+ {const aw=ALLC().filter(c=>ALTS.has(c.id)).sort((x,y)=>RORD.indexOf(y.rar)-RORD.indexOf(x.rar));
+  h+=`<div class="panel"><div class="ph"><b>Cartes d’éveil</b><span class="lvb">${aw.length} illustrations</span></div><p class="mut">Les illustrations débloquées au niveau 10, avec leur cadre. Touche une carte pour la voir en grand.</p>
+  <div class="devawk">${aw.map(c=>`<button data-act="devawk:${c.id}" style="--rc:var(--${c.rar})"><span><img src="art/alt/${c.id}-card.webp" alt="" loading="lazy"><i></i></span><b>${c.n}</b><small>${c.rar==='u'?'Légendaire ultra':RAR[c.rar]}</small></button>`).join('')}</div></div>`}
  h+=`<div class="panel"><div class="ph"><b>Vaisseaux et pièces</b><span class="lvb">${SHIPM[devShip]?'Modèle 3D':'Modèle de base'}</span></div>
  <div class="chips lchips">${BODIES.map(v=>`<button class="${v.id===devShip?'on':''}" data-act="devship:${v.id}">${v.name}</button>`).join('')}</div>
  <p class="mut">${SHIPN[devShip]||''} · ${SHIPM[devShip]?'modèle 3D intégré':'pas encore de modèle 3D : le vaisseau de base s’affiche'} · pièces ${PSET.has(devShip)?'propres à ce monde':'de base'}.</p>
  <div class="hangar" id="shipSlot"><div class="hcap">Glisse pour faire tourner · palier ${devLv} : ${VTIER[devLv]||''}</div></div>
  <label class="devlv">Palier visuel <input type="range" min="0" max="${VTIER.length-1}" value="${devLv}" data-devlv></label>
  <div class="devparts">${SHIPK.map(k=>`<figure><span class="bimg pbig">${partHtml(k)}</span><figcaption>${SP[k].n}</figcaption></figure>`).join('')}</div></div>`;
- {const aw=ALLC().filter(c=>ALTS.has(c.id)).sort((x,y)=>RORD.indexOf(y.rar)-RORD.indexOf(x.rar));
-  h+=`<div class="panel"><div class="ph"><b>Cartes d’éveil</b><span class="lvb">${aw.length} illustrations</span></div><p class="mut">Les illustrations débloquées au niveau 10, avec leur cadre. Touche une carte pour la voir en grand.</p>
-  <div class="devawk">${aw.map(c=>`<button data-act="devawk:${c.id}" style="--rc:var(--${c.rar})"><span><img src="art/alt/${c.id}-card.webp" alt="" loading="lazy"><i></i></span><b>${c.n}</b><small>${c.rar==='u'?'Légendaire ultra':RAR[c.rar]}</small></button>`).join('')}</div></div>`}
  h+=`<div class="panel"><div class="ph"><b>Packs du jeu</b><span class="lvb">ouverture gratuite</span></div><p class="mut">Ouvre n’importe quel pack pour tester l’animation et les taux. Les cartes tirées ne vont pas dans l’équipage.</p>
  <div class="devpk">${['std','elite','nova','celeste','nyx'].map(k=>`<button data-act="devpk:${k}"><img src="${pkImg(k)}" alt=""><b>${pkName(k)}</b><small>${(PACKX[k]&&PACKX[k].cards)||3} cartes</small></button>`).join('')}</div></div>`;
  h+=`<div class="panel"><div class="ph"><b>Événements</b><span class="lvb">${EVTS.length} packs prêts</span></div><p class="mut">Pour préparer un événement : ses personnages (champ « ev » à son identifiant) apparaissent ici dès qu’ils sont créés, avant d’être mis dans le jeu.</p>
