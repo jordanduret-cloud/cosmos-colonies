@@ -1928,7 +1928,7 @@ const FAVC={};
 function favOf(c){if(FAVC[c.id])return FAVC[c.id];const j=(c.job+' '+c.bio).toLowerCase();let L=FAVP[c.ev];
  if(!L){const m=FAVK.find(([r])=>r.test(j));L=m?m[1]:['terre','lune','mars','phobos','venus','mercure','ceres','vesta','io','europe','ganymede','callisto','titan']}return FAVC[c.id]=L[hsh(c.id)%L.length]}
 /* éveil : au niveau 10, les légendaires et célestes débloquent une illustration alternative à activer ou non */
-const ALTS=new Set(['selene','atlas','rhea','tisseur','vaelis','orion','astree','eon','nyx-sevra','nyx-kaelor','nyx-ylae','lumen','kairos','vh-aska','vh-helvara','ax-fractale','ax-entropie','ax-omega','dra-khorr','dra-sythra','dra-vazkar','vae-thalyne','vae-sorahn','vae-aurelys','vh-runa','tha-karkhar','sol-ysmera','sol-orelan','sol-calyxa','sol-vesperine','sol-lumeria','sol-helion','sol-auralis','tha-octavia','tha-abyssa','chr-paradoxe','chr-sablier','chr-aeon']);
+const ALTS=new Set(['selene','atlas','rhea','tisseur','vaelis','orion','astree','eon','nyx-sevra','nyx-kaelor','nyx-ylae','lumen','kairos','vh-aska','vh-helvara','ax-fractale','ax-entropie','ax-omega','dra-khorr','dra-sythra','dra-vazkar','vae-thalyne','vae-sorahn','vae-aurelys','vh-runa','tha-karkhar','sol-ysmera','sol-orelan','sol-calyxa','sol-vesperine','sol-lumeria','sol-helion','sol-auralis','tha-octavia','tha-abyssa','chr-paradoxe','chr-sablier','chr-aeon','mal-vessalith','mal-kharzul','mal-sevrine']);
 const AWK=c=>'lux'.includes(c.rar)&&lvlOf(c.id)>=10;
 const altOn=c=>ALTS.has(c.id)&&AWK(c)&&!!(S.alt&&S.alt[c.id]);
 const cArt=c=>altOn(c)?`art/alt/${c.id}-card.webp`:c.art;
@@ -1940,7 +1940,7 @@ function collPanel(){S.coll=S.coll||{};const sets=CSETS.map(st=>({st,P:setPool(s
  <div class="cset lk"><b>Liens de peuple</b><span class="cv">trio = bonus · 2 trios = ×2</span><span class="cb">Remplis les 3 postes d’une colonie ou du vaisseau avec 3 personnages du même peuple : le bonus de ce peuple s’active pour tout l’empire. Deux trios du même peuple le doublent. Deux du même peuple sur une colonie : +15 % de production sur cette colonie.</span>
  <div class="pplr">${pp.map(p=>{const n=pc[p]||0,B=PBON[p],on=n>=1;return `<span class="${on?'on':''}" style="--pc:${PEOPLE[p][1]}">${PEOPLE[p][0]} · ${n} trio${n>1?'s':''} · ${cbTxt(B[0],Math.max(1,Math.min(2,n))*B[1])}</span>`}).join('')}</div></div></details>`}
 
-const pkImg=k=>k.startsWith('ev:')?(k==='ev:chronides'||k==='ev:malvorn'?'art/misc/pack-celeste.webp':`art/misc/packs-ev/${k.slice(3)}.webp`):k==='nyx'?'art/misc/packs-ev/nyx.webp':`art/misc/pack-${k==='std'?'std':k==='nova'?'nova':k==='celeste'?'celeste':'elite'}.webp`;
+const pkImg=k=>k.startsWith('ev:')?(false?'art/misc/pack-celeste.webp':`art/misc/packs-ev/${k.slice(3)}.webp`):k==='nyx'?'art/misc/packs-ev/nyx.webp':`art/misc/pack-${k==='std'?'std':k==='nova'?'nova':k==='celeste'?'celeste':'elite'}.webp`;
 const pkName=k=>k.startsWith('ev:')?'Pack '+(EVTS.find(e=>e[0]===k.slice(3))||[0,k])[1]:PKN[k];
 function devPack(kind){const ev=kind.startsWith('ev:')?kind.slice(3):kind==='nyx'?'nyx':null,o=ODDS[ev?'nyx':kind],n=ev?4:(PACKX[kind]&&PACKX[kind].cards||3),got=[];
  const cand=(ev?ALLC():CHARS).filter(c=>ev?c.ev===ev:!(c.ev&&'lux'.includes(c.rar)));if(!cand.length){toast('Aucun personnage pour ce pack');return}
