@@ -884,6 +884,17 @@ h2.v3h{margin:0;font-family:var(--disp);font-weight:800;font-size:28px;letter-sp
 .v3more{display:grid;gap:6px;margin:10px 0}.v3more>div{display:flex;gap:10px;align-items:center;padding:8px 10px;background:rgba(10,18,34,.75);border-left:2px solid var(--rc,#46e1ff)}
 .v3more small{display:block;font-size:10px;letter-spacing:.1em;color:#7f93b0}.v3more b{display:block;font-size:13px;color:#e6f0ff}.v3more span{display:block;font-size:11.5px;color:#a9bbd8}
 .v3more .tal{border-left-color:#ffb648}.v3more .tal b{color:#ffd28a}.v3more .awkrow{border-left-color:#ff7bd0}
+.evbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.evg{border-color:#ffb648;color:#ffd27a}
+.evh{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--ec);border-radius:12px;background:radial-gradient(90% 140% at 15% 50%,color-mix(in srgb,var(--ec) 30%,transparent),rgba(6,8,18,.95) 70%);margin-bottom:8px}.evh img{width:64px;flex:none}.evh>div:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.evh small{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ec)}.evh b{font-family:var(--disp);font-size:18px;color:#fff}.evh span{font-size:11px;color:#c9d4e8}.evtok{text-align:center}.evtok b{display:block;font-size:22px;color:#ffd27a}.evtok small{color:#ffd27a}
+.evbar{position:relative;height:14px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0}.evbar>i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#b03cff,#ff4f7a)}.evbar em{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.55)}
+.evms{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.evms span{font-size:10.5px;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.06);color:#9fb3cc}.evms span.ok{background:rgba(123,224,160,.18);color:#7be0a0}
+.evres{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.evres button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border:1px solid var(--line);border-radius:8px;text-align:center}.evres button[disabled]{opacity:.4}.evres img{width:28px}.evres b{font-size:11px}.evres small{font-size:10px;color:#9fb3cc}
+.evrooms{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin:8px 0}.evrooms span{aspect-ratio:1;display:grid;place-items:center;border-radius:5px;background:rgba(255,255,255,.06);font-size:11px;color:#9fb3cc}.evrooms .ok{background:rgba(123,224,160,.2);color:#7be0a0}.evrooms .cur{outline:2px solid #ffb648;color:#ffd27a}
+.evch{display:flex;flex-direction:column;gap:6px}
+.evcal{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:8px 0}.evcal div{display:flex;flex-direction:column;align-items:center;padding:4px 0;border-radius:6px;background:rgba(255,255,255,.05);font-size:10px;color:#9fb3cc}.evcal div i{font-style:normal;font-size:13px}.evcal .bg{background:rgba(255,182,72,.14);color:#ffd27a}.evcal .got{background:rgba(123,224,160,.2);color:#7be0a0}.evcal .td{outline:2px solid #46e1ff}
+.evleg{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px;border:1px solid var(--rc);border-radius:10px}.evleg>.card{width:96px;flex:none}.evleg>div{display:flex;flex-direction:column;gap:4px;min-width:0}.evleg small{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--rc)}.evleg span{font-size:11px;color:#c9d4e8}
+.evof{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.evof>span{display:flex;flex-direction:column;gap:2px;min-width:0}.evof small{font-size:10.5px;color:#9fb3cc}.evof .ico{width:14px;vertical-align:-2px}
+.devevf{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.devevf select{flex:1;min-width:120px}
 .c3frame{position:absolute;inset:0;background:url(art/misc/cadre-eveil.webp?v=2) center/100% 100% no-repeat;pointer-events:none}
 .awkfw{position:relative;display:block}.awkfw .v3whole{border:0;box-shadow:none;border-radius:0}.awkfr{position:absolute;left:0;right:0;bottom:0;top:0;width:calc(100% - 2 * max(16px,env(safe-area-inset-left,0px)));margin:0 auto;background:url(art/misc/cadre-eveil.webp?v=2) center/100% 100% no-repeat;pointer-events:none}.v3more .awkrow b{color:#ffc8ec}.v3more button{margin-left:auto;flex:none}
 .cmdc .cmt{position:absolute;left:0;right:0;bottom:16px;font-size:8.5px;letter-spacing:.04em;text-align:center;color:#cfe0f5;text-shadow:0 1px 2px #000}
@@ -1567,7 +1578,7 @@ function vCrew(){
 function vPacks(){
  const od=k=>`<div class="odds">${RORD.split('').map((r,i)=>ODDS[k][i]?`<span style="color:var(--${r})">${RAR[r]} ${String(ODDS[k][i]).replace('.',',')} %</span>`:'').join('')}</div>`,
   P=PACKX.celeste,N=PACKX.nova,X=PACKX.nyx;
- let h=`<div class="v3top"><div><div class="v3k">COMPTOIR GALACTIQUE</div><h2 class="v3h">Boutique</h2></div><button class="btn ghost calb${calState().can?' new':''}" data-act="calopen">📅 Calendrier</button></div>
+ let h=`<div class="v3top"><div><div class="v3k">COMPTOIR GALACTIQUE</div><h2 class="v3h">Boutique</h2></div><span class="evbtns">${(()=>{const E=evActive();if(!E)return'';const s=evState(E);return `<button class="btn ghost calb evg${E.type!=='marchand'&&!s.days.includes(evDay(E))?' new':''}" data-act="goto:evt">★ Événement</button>`})()}<button class="btn ghost calb${calState().can?' new':''}" data-act="calopen">📅 Calendrier</button></span></div>
  <div class="v3tabs shtabs" role="tablist" aria-label="Boutique">${[['packs','PACKS'],['offres','OFFRES'],['frag','ÉCHANGE'],['tk','ACCÉLÉRATEURS'],['cx','COMPTOIR'],['ct','CONTRATS'],['taux','TAUX']].map(([k,n])=>`<button role="tab" aria-selected="${packTab===k}" data-act="ptab:${k}">${n}</button>`).join('')}</div><div class="shbar">${SHD}<b data-shards></b><span>· ⏩ 15 min ×${(S.tk||{}).m15||0} · 1 h ×${(S.tk||{}).h1||0} · 8 h ×${(S.tk||{}).h8||0}</span></div>`;
  {const st=shopTab();if(st!==null)return h+st}
  if(packTab==='taux')return h+[['nyx',`Pack Nyxara · ${X.cost} éclats · 4 cartes`],['std','Pack standard (gratuit)'],['elite',`Pack élite · ${ELITE} or`],['nova',`Pack Nova · ${N.cost} éclats`],['celeste',`Pack Céleste · ${P.cost} éclats`]].map(([k,n])=>`<div class="panel"><b>${n}</b>${od(k)}</div>`).join('')+`<p class="mut">Chaque pack contient 3 cartes (5 pour le Pack Céleste), tirées une par une avec ces taux.</p>`;
@@ -1629,6 +1640,125 @@ function calShow(){const c=calState(),L=S.login;let el=$('#cal');if(!el){el=docu
   ${dqHTML()}
   <div class="calf">${c.can?`<div class="calrw"><span>Aujourd’hui</span><b>${{gold:IC.or()+fmt(calGold())+' or',tk:IC.tk+' 2 accélérateurs de 15 min',sh:IC.sh+' 10 éclats',big:IC.sh+' 40 éclats + '+IC.tk+' 1 h',pack:IC.nova+' Pack Nova'}[CALR(c.d)[0]]}</b></div><button class="btn big" data-act="calclaim">Récupérer</button>`:'<span class="mut">Récompense du jour déjà récupérée · reviens demain</span>'}<button class="btn ghost" data-act="calclose">Fermer</button></div></div>`;
  el.hidden=false}
+/* ===== ÉVÉNEMENTS (30 jours) : calendrier spécial, boutique, pack, et un mode de jeu ===== */
+/* Programme officiel : vide = aucun événement lancé. Ajouter par ex. {ev:'malvorn',type:'boss',start:'2027-01-04'} */
+const EVENT_PLAN=[];
+const EVDAYS=30,EVD=864e5;
+const EVTYPES={
+ boss:{n:'Super gardien',d:'Un gardien colossal aux millions de points de vie menace le système. Lance tes assauts : chaque coup rapporte des jetons, et les paliers de dégâts ouvrent des coffres.'},
+ invasion:{n:'Invasion',d:'Chaque jour, une nouvelle vague d’ennemis fond sur tes colonies. Repousse-les avec ton armée : chaque vague repoussée rapporte des jetons, et elles deviennent de plus en plus fortes.'},
+ course:{n:'Course aux ressources',d:'Livre des ressources au peuple de l’événement. Plus la ressource vient d’un monde lointain, plus elle rapporte de points. Chaque palier atteint donne des jetons et des récompenses.'},
+ faille:{n:'Expédition dans la faille',d:'Une faille s’est ouverte : 15 salles à traverser avec ton armée, entre combats, trésors et choix risqués. Plus tu vas loin, plus les récompenses sont belles.'},
+ marchand:{n:'Marchand mystérieux',d:'Un vaisseau marchand fait escale trois jours seulement. Il échange des personnages et des objets rares contre des ressources de mondes lointains.'}};
+const relEv=e=>{DEVCHARS.filter(c=>c&&c.ev===e&&!CH[c.id]).forEach(c=>{CHARS.push(c);CH[c.id]=c})};
+(S.evRel||[]).forEach(relEv);
+const evPlanDate=s=>new Date(s+'T00:00:00').getTime();
+function evActive(){const t=now();
+ if(S.evTest&&t<S.evTest.start+(S.evTest.type==='marchand'?3:EVDAYS)*EVD)return S.evTest;
+ for(const p of EVENT_PLAN){const st=evPlanDate(p.start),len=(p.type==='marchand'?3:EVDAYS)*EVD;if(t>=st&&t<st+len)return {ev:p.ev,type:p.type,start:st}}
+ return null}
+const evKey=E=>E.id||(E.ev+'@'+E.start);
+const evName=E=>(EVTS.find(e=>e[0]===E.ev)||[0,E.ev])[1];
+const evPeople=E=>pplName(E.ev)[0];
+const evChars=E=>DEVCHARS.concat(CHARS).filter((c,i,a)=>c&&c.ev===E.ev&&a.findIndex(x=>x&&x.id===c.id)===i);
+const evDay=E=>Math.min(EVDAYS,Math.floor((now()-E.start)/EVD)+1);
+const evLeft=E=>Math.max(0,E.start+(E.type==='marchand'?3:EVDAYS)*EVD-now());
+const evPick=(E,rar,n)=>{const L=evChars(E).filter(c=>c.rar===rar);let h=hsh(evKey(E)+rar);const out=[];for(let k=0;k<L.length&&out.length<n;k++){h=(h*1103515245+12345)>>>0;const c=L[h%L.length];if(!out.includes(c))out.push(c)}return out};
+const evLeg=E=>{const L=evChars(E).filter(c=>c.rar==='l');return L[hsh(evKey(E)+'leg')%Math.max(1,L.length)]};
+const evGive=id=>{const had=S.crew[id]||0;if(had<LVN[9])S.crew[id]=had+1};
+/* bonus des personnages du peuple de l'événement : +10 % par personnage possédé, ×2 avec le légendaire de l'événement */
+const evMult=E=>{const own=evChars(E).filter(c=>S.crew[c.id]).length,lg=evLeg(E);return (1+own*.1)*(lg&&S.crew[lg.id]?2:1)};
+function evState(E){S.evs=S.evs||{};const k=evKey(E);let s=S.evs[k];
+ if(!s){s=S.evs[k]={days:[],tok:0,gift:0,leg:0,shop:{},p:{}};if(E.type!=='marchand'){s.gift=1;const g=[...evPick(E,'c',1),...evPick(E,'r',1)];g.forEach(c=>evGive(c.id));if(g.length)setTimeout(()=>toast(`Événement ${evName(E)} : ${g.map(c=>c.n).join(' et ')} rejoignent ton équipage, offerts !`),300)}S.evRel=S.evRel||[];if(!S.evRel.includes(E.ev)){S.evRel.push(E.ev)}relEv(E.ev);
+  const p0=Math.max(300,power());
+  if(E.type==='boss')s.p={hp:Math.round(p0*55),dmg:0,ch:3,chT:now(),ms:[]};
+  if(E.type==='invasion')s.p={p0:Math.round(p0*.5),won:0,lost:0};
+  if(E.type==='course'){const val=Object.keys(S.res).reduce((a,r)=>a+(RES[r]?(S.res[r]||0)*rv(r):0),0);s.p={pts:0,tiers:[],base:Math.max(2000,Math.round(val*.3))}}
+  if(E.type==='faille')s.p={room:0,p0:Math.round(p0*.45),wait:0,log:[]};
+  if(E.type==='marchand')s.p={bought:[]};
+  save()}
+ return s}
+/* calendrier spécial (30 jours) */
+const EVCAL=d=>d===1?['big1','Pack de l’événement de bienvenue']:d===7?['c2','Un 2e commun du peuple offert']:d===14?['r2','Un 2e rare du peuple offert']:d===30?['big','Pack de l’événement + 300 jetons']:d%5===0?['pk','Pack de l’événement']:d%3===0?['frag','15 fragments du peuple']:d%4===0?['tk','Accélérateur de 1 h']:['tok','80 jetons'];
+const EVLEG=20;
+function evClaim(){const E=evActive();if(!E||E.type==='marchand')return;const s=evState(E),d=evDay(E);if(s.days.includes(d))return;s.days.push(d);shopInit();
+ const r=EVCAL(d);let msg=r[1],pk=0;
+ if(r[0]==='big1')pk=1;
+ else if(r[0]==='c2')evPick(E,'c',2).slice(1).forEach(c=>evGive(c.id));
+ else if(r[0]==='r2')evPick(E,'r',2).slice(1).forEach(c=>evGive(c.id));
+ else if(r[0]==='pk')pk=1;else if(r[0]==='big'){pk=1;s.tok+=300}
+ else if(r[0]==='frag')S.frag[E.ev]=(S.frag[E.ev]||0)+15;else if(r[0]==='tk')S.tk.h1++;else s.tok+=80;
+ save();if(pk)openPack('ev:'+E.ev,1);toast(`Calendrier de l’événement · jour ${d} : ${msg}`);render()}
+function evLegClaim(){const E=evActive();if(!E)return;const s=evState(E),lg=evLeg(E);if(s.leg||s.days.length<EVLEG||!lg)return;s.leg=1;evGive(lg.id);save();toast(`${lg.n} rejoint ton équipage !`);render()}
+/* boutique de l'événement (jetons) */
+const EVSHOP=E=>[['pack','Pack de l’événement · 4 cartes',150,99],['frag','10 fragments du peuple',60,99],['tk','Accélérateur de 1 h',40,10],['sh','25 éclats',50,10],...evChars(E).filter(c=>c.rar==='e').map(c=>['ch_'+c.id,c.n+' (épique)',450,1])];
+function evBuy(k){const E=evActive();if(!E)return;const s=evState(E),it=EVSHOP(E).find(x=>x[0]===k);if(!it)return;const n=s.shop[k]||0;if(n>=it[3]||s.tok<it[2])return;s.tok-=it[2];s.shop[k]=n+1;shopInit();
+ if(k==='pack'){save();openPack('ev:'+E.ev,1);return}if(k==='frag')S.frag[E.ev]=(S.frag[E.ev]||0)+10;else if(k==='tk')S.tk.h1++;else if(k==='sh')S.shards+=25;else if(k.startsWith('ch_'))evGive(k.slice(3));
+ save();toast('Achat effectué');render()}
+/* modes de jeu */
+const BOSSMS=[[.25,'25 %','200 jetons + Pack de l’événement'],[.5,'50 %','300 jetons + 60 éclats'],[.75,'75 %','400 jetons + 2 accélérateurs de 8 h'],[1,'100 %','600 jetons + Pack Céleste']];
+function bossCharge(s){const p=s.p,per=8*36e5;while(p.ch<3&&now()-p.chT>=per){p.ch++;p.chT+=per}if(p.ch>=3)p.chT=now()}
+function evAct(a,x){const E=evActive();if(!E)return;const s=evState(E),p=s.p,m=evMult(E);shopInit();
+ if(a==='boss'){bossCharge(s);if(p.ch<1||p.dmg>=p.hp)return;p.ch--;if(p.ch===2)p.chT=now();const d=Math.round(power()*(.8+Math.random()*.4)*m);p.dmg=Math.min(p.hp,p.dmg+d);const tk=Math.max(10,Math.round(d/p.hp*2500));s.tok+=tk;
+  let extra='';BOSSMS.forEach((q,i)=>{if(p.dmg>=p.hp*q[0]&&!p.ms.includes(i)){p.ms.push(i);extra+=` · palier ${q[1]} : ${q[2]}`;
+   if(i===0){s.tok+=200;setTimeout(()=>openPack('ev:'+E.ev,1),400)}if(i===1){s.tok+=300;S.shards+=60}if(i===2){s.tok+=400;S.tk.h8+=2}if(i===3){s.tok+=600;setTimeout(()=>openPack('celeste',1),400)}}});
+  save();toast(`Assaut : ${fmt(d)} dégâts · +${tk} jetons${extra}`);render();return}
+ if(a==='wave'){const due=Math.min(EVDAYS,evDay(E))-p.won;if(due<1)return;const n=p.won+1,req=Math.round(p.p0*Math.pow(1.12,n-1)),pw=power()*m;
+  if(pw>=req){p.won=n;const tk=40+n*6+(n%5===0?150:0);s.tok+=tk;save();toast(`Vague ${n} repoussée ! +${tk} jetons${n%5===0?' (vague majeure)':''}`)}
+  else{p.lost++;S.army.soldat=Math.floor((S.army.soldat||0)*.9);save();toast(`Vague ${n} trop forte (${fmt(req)} de puissance requise) : tu perds 10 % de tes soldats`)}
+  render();return}
+ if(a==='give'){const r=x,have=Math.floor(S.res[r]||0),n=Math.floor(have*(S.evPart||.25));if(n<1)return;S.res[r]=have-n;const pts=Math.round(n*rv(r)*(1+(m-1)*.5));p.pts+=pts;
+  const T=[1,3,7,15,30,60].map(k=>k*p.base);let extra='';T.forEach((v,i)=>{if(p.pts>=v&&!p.tiers.includes(i)){p.tiers.push(i);const tk=100+i*80;s.tok+=tk;extra+=` · palier ${i+1} : +${tk} jetons`;if(i===2)setTimeout(()=>openPack('ev:'+E.ev,1),400);if(i===5)setTimeout(()=>openPack('celeste',1),400)}});
+  save();toast(`${fmt(n)} ${RES[r].n} livrés · +${fmt(pts)} points${extra}`);render();return}
+ if(a==='room'){if(p.room>=15||now()<p.wait)return;const i=p.room,ty=faRoom(E,i),req=Math.round(p.p0*(1+i*.18)*(i===14?1.8:1));
+  if(ty==='combat'||ty==='boss'){if(power()*m>=req){p.room++;const tk=50+i*15+(ty==='boss'?400:0);s.tok+=tk;p.wait=now()+2*36e5;if(ty==='boss')setTimeout(()=>openPack('ev:'+E.ev,1),400);save();toast(`Salle ${i+1} conquise ! +${tk} jetons`)}else{p.wait=now()+2*36e5;save();toast(`Salle ${i+1} : ennemis trop forts (${fmt(req)} requis). Réessaie dans 2 h.`)}}
+  else if(ty==='tresor'){p.room++;const tk=80+i*20;s.tok+=tk;S.shards+=10+i;save();toast(`Trésor ! +${tk} jetons et +${10+i} éclats`)}
+  render();return}
+ if(a==='choice'){if(p.room>=15||now()<p.wait||faRoom(E,p.room)!=='choix')return;const i=p.room;p.room++;
+  if(x==='risk'){if(Math.random()<.5){const tk=(100+i*25)*2;s.tok+=tk;toast(`Le pari paie : +${tk} jetons !`)}else{p.wait=now()+4*36e5;toast('Piège ! Ton escouade doit se reposer 4 heures.')}}
+  else{S.frag[E.ev]=(S.frag[E.ev]||0)+12;toast('Tu prends le chemin sûr : +12 fragments du peuple')}
+  save();render();return}
+ if(a==='mbuy'){const it=mOffers(E).find(o=>o.k===x);if(!it||p.bought.includes(x))return;if(it.cost.some(([r,n])=>(S.res[r]||0)<n))return;it.cost.forEach(([r,n])=>S.res[r]-=n);p.bought.push(x);it.give();save();toast(`Échange conclu : ${it.n}`);render();return}}
+const faRoom=(E,i)=>i===14?'boss':[2,6,10].includes(i)?'tresor':[4,8,12].includes(i)?'choix':'combat';
+function mOffers(E){const rs=[...new Set(BODIES.slice(0,S.unlocked).flatMap(b=>b.res))].slice(-4),h=hsh(evKey(E));
+ const pool=CHARS.filter(c=>!c.hidden&&'re'.includes(c.rar)&&!(c.ev&&'lux'.includes(c.rar))),c1=pool[h%Math.max(1,pool.length)],c2=pool[(h>>5)%Math.max(1,pool.length)];
+ const amt=i=>Math.round(400*Math.pow(1.35,S.unlocked)*(1+i*.5)/rv(rs[i%rs.length]||'fer')*rv(rs[0]||'fer'));
+ return [c1&&{k:'c1',n:c1.n+' ('+RAR[c1.rar]+')',cost:[[rs[0],amt(0)],[rs[1]||rs[0],amt(1)]],give:()=>evGive(c1.id)},
+  c2&&c2!==c1&&{k:'c2',n:c2.n+' ('+RAR[c2.rar]+')',cost:[[rs[2]||rs[0],amt(2)]],give:()=>evGive(c2.id)},
+  {k:'tk',n:'2 accélérateurs de 8 h',cost:[[rs[3]||rs[0],amt(1)]],give:()=>{S.tk.h8+=2}},
+  {k:'nova',n:'Pack Nova',cost:[[rs[1]||rs[0],amt(2)]],give:()=>setTimeout(()=>openPack('nova',1),300)}].filter(Boolean).map(o=>({...o,cost:o.cost.filter(c=>c[0])}))}
+const evTime=ms=>{const t=Math.ceil(ms/6e4),d=Math.floor(t/1440),h=Math.floor(t%1440/60),mn=t%60;return d?`${d} j ${h} h`:h?`${h} h ${mn} min`:`${mn} min`};
+function vEvt(){const E=evActive();if(!E)return head('Événement','Aucun événement en cours')+'<p class="mut">Aucun événement n’est en cours. Le prochain sera annoncé ici.</p>';
+ const s=evState(E),p=s.p,T=EVTYPES[E.type],d=evDay(E),lg=evLeg(E),col=pplName(E.ev)[1],m=evMult(E);
+ let h=`<div class="evh" style="--ec:${col}"><img src="${pkImg('ev:'+E.ev)}" alt=""><div><small>ÉVÉNEMENT · ${T.n.toUpperCase()}</small><b>${evName(E)}</b><span>Fin dans ${evTime(evLeft(E))}${E.type==='marchand'?'':` · jour ${d} / ${EVDAYS}`}</span></div><div class="evtok"><b>${s.tok}</b><small>jetons</small></div></div><p class="mut">${T.d}</p>`;
+ if(E.type!=='marchand'){const gf=[...evPick(E,'c',1),...evPick(E,'r',1)];h+=`<p class="mut">Offerts dès le début : <b>${gf.map(c=>c.n).join(' et ')}</b>. Un 2e commun le jour 7, un 2e rare le jour 14.</p><p class="mut">Bonus du peuple ${evPeople(E)} : ×${m.toFixed(1).replace('.',',')} (+10 % par personnage ${evPeople(E)} possédé, doublé avec ${lg?lg.n:'le légendaire'}).</p>`}
+ /* mode de jeu */
+ if(E.type==='boss'){bossCharge(s);const pc=p.dmg/p.hp;h+=`<div class="panel evb"><div class="ph"><b>Super gardien du peuple ${evPeople(E)}</b><span class="lvb">${fmt(p.hp-p.dmg)} PV restants</span></div><div class="evbar"><i style="width:${(pc*100).toFixed(1)}%"></i>${BOSSMS.map(q=>`<em style="left:${q[0]*100}%"></em>`).join('')}</div>
+  <div class="evms">${BOSSMS.map((q,i)=>`<span class="${p.ms.includes(i)?'ok':''}">${q[1]} · ${q[2]}</span>`).join('')}</div>
+  <p class="mut">Assauts disponibles : <b>${p.ch} / 3</b>${p.ch<3?` · prochain dans ${evTime(8*36e5-(now()-p.chT))}`:''}. Dégâts ≈ ta puissance × bonus du peuple.</p><button class="btn big" data-act="eva:boss" ${p.ch<1||p.dmg>=p.hp?'disabled':''}>${p.dmg>=p.hp?'Gardien vaincu !':'Lancer un assaut'}</button></div>`}
+ if(E.type==='invasion'){const due=Math.min(EVDAYS,d)-p.won,n=p.won+1,req=Math.round(p.p0*Math.pow(1.12,n-1));h+=`<div class="panel"><div class="ph"><b>Vagues repoussées</b><span class="lvb">${p.won} / ${EVDAYS}</span></div><div class="evbar"><i style="width:${p.won/EVDAYS*100}%"></i></div>
+  <p class="mut">${due>0?`<b>${due} vague${due>1?'s':''}</b> aux portes. Prochaine : vague ${n}, puissance requise <b>${fmt(req)}</b> (la tienne avec le bonus : ${fmt(Math.round(power()*m))}).`:'Aucune vague pour l’instant : la suivante arrive demain.'} Toutes les 5 vagues : vague majeure, +150 jetons.</p><button class="btn big" data-act="eva:wave" ${due<1?'disabled':''}>Repousser la vague ${n}</button></div>`}
+ if(E.type==='course'){const T6=[1,3,7,15,30,60].map(k=>k*p.base),nx=T6.find(v=>p.pts<v),rs=[...new Set(BODIES.slice(0,S.unlocked).flatMap(b=>b.res))];S.evPart=S.evPart||.25;
+  h+=`<div class="panel"><div class="ph"><b>Points livrés</b><span class="lvb">${fmt(p.pts)}${nx?' / '+fmt(nx):''}</span></div><div class="evbar"><i style="width:${Math.min(100,p.pts/T6[5]*100)}%"></i>${T6.map(v=>`<em style="left:${v/T6[5]*100}%"></em>`).join('')}</div>
+  <div class="evms">${T6.map((v,i)=>`<span class="${p.tiers.includes(i)?'ok':''}">Palier ${i+1} · ${fmt(v)}</span>`).join('')}</div>
+  <p class="mut">Touche une ressource pour livrer <b>${Math.round(S.evPart*100)} %</b> de ton stock. <button class="btn ghost" data-act="evpart">Changer (25 % / 50 % / 100 %)</button></p>
+  <div class="evres">${rs.map(r=>`<button data-act="eva:give:${r}" ${(S.res[r]||0)<1?'disabled':''}><img src="${RI(r)}" alt=""><b>${RES[r].n}</b><small>${fmt(Math.floor(S.res[r]||0))} · ×${rv(r).toFixed(1).replace('.',',')} pt</small></button>`).join('')}</div></div>`}
+ if(E.type==='faille'){const i=p.room,ty=i<15?faRoom(E,i):null,wt=p.wait>now(),req=Math.round(p.p0*(1+i*.18)*(i===14?1.8:1));
+  h+=`<div class="panel"><div class="ph"><b>Faille · salle ${Math.min(15,i+1)} / 15</b><span class="lvb">${i>=15?'Faille terminée !':{combat:'Combat',boss:'Gardien de la faille',tresor:'Trésor',choix:'Choix'}[ty]}</span></div>
+  <div class="evrooms">${Array.from({length:15},(_,k)=>`<span class="${k<i?'ok':k===i?'cur':''}">${{combat:'⚔',boss:'☠',tresor:'◆',choix:'?'}[faRoom(E,k)]}</span>`).join('')}</div>
+  ${i>=15?'<p class="mut">Tu as vaincu le gardien de la faille. Bravo, commandant !</p>':wt?`<p class="mut">Ton escouade se repose : salle suivante dans ${evTime(p.wait-now())}.</p>`:
+   ty==='choix'?`<p class="mut">Deux chemins s’offrent à toi.</p><div class="evch"><button class="btn" data-act="eva:choice:risk">Chemin risqué · 50 % : jetons ×2, sinon 4 h de repos</button><button class="btn ghost" data-act="eva:choice:safe">Chemin sûr · 12 fragments</button></div>`:
+   ty==='tresor'?`<button class="btn big" data-act="eva:room">Ouvrir le trésor</button>`:
+   `<p class="mut">Puissance requise : <b>${fmt(req)}</b> (la tienne avec le bonus : ${fmt(Math.round(power()*m))}).</p><button class="btn big" data-act="eva:room">${ty==='boss'?'Affronter le gardien de la faille':'Entrer dans la salle'}</button>`}</div>`}
+ if(E.type==='marchand'){h+=`<div class="panel"><div class="ph"><b>Marchandises</b><span class="lvb">1 exemplaire</span></div>${mOffers(E).map(o=>{const ok=!p.bought.includes(o.k)&&o.cost.every(([r,n])=>(S.res[r]||0)>=n);return `<div class="evof"><span><b>${o.n}</b><small>${o.cost.map(([r,n])=>`<img class="ico" src="${RI(r)}" alt="">${fmt(n)} ${RES[r].n}`).join(' · ')}</small></span><button class="btn" data-act="eva:mbuy:${o.k}" ${ok?'':'disabled'}>${p.bought.includes(o.k)?'Acheté':'Échanger'}</button></div>`}).join('')}</div>`;return h}
+ /* calendrier spécial */
+ h+=`<div class="panel"><div class="ph"><b>Calendrier de l’événement</b><span class="lvb">${s.days.length} / ${EVDAYS} jours</span></div><div class="evcal">${Array.from({length:EVDAYS},(_,k)=>{const dd=k+1,r=EVCAL(dd),got=s.days.includes(dd);return `<div class="${got?'got':''}${dd===d?' td':''}${['big1','c2','r2','big'].includes(r[0])?' bg':''}" title="${r[1]}"><b>${dd}</b><i>${{big1:'★',c2:'♦',r2:'♦',big:'✦',pk:'▣',frag:'◈',tk:'⏩',tok:'●'}[r[0]]}</i></div>`}).join('')}</div>
+  <p class="mut">Aujourd’hui : <b>${EVCAL(d)[1]}</b>.</p><button class="btn big" data-act="evclaim" ${s.days.includes(d)?'disabled':''}>${s.days.includes(d)?'Déjà récupéré · reviens demain':'Récupérer le jour '+d}</button>
+  ${lg?`<div class="evleg" style="--rc:var(--l)">${card(lg,true,true)}<div><small>LÉGENDAIRE DE L’ÉVÉNEMENT</small><b>${lg.n}</b><span>Connecte-toi ${EVLEG} jours sur ${EVDAYS} pour le débloquer (${Math.min(EVLEG,s.days.length)} / ${EVLEG}).</span><button class="btn" data-act="evleg" ${s.leg||s.days.length<EVLEG?'disabled':''}>${s.leg?'Débloqué':'Débloquer'}</button></div></div>`:''}</div>`;
+ /* boutique */
+ h+=`<div class="panel"><div class="ph"><b>Boutique de l’événement</b><span class="lvb">${s.tok} jetons</span></div>${EVSHOP(E).map(([k,n,c,mx])=>{const b=s.shop[k]||0;return `<div class="evof"><span><b>${n}</b><small>${mx<99?`${b} / ${mx} achetés`:''}</small></span><button class="btn" data-act="evbuy:${k}" ${b>=mx||s.tok<c?'disabled':''}>${b>=mx?'Épuisé':c+' jetons'}</button></div>`}).join('')}</div>`;
+ return h}
+
 /* boutique */
 function shopTab(){shopInit();
  if(packTab==='offres'){const left=24*36e5-(now()-new Date(new Date(now()).setHours(0,0,0,0)));
@@ -1819,6 +1949,9 @@ function devPack(kind){const ev=kind.startsWith('ev:')?kind.slice(3):kind==='nyx
  packShow(kind,got)}
 function vDev(){if(shipSel!==devShip)shipSel=devShip;const b=BY[devShip],evc=ALLC().filter(c=>c.ev===devEv);
  let h=head('Développement','Page de test, hors partie : rien n’est enregistré ni dépensé ici.');
+ {const E=evActive();h+=`<div class="panel"><div class="ph"><b>Tester un événement</b><span class="lvb">${E?'en cours : '+evName(E)+' · '+EVTYPES[E.type].n:'aucun en cours'}</span></div><p class="mut">Le programme officiel (EVENT_PLAN) est vide : aucun événement n’est lancé pour les joueurs. Ici tu peux en lancer un pour tester sur ta partie (durée normale : 30 jours, 3 jours pour le marchand).</p>
+  <div class="devevf"><select id="devevp">${EVTS.filter(([id])=>ALLC().some(c=>c.ev===id&&c.rar==='l')).map(([id,n])=>`<option value="${id}">${n}</option>`).join('')}</select><select id="devevt">${Object.keys(EVTYPES).map(k=>`<option value="${k}">${EVTYPES[k].n}</option>`).join('')}</select><button class="btn" data-act="devevt">Lancer le test</button></div>
+  ${S.evTest?'<div class="devevf"><button class="btn ghost" data-act="goto:evt">Ouvrir l’événement</button><button class="btn ghost" data-act="devevday">Avancer d’un jour</button><button class="btn ghost" data-act="devevstop">Arrêter le test</button></div>':''}</div>`}
  {const aw=ALLC().filter(c=>ALTS.has(c.id)).sort((x,y)=>RORD.indexOf(y.rar)-RORD.indexOf(x.rar));
   h+=`<div class="panel"><div class="ph"><b>Cartes d’éveil</b><span class="lvb">${aw.length} illustrations</span></div><p class="mut">Les illustrations débloquées au niveau 10, avec leur cadre. Touche une carte pour la voir en grand.</p>
   <div class="devawk">${aw.map(c=>`<button data-act="devawk:${c.id}" style="--rc:var(--${c.rar})"><span><img src="art/alt/${c.id}-card.webp" alt="" loading="lazy"><i></i></span><b>${c.n}</b><small>${c.rar==='u'?'Légendaire ultra':RAR[c.rar]}</small></button>`).join('')}</div></div>`}
@@ -1838,7 +1971,7 @@ function vDev(){if(shipSel!==devShip)shipSel=devShip;const b=BY[devShip],evc=ALL
  ${gen.length?`<div class="devcards">${srt(gen).map(c=>`<div class="devc" data-act="devimg:${c.id}">${card(c,true,true)}<small>${RAR[c.rar]}</small></div>`).join('')}</div>`:'<p class="mut">Aucune illustration générée pour l’instant.</p>'}
  ${todo.length?`<h3 class="devtodo">Encore à générer · ${todo.length}</h3><ul class="devtl">${srt(todo).map(c=>`<li><b style="color:var(--${c.rar})">${RAR[c.rar]}</b> ${c.n}</li>`).join('')}</ul>`:'<p class="mut">Toutes les cartes de cet événement sont générées.</p>'}`})()}</div>`;
  return h}
-const VIEWS={dev:vDev,col:vCol,ship:vShip,crew:vCrew,packs:vPacks,opts:vOpts,lab:vLab};
+const VIEWS={evt:vEvt,dev:vDev,col:vCol,ship:vShip,crew:vCrew,packs:vPacks,opts:vOpts,lab:vLab};
 function render(){collCheck();shopInit();
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
  const pg=$('#page'),sys=view==='sys';
@@ -1849,7 +1982,7 @@ function render(){collCheck();shopInit();
  if(view!=='dev'&&BODIES.findIndex(b=>b.id===shipSel)>=S.unlocked)shipSel='terre';
  if(view==='ship'||view==='dev')mountShip();
  if(view==='dev'){try{syncShip()}catch(e){}}
- {const T={sys:['CARTE STELLAIRE','SYSTÈME'],col:[S.pseudo?`CMDT ${S.pseudo.toUpperCase()} · COLONIE`:'CMDT · COLONIE',`COLONIE ${BY[sel].name.toUpperCase()}`],ship:[`CHANTIER ORBITAL · ${BY[shipSel].name.toUpperCase()}`,'ATELIER'],dev:['OUTILS','DÉVELOPPEMENT'],crew:['REGISTRE DE BORD','ÉQUIPAGE'],packs:['COMPTOIR','BOUTIQUE'],opts:['INVENTAIRE','STOCKS'],lab:['LABORATOIRE','RECHERCHE']}[view]||['COSMOS','COLONIES'];$('#hudK').textContent=T[0];$('#hudT').textContent=T[1]}
+ {const T={sys:['CARTE STELLAIRE','SYSTÈME'],col:[S.pseudo?`CMDT ${S.pseudo.toUpperCase()} · COLONIE`:'CMDT · COLONIE',`COLONIE ${BY[sel].name.toUpperCase()}`],ship:[`CHANTIER ORBITAL · ${BY[shipSel].name.toUpperCase()}`,'ATELIER'],dev:['OUTILS','DÉVELOPPEMENT'],crew:['REGISTRE DE BORD','ÉQUIPAGE'],packs:['COMPTOIR','BOUTIQUE'],evt:['ÉVÉNEMENT EN COURS','ÉVÉNEMENT'],opts:['INVENTAIRE','STOCKS'],lab:['LABORATOIRE','RECHERCHE']}[view]||['COSMOS','COLONIES'];$('#hudK').textContent=T[0];$('#hudT').textContent=T[1]}
  S.mast=S.mast||{};for(let k=0;k<S.unlocked;k++){const b=BODIES[k];if(!S.mast[b.id]&&mastered(b.id)){S.mast[b.id]=1;S.shards+=150;S.gold+=5000;save();setTimeout(()=>toast(`${b.name} maîtrisée ! Production ×1,5 sur ce monde, +5 % partout · +150 éclats · +5 000 or`),300)}}
  try{BODIES.forEach((b,k)=>{const o=byId[b.id];if(!o||!o.lab)return;const t=k<S.unlocked?mxTag(b.id):'',x=t?`${t} ${b.name}`:b.name;if(o.lab.textContent!==x)o.lab.textContent=x;o.lab.classList.toggle('mx',!!t)})}catch(e){}
  document.body.classList.toggle('railoff',!S.rail);
@@ -1880,9 +2013,10 @@ function openPack(kind,free){
  const t=now();shopInit();S.pk1=1;
  if(free){}else if(kind==='std'){const n=pkN(t);if(!n)return;S.packT=n>=PKMAX?t-(PKMAX-1)*pkI():S.packT+pkI()}else if(PACKX[kind]){if(S.shards<PACKX[kind].cost)return;S.shards-=PACKX[kind].cost}else{if(S.gold<ELITE)return;S.gold-=ELITE}
  const got=[];
- for(let n=0;n<(PACKX[kind]&&PACKX[kind].cards||3);n++){
-  let x=Math.random()*100,ri=0;const o=ODDS[kind];while(ri<5&&x>=o[ri]){x-=o[ri];ri++}
-  const pool=CHARS.filter(c=>c.rar===RORD[ri]&&(kind==='nyx'?c.ev==='nyx':!(c.ev&&'lux'.includes(c.rar)))).flatMap(c=>c.hidden?[c]:[c,c,c]),c=pool[Math.floor(Math.random()*pool.length)];
+ const evk=kind.startsWith('ev:')?kind.slice(3):null;
+ for(let n=0;n<(evk?4:PACKX[kind]&&PACKX[kind].cards||3);n++){
+  let x=Math.random()*100,ri=0;const o=ODDS[kind]||ODDS.nyx;while(ri<5&&x>=o[ri]){x-=o[ri];ri++}
+  let pool=CHARS.filter(c=>c.rar===RORD[ri]&&(evk?c.ev===evk:kind==='nyx'?c.ev==='nyx':!(c.ev&&'lux'.includes(c.rar)))).flatMap(c=>c.hidden?[c]:[c,c,c]);if(!pool.length)pool=CHARS.filter(c=>evk?c.ev===evk:true);const c=pool[Math.floor(Math.random()*pool.length)];
   const had=S.crew[c.id]||0,l0=lvlOf(c.id);let tag;
   const fp=pplOf(c),fg=had?FGAIN[c.rar]:0;if(fg)S.frag[fp]=(S.frag[fp]||0)+fg;if(had>=LVN[9]){S.gold+=25;S.shards+=2;tag=`+25 or · +2 éclats · +${fg} fragments`}else{S.crew[c.id]=had+1;tag=!had?'Nouveau':(lvlOf(c.id)>l0?`Niveau ${lvlOf(c.id)}`:'Doublon')+` · +${fg} fragments`}
   got.push({c,tag})}
@@ -2022,6 +2156,14 @@ document.addEventListener('click',e=>{
  else if(a==='calclaim'){calClaim();return}
  else if(a==='tutnext'){S.tut++;tutKey='';tutMiss=0;tutSt=-1;if(S.tut>=TUT.length)S.tutR=0;save();tutTick();return}
  else if(a==='col3d'){S.col3d=c3on()?0:1;if(C3&&C3.fail&&S.col3d)C3=null;save();render();return}
+ else if(a==='eva'){evAct(x,y);return}
+ else if(a==='evclaim'){evClaim();return}
+ else if(a==='evleg'){evLegClaim();return}
+ else if(a==='evbuy'){evBuy(x);return}
+ else if(a==='evpart'){S.evPart=S.evPart===.25?.5:S.evPart===.5?1:.25;render();return}
+ else if(a==='devevt'){const v=$('#devevp').value,ty=$('#devevt').value;S.evTest={ev:v,type:ty,start:now(),id:v+'-'+ty+'@'+now()};save();view='evt';render();return}
+ else if(a==='devevstop'){delete S.evTest;save();render();return}
+ else if(a==='devevday'){if(S.evTest){S.evTest.start-=EVD;save();render()}return}
  else if(a==='tutback'){S.tut=Math.max(0,S.tut-1);tutKey='';tutMiss=0;tutSt=-1;save();tutTick();return}
  else if(a==='tutreplay'){S.tut=0;S.tutR=1;tutKey='';tutMiss=0;tutSt=-1;view='col';sel='terre';plot=0;picker=null;save();render();tutTick();return}
  else if(a==='tutskip'){S.tut=99;S.tutR=0;tutKey='';save();tutOff();tutTick();return}
