@@ -884,6 +884,7 @@ h2.v3h{margin:0;font-family:var(--disp);font-weight:800;font-size:28px;letter-sp
 .v3more{display:grid;gap:6px;margin:10px 0}.v3more>div{display:flex;gap:10px;align-items:center;padding:8px 10px;background:rgba(10,18,34,.75);border-left:2px solid var(--rc,#46e1ff)}
 .v3more small{display:block;font-size:10px;letter-spacing:.1em;color:#7f93b0}.v3more b{display:block;font-size:13px;color:#e6f0ff}.v3more span{display:block;font-size:11.5px;color:#a9bbd8}
 .v3more .tal{border-left-color:#ffb648}.v3more .tal b{color:#ffd28a}.v3more .awkrow{border-left-color:#ff7bd0}
+.v3fav{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}.v3fav label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#9fb3cc;text-transform:uppercase}.v3fav select{flex:1;min-width:160px}
 .evbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.evg{border-color:#ffb648;color:#ffd27a}
 .evh{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--ec);border-radius:12px;background:radial-gradient(90% 140% at 15% 50%,color-mix(in srgb,var(--ec) 30%,transparent),rgba(6,8,18,.95) 70%);margin-bottom:8px}.evh img{width:64px;flex:none}.evh>div:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.evh small{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ec)}.evh b{font-family:var(--disp);font-size:18px;color:#fff}.evh span{font-size:11px;color:#c9d4e8}.evtok{text-align:center}.evtok b{display:block;font-size:22px;color:#ffd27a}.evtok small{color:#ffd27a}
 .evart{position:relative;border-radius:12px;overflow:hidden;margin:6px 0 10px;border:1px solid var(--ec)}.evart img{display:block;width:100%;max-height:44vh;object-fit:cover;object-position:50% 30%}.evart.invasion img,.evart.faille img{max-height:none;aspect-ratio:16/9}.evart span{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(4,6,14,.92));font-family:var(--disp);font-weight:800;letter-spacing:.08em;color:#fff;text-shadow:0 0 12px var(--ec)}
@@ -1365,7 +1366,7 @@ function fmt(n){n=Math.floor(n);if(n<1e4)return n.toLocaleString('fr-FR');if(n<1
 function fh(ms){const s=Math.max(0,Math.ceil(ms/1e3)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return h?`${h} h ${String(m).padStart(2,'0')}`:m?`${m} min ${String(r).padStart(2,'0')}`:`${s} s`}
 
 /* ---------- interface ---------- */
-let shipSel='terre',labB='tech',labSel=null,crewF='all',packTab='packs',partSel=null;
+let shipSel='terre',labB='tech',labSel=null,crewW='',crewF='all',packTab='packs',partSel=null;
 let view='col',sel='terre',plot=0,lockSel=null,picker=null,resetArm=false,toastT=0,hl=null,demo=-1;
 
 /* personnages d’événements pas encore lancés : visibles seulement dans la page de développement */
@@ -1576,7 +1577,9 @@ function vCrew(){
  <div class="v3team"><span class="v3vt">AFFECTÉS</span>${asg.length?asg.map(c=>`<button class="v3tm" style="--rc:var(--${c.rar})" data-act="char:${c.id}" aria-label="${c.n}, ${whereOf(c.id)}"><span>${c.art?`<img src="${cArt(c)}" alt="">`:'<b>?</b>'}</span></button>`).join(''):'<span class="v3te">Affecte des personnages depuis une colonie ou le vaisseau : ils apparaîtront ici.</span>'}</div>
  ${collPanel()}
  <div class="v3chips" role="group" aria-label="Filtrer par rareté">${FL.map(([k,n,col])=>`<button aria-pressed="${k===crewF}" data-act="crewf:${k}" style="--cc:${col}"><i></i>${n}</button>`).join('')}</div>
- <div class="grid">${VIS.filter(F[crewF]||F.all).map(c=>card(c,!!S.crew[c.id])).join('')}</div>`}
+ <div class="v3fav"><label for="crewW">Monde de prédilection</label><select id="crewW" data-crewworld><option value="">Tous les mondes</option>${BODIES.map((b,i)=>`<option value="${b.id}" ${crewW===b.id?'selected':''}>${b.name}${i<S.unlocked?'':' (pas encore atteint)'}</option>`).join('')}</select></div>
+ ${crewW?(()=>{const L=VIS.filter(c=>favOf(c)===crewW),o=L.filter(c=>S.crew[c.id]);return `<p class="mut">★ Personnages dont le monde de prédilection est <b>${BY[crewW].name}</b> : leur bonus est ×1,5 quand ils sont affectés sur ce monde. Tu en possèdes ${o.length} sur ${L.length}${o.length>=3?' : de quoi remplir les 3 postes d’équipage.':'.'}</p>`})():''}
+ <div class="grid">${VIS.filter(F[crewF]||F.all).filter(c=>!crewW||favOf(c)===crewW).sort((a,b)=>crewW?(S.crew[b.id]?1:0)-(S.crew[a.id]?1:0)||RORD.indexOf(b.rar)-RORD.indexOf(a.rar):0).map(c=>card(c,!!S.crew[c.id])).join('')||'<p class="mut">Aucun personnage ne correspond à ces filtres.</p>'}</div>`}
 function vPacks(){
  const od=k=>`<div class="odds">${RORD.split('').map((r,i)=>ODDS[k][i]?`<span style="color:var(--${r})">${RAR[r]} ${String(ODDS[k][i]).replace('.',',')} %</span>`:'').join('')}</div>`,
   P=PACKX.celeste,N=PACKX.nova,X=PACKX.nyx;
@@ -2074,7 +2077,7 @@ function refund(id,p){const b=BY[id],d=BT[p.t],c={};let a=0,bb=0;for(let k=0;k<p
  if(a)c[b.res[0]]=Math.round(a/2);if(bb)c[b.res[1]]=Math.round(bb/2);return c}
 function rush(o){const c=finCost(o.end);if(S.gold>=c){S.gold-=c;o.end=now()}else toast('Pas assez d’or')}
 
-document.addEventListener('change',e=>{const s=e.target.closest('select[data-opcmd]');if(s){opCmd[s.dataset.opcmd]=s.value||null;render()}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-crewworld]')){crewW=e.target.value;render();return}const s=e.target.closest('select[data-opcmd]');if(s){opCmd[s.dataset.opcmd]=s.value||null;render()}});
 document.addEventListener('click',e=>{
  const nb=e.target.closest('nav button');
  if(nb){const v=nb.dataset.v;picker=null;resetArm=false;lockSel=null;hl=null;demo=-1;if(tick())syncShip();
