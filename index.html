@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon2-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon2.png">
 <style>:root{color-scheme:dark}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -2008,7 +2008,7 @@ function vDev(){if(shipSel!==devShip)shipSel=devShip;const b=BY[devShip],evc=ALL
  ${todo.length?`<h3 class="devtodo">Encore à générer · ${todo.length}</h3><ul class="devtl">${srt(todo).map(c=>`<li><b style="color:var(--${c.rar})">${RAR[c.rar]}</b> ${c.n}</li>`).join('')}</ul>`:'<p class="mut">Toutes les cartes de cet événement sont générées.</p>'}`})()}</div>`;
  return h}
 const VIEWS={evt:vEvt,dev:vDev,col:vCol,ship:vShip,crew:vCrew,packs:vPacks,opts:vOpts,lab:vLab};
-function evIcon(){const E=evActive(),ok=E&&['malvorn','chronides','solarques','nyx','solstice','abysses','machines','dragon','prisme'].includes(E.ev),u=ok?`art/evt/ico/${E.ev}.webp`:'icon-192.png';const i=$('#evico');if(i){i.hidden=!ok;if(ok&&i.getAttribute('src')!==u)i.src=u}let l=document.querySelector('link[rel="icon"]');if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l)}if(l.getAttribute('href')!==u)l.href=u}
+function evIcon(){const E=evActive(),ok=E&&['malvorn','chronides','solarques','nyx','solstice','abysses','machines','dragon','prisme'].includes(E.ev),u=ok?`art/evt/ico/${E.ev}.webp`:'icon2-192.png';const i=$('#evico');if(i){i.hidden=!ok;if(ok&&i.getAttribute('src')!==u)i.src=u}let l=document.querySelector('link[rel="icon"]');if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l)}if(l.getAttribute('href')!==u)l.href=u}
 function render(){collCheck();shopInit();try{evIcon()}catch(e){}
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
  const pg=$('#page'),sys=view==='sys';
