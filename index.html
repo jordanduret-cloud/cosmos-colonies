@@ -889,7 +889,14 @@ h2.v3h{margin:0;font-family:var(--disp);font-weight:800;font-size:28px;letter-sp
 .v3favb.on{border-color:#46e1ff;box-shadow:inset 0 0 18px rgba(70,225,255,.15)}
 .v3favb>span{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}.v3favb small{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#46e1ff}.v3favb b{font-family:var(--disp);font-weight:800;font-size:15px;letter-spacing:.08em;color:#eaf4ff;text-transform:uppercase}
 .v3favb em{font-style:normal;color:#46e1ff;font-size:11px}.v3pdot{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--pc) 45%,#000 120%);box-shadow:0 0 10px var(--pc)}
-.v3fw{flex-wrap:wrap;overflow:visible}.v3fw button small{font-family:var(--mono);font-size:9.5px;opacity:.75;margin-left:2px}.v3fw button.lk{opacity:.55}
+.v3wg{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:6px}
+.v3wg button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:7px 9px;min-height:44px;background:rgba(14,24,46,.92);border:1px solid rgba(120,170,230,.28);border-left:3px solid var(--pc);border-radius:6px}
+.v3wg button .v3pdot{grid-row:1/3;width:18px;height:18px}
+.v3wg button b{font-family:var(--disp);font-weight:700;font-size:12.5px;letter-spacing:.04em;color:#eaf4ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v3wg button small{font-family:var(--mono);font-size:10px;color:#9fc4e8}
+.v3wg button[aria-pressed="true"]{background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 32%,#0e182e),#0e182e);border-color:var(--pc);box-shadow:0 0 12px color-mix(in srgb,var(--pc) 45%,transparent)}
+.v3wg button[aria-pressed="true"] small{color:#fff}
+.v3wg button.lk b,.v3wg button.lk small{opacity:.55}
 .evbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.evg{border-color:#ffb648;color:#ffd27a}
 .evh{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--ec);border-radius:12px;background:radial-gradient(90% 140% at 15% 50%,color-mix(in srgb,var(--ec) 30%,transparent),rgba(6,8,18,.95) 70%);margin-bottom:8px}.evh img{width:64px;flex:none}.evh>div:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.evh small{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ec)}.evh b{font-family:var(--disp);font-size:18px;color:#fff}.evh span{font-size:11px;color:#c9d4e8}.evtok{text-align:center}.evtok b{display:block;font-size:22px;color:#ffd27a}.evtok small{color:#ffd27a}
 .evart{position:relative;border-radius:12px;overflow:hidden;margin:6px 0 10px;border:1px solid var(--ec)}.evart img{display:block;width:100%;max-height:44vh;object-fit:cover;object-position:50% 30%}.evart.invasion img,.evart.faille img{max-height:none;aspect-ratio:16/9}.evart span{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(4,6,14,.92));font-family:var(--disp);font-weight:800;letter-spacing:.08em;color:#fff;text-shadow:0 0 12px var(--ec)}
@@ -1583,7 +1590,7 @@ function vCrew(){
  ${collPanel()}
  <div class="v3chips" role="group" aria-label="Filtrer par rareté">${FL.map(([k,n,col])=>`<button aria-pressed="${k===crewF}" data-act="crewf:${k}" style="--cc:${col}"><i></i>${n}</button>`).join('')}</div>
  <div class="v3fav"><button class="v3favb${crewWO?' on':''}" data-act="crewwo" aria-expanded="${crewWO}"><span><small>MONDE DE PRÉDILECTION</small><b>${crewW?BY[crewW].name:'Tous les mondes'}</b></span>${crewW?`<i class="v3pdot" style="--pc:${BY[crewW].col}"></i>`:''}<em>${crewWO?'▲':'▼'}</em></button>
- ${crewWO?`<div class="v3chips v3fw" role="group" aria-label="Filtrer par monde de prédilection"><button aria-pressed="${!crewW}" data-act="crewworld:" style="--cc:#46e1ff"><i></i>Tous</button>${BODIES.map((b,i)=>`<button aria-pressed="${crewW===b.id}" data-act="crewworld:${b.id}" style="--cc:${b.col}" class="${i<S.unlocked?'':'lk'}"><i></i>${b.name}<small>${VIS.filter(c=>favOf(c)===b.id&&S.crew[c.id]).length}/${VIS.filter(c=>favOf(c)===b.id).length}</small></button>`).join('')}</div>`:''}</div>
+ ${crewWO?`<div class="v3wg" role="group" aria-label="Filtrer par monde de prédilection"><button aria-pressed="${!crewW}" data-act="crewworld:" style="--pc:#46e1ff"><i class="v3pdot"></i><b>Tous</b><small>${VIS.filter(c=>S.crew[c.id]).length}/${VIS.length}</small></button>${BODIES.map((b,i)=>`<button aria-pressed="${crewW===b.id}" data-act="crewworld:${b.id}" style="--pc:${b.col}" class="${i<S.unlocked?'':'lk'}"><i class="v3pdot"></i><b>${b.name}</b><small>${VIS.filter(c=>favOf(c)===b.id&&S.crew[c.id]).length}/${VIS.filter(c=>favOf(c)===b.id).length}</small></button>`).join('')}</div>`:''}</div>
  ${crewW?(()=>{const L=VIS.filter(c=>favOf(c)===crewW),o=L.filter(c=>S.crew[c.id]);return `<p class="mut">★ Personnages dont le monde de prédilection est <b>${BY[crewW].name}</b> : leur bonus est ×1,5 quand ils sont affectés sur ce monde. Tu en possèdes ${o.length} sur ${L.length}${o.length>=3?' : de quoi remplir les 3 postes d’équipage.':'.'}</p>`})():''}
  <div class="grid">${VIS.filter(F[crewF]||F.all).filter(c=>!crewW||favOf(c)===crewW).sort((a,b)=>crewW?(S.crew[b.id]?1:0)-(S.crew[a.id]?1:0)||RORD.indexOf(b.rar)-RORD.indexOf(a.rar):0).map(c=>card(c,!!S.crew[c.id])).join('')||'<p class="mut">Aucun personnage ne correspond à ces filtres.</p>'}</div>`}
 function vPacks(){
@@ -1791,7 +1798,16 @@ function shopTab(){shopInit();
  return null}
 const tutBox=(txt,btn)=>`<div class="tutin"><i class="tuta" aria-hidden="true">✦</i><p>${txt}</p><div>${btn?`<button class="btn" data-act="tutnext">${btn}</button>`:''}<button class="btn ghost" data-act="tutskip">${btn==='Terminer'?'Fermer':'Passer le tutoriel'}</button></div></div>`;
 const tgtCol=()=>{if(view!=='col')return '[data-v="col"]';if(sel!=='terre'){sel='terre';plot=0;render()}return null};
-const TUT=[
+const TUTL=[
+ {t:'Nouveau : la <b>recherche</b> ! Le laboratoire améliore ton empire pour toujours : plus de production, des bâtiments moins chers, une armée plus forte… Allons voir.',b:'Suivant',tg:()=>{if(view!=='lab'){view='lab';picker=null;render()}return null}},
+ {t:'Il te faut d’abord un <b>laboratoire</b>. Construis-en un sur une parcelle libre de la Terre avec le bouton en surbrillance.',done:()=>colOf('terre').some(c=>c&&c.t==='labo')||labLvl()>0,can:()=>colOf('terre').some(x=>!x),
+  tg:()=>{const c=tgtCol();if(c)return c;const col=colOf('terre');if(col[plot]){const f=col.findIndex(x=>!x);if(f>=0){plot=f;picker=null;render()}}return '[data-act="build:labo"]:not([data-block])'}},
+ {t:'Ton laboratoire est en construction. Termine-le tout de suite avec le bouton en surbrillance (or ou accélérateur ⏩).',done:()=>labLvl()>0,
+  tg:()=>{const c=tgtCol();if(c)return c;const i=colOf('terre').findIndex(x=>x&&x.t==='labo');if(i>=0&&plot!==i){plot=i;picker=null;render()}return '[data-act="fin"],[data-act^="tk:"]'}},
+ {t:'Voici ta première recherche, déjà sélectionnée : lance-la avec le bouton en surbrillance. Ensuite, tu pourras choisir librement dans l’arbre (chaque hexagone est un niveau d’amélioration).',start:()=>{S.tutLJ=S.lab.job?S.lab.job.end:0},done:()=>!!S.lab.job&&S.lab.job.end!==S.tutLJ,can:()=>!S.tutLJ,
+  tg:()=>{if(view!=='lab'){view='lab';picker=null;render()}return '[data-act="labgo"]:not([data-block])'}},
+ {t:'Bravo, ta première recherche est lancée ! Elle avance même jeu fermé. Une seule recherche à la fois : chaque niveau terminé améliore définitivement ton empire. Pense à revenir en lancer une nouvelle dès qu’elle est finie.',b:'Terminer'}];
+const TUTM=[
  {t:'Bienvenue, commandant ! Je vais te guider pas à pas : fais simplement ce que je te montre.',b:'C’est parti'},
  {t:'Voici ton système solaire, vu depuis l’espace. Tout commence sur la Terre, ton point de départ. Ton but : construire un vaisseau, partir coloniser les autres planètes et lunes, puis aller encore plus loin, jusqu’aux étoiles voisines.',b:'Suivant',clear:1,start:()=>{if(view!=='sys'){view='sys';try{focusOn('soleil',78)}catch(e){}render()}},tg:()=>{if(view!=='sys'){view='sys';try{focusOn('soleil',78)}catch(e){}render()}return null}},
  {t:'Construis un extracteur : touche le bouton « Construire » en surbrillance.',start:()=>{S.tutN=colOf('terre').filter(c=>c&&c.t!=='qg').length},done:()=>colOf('terre').filter(c=>c&&c.t!=='qg').length>(S.tutN??99),can:()=>colOf('terre').some(x=>!x),
@@ -1808,13 +1824,13 @@ const TUT=[
  {t:'<b>Boutique</b> : ouvre des packs de personnages, récupère ta récompense quotidienne dans le calendrier, échange tes ressources et achète des accélérateurs.',b:'Suivant',tg:()=>'nav [data-v="packs"]'},
  {t:'<b>Stocks et options</b> : tes ressources, ton armée, ton pseudo, la sauvegarde de ta partie et le bouton pour revoir ce tutoriel.',b:'Suivant',tg:()=>'#gear'},
  {t:'Parfait, tu connais l’essentiel ! Prochain objectif : améliorer ton vaisseau dans l’Atelier pour rejoindre la Lune. Bon vent, commandant !',b:'Terminer'}];
-let tutKey='',tutEl=null,tutMiss=0,tutSt=-1;
+let TUT=TUTM,tutKey='',tutEl=null,tutMiss=0,tutSt=-1;
 function tutHole(r){let h=$('#tuthole');if(!h){h=document.createElement('div');h.id='tuthole';document.body.appendChild(h)}
  if(!r){h.className='full';h.removeAttribute('style');h.hidden=false;return}h.className='';h.hidden=false;const m=6;Object.assign(h.style,{left:(r.left-m)+'px',top:(r.top-m)+'px',width:(r.width+2*m)+'px',height:(r.height+2*m)+'px'})}
 function tutOff(){const h=$('#tuthole');if(h)h.hidden=true;tutEl=null}
 const UNL=[['ops',()=>S.unlocked>=3,'Nouveau : opérations militaires','Sur chaque colonie, envoie tes troupes en expédition pour rapporter or, ressources et éclats. Choisis un commandant parmi tes personnages.'],
  ['gard',()=>S.unlocked>=4,'Nouveau : gardiens','Chaque monde est protégé par un gardien très résistant. Il faudra une dizaine d’assauts bien préparés pour le vaincre : la victoire rapporte un trophée et une grosse récompense.'],
- ['lab',()=>qgL('terre')>=3,'Nouveau : recherche','Le laboratoire est accessible depuis la colonie : chaque recherche améliore durablement la production, l’armée ou les coûts.']];
+ ['lab',()=>labLvl()>0||!reqs('terre','labo').length,'Nouveau : recherche','Le laboratoire est accessible depuis la colonie : chaque recherche améliore durablement la production, l’armée ou les coûts.']];
 function pseudoShow(re){let el=$('#psd');if(!el){el=document.createElement('div');el.id='psd';document.body.appendChild(el)}
  el.innerHTML=`<form class="calin psdin" id="psdf"><div class="calh"><small>${re?'PROFIL':'BIENVENUE À BORD'}</small><b>${re?'Changer de pseudo':'Comment t’appelles-tu, commandant ?'}</b></div><p class="mut">Ton pseudo sert à t’identifier dans le jeu${re?'':', et un Pack Nova de bienvenue t’attend juste après'}.</p><input id="psdi" maxlength="20" autocomplete="nickname" placeholder="Ton pseudo" value="${re&&S.pseudo?S.pseudo.replace(/"/g,''):''}" aria-label="Pseudo"><button class="btn big" type="submit">${re?'Enregistrer':'Commencer'}</button>${re?'<button class="btn ghost" type="button" data-act="psdclose">Annuler</button>':''}</form>`;el.hidden=false;
  $('#psdf').onsubmit=e=>{e.preventDefault();const v=$('#psdi').value.trim().replace(/[<>&"]/g,'').slice(0,20);if(v.length<2){$('#psdi').focus();return}S.pseudo=v;el.hidden=true;
@@ -1824,12 +1840,15 @@ function saveBox(mode){save();let el=$('#psd');if(!el){el=document.createElement
  el.innerHTML=mode==='exp'?`<div class="calin psdin"><div class="calh"><small>SAUVEGARDE</small><b>Exporter ma partie</b></div><p class="mut">Copie ce code et garde-le en lieu sûr (notes, message à toi-même). Il permet de retrouver ta partie sur n’importe quel téléphone avec « Importer ».</p><textarea id="svc" readonly rows="5">${code}</textarea><button class="btn big" data-act="svcopy">Copier le code</button><button class="btn ghost" data-act="psdclose">Fermer</button></div>`
  :`<div class="calin psdin"><div class="calh"><small>SAUVEGARDE</small><b>Importer une partie</b></div><p class="mut">Colle ici un code de sauvegarde. <b>Attention :</b> la partie actuelle de ce téléphone sera remplacée.</p><textarea id="svi" rows="5" placeholder="CC1:…"></textarea><p class="mut" id="sverr"></p><button class="btn big" data-act="svimp">Remplacer ma partie par celle-ci</button><button class="btn ghost" data-act="psdclose">Annuler</button></div>`;el.hidden=false}
 function tutTick(){if(!S.pseudo){tutOff();if(!$('#psd')||$('#psd').hidden)pseudoShow();return}if(S.tut===undefined)S.tut=(S.unlocked>1||colOf('terre').filter(Boolean).length>2)?99:0;S.seen=S.seen||{};
+ if(!S.tutSeq&&S.tut>=TUTM.length&&!S.seen.labtut&&(labLvl()>0||!reqs('terre','labo').length)){S.tutSeq='lab';S.seen.lab=1;S.tut=0;tutKey='';tutSt=-1;save()}
+ TUT=S.tutSeq==='lab'?TUTL:TUTM;
+ if(S.tutSeq==='lab'&&S.tut>=TUTL.length){S.tutSeq=null;S.seen.labtut=1;S.tut=99;TUT=TUTM;save()}
  let el=$('#tut');if(!el){el=document.createElement('div');el.id='tut';document.body.appendChild(el)}
  const blk=!$('#ov').hidden||(document.querySelector('#psd')&&!$('#psd').hidden)||(document.querySelector('#viewer')&&!$('#viewer').hidden);
  if(S.tut<TUT.length){if(blk){el.hidden=true;tutOff();return}const T=TUT[S.tut];
   if(tutSt!==S.tut){tutSt=S.tut;if(T.start)T.start()}
   if(T.done&&T.done()){S.tut++;tutKey='';tutMiss=0;tutSt=-1;save();return tutTick()}
-  const sel2=T.tg?T.tg():null,nav=sel2==='[data-v="col"]',t0=sel2&&!nav&&document.querySelector(sel2);tutMiss=T.tg&&!nav&&!t0?tutMiss+1:0;
+  const sel2=T.tg?T.tg():null,nav=sel2==='[data-v="col"]',t0=sel2&&!nav&&document.querySelector(sel2);tutMiss=T.tg&&!nav&&(!t0||t0.disabled)?tutMiss+1:0;
   const imp=!T.b&&((T.can&&!T.can())||tutMiss>8),nb=T.b||(imp?'Suivant':'');const k=S.tut+'|'+nav+'|'+imp;
   if(tutKey!==k){tutKey=k;
    const txt=nav?'Ouvre d’abord l’onglet <b>Colonie</b> en surbrillance, en bas de l’écran.':imp?T.t+'<br><i class="mut">Cette action n’est pas possible pour le moment (place, ressources ou personnages insuffisants) : passe à la suite.</i>':T.t;
@@ -2181,8 +2200,8 @@ document.addEventListener('click',e=>{
  else if(a==='devevstop'){delete S.evTest;save();render();return}
  else if(a==='devevday'){if(S.evTest){S.evTest.start-=EVD;save();render()}return}
  else if(a==='tutback'){S.tut=Math.max(0,S.tut-1);tutKey='';tutMiss=0;tutSt=-1;save();tutTick();return}
- else if(a==='tutreplay'){S.tut=0;S.tutR=1;tutKey='';tutMiss=0;tutSt=-1;view='col';sel='terre';plot=0;picker=null;save();render();tutTick();return}
- else if(a==='tutskip'){S.tut=99;S.tutR=0;tutKey='';save();tutOff();tutTick();return}
+ else if(a==='tutreplay'){S.tutSeq=null;S.tut=0;S.tutR=1;tutKey='';tutMiss=0;tutSt=-1;view='col';sel='terre';plot=0;picker=null;save();render();tutTick();return}
+ else if(a==='tutskip'){if(S.tutSeq==='lab'){S.seen.labtut=1;S.tutSeq=null}S.tut=99;S.tutR=0;tutKey='';save();tutOff();tutTick();return}
  else if(a==='tutseen'){S.seen[x]=1;save();tutTick();return}
  else if(a==='sbuy'){shopInit();const c=CH[x],pr=c&&OPRICE[c.rar];if(c&&S.shop.offers.includes(x)&&!S.shop.bought.includes(x)&&S.shards>=pr&&lvlOf(x)<10){S.shards-=pr;S.crew[x]=(S.crew[x]||0)+1;S.shop.bought.push(x);toast(`${c.n} rejoint ton équipage`)}}
  else if(a==='fbuy'){shopInit();const c=CH[x],pe=c&&pplOf(c),pr=c&&FCOST[c.rar];if(c&&(S.frag[pe]||0)>=pr&&lvlOf(x)<10){S.frag[pe]-=pr;const nw=!S.crew[x];S.crew[x]=(S.crew[x]||0)+1;toast(nw?`${c.n} rejoint ton équipage`:`${c.n} gagne une copie (niveau ${lvlOf(x)})`)}}
