@@ -952,6 +952,7 @@ h2.v3h{margin:0;font-family:var(--disp);font-weight:800;font-size:28px;letter-sp
 #mgc{display:block;border:1px solid rgba(255,211,110,.5);touch-action:none;border-radius:8px}
 #mgend{position:absolute;inset:40px 16px auto;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;padding:18px;background:rgba(10,8,24,.95);border:1px solid #ffd36e;border-radius:10px}#mgend b{font-size:18px;color:#ffe7a3}#mgend span{color:#e8eef8}
 
+.voy{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding:10px;border:1px solid var(--pc);background:color-mix(in srgb,var(--pc) 14%,transparent)}.voy>b{font-size:14px}.voy span{font-size:12.5px}.voy span b{font-family:var(--mono);color:var(--cy)}.voy .bar{display:block;height:5px}
 #pkv{position:fixed;inset:0;z-index:185;background:#050912;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 12px 24px}
 .pkvb{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .pkvh{display:flex;align-items:center;gap:12px;padding:12px;background:linear-gradient(135deg,rgba(70,225,255,.14),rgba(10,16,32,.9));border:1px solid rgba(70,225,255,.45);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
@@ -1396,11 +1397,14 @@ function accrue(dt){if(dt<=0)return;
   const c=goldRate(b.id);if(c)p.cr=Math.min(c*h,(p.cr||0)+c*dt)}}
 /* avance le temps en appliquant dans l'ordre les fins de chantier, d'entraînement et de fabrication ; renvoie true si quelque chose s'est terminé */
 function healCol(){for(const id in S.col){const c=S.col[id];if(!Array.isArray(c))continue;if(c.length>NPLOT)c.length=NPLOT;c.forEach((p,i)=>{if(!p)return;p.l=Math.min(MAXL,+p.l||0);if(p.end&&p.l>=MAXL){delete p.end;delete p.dur}if(p.end&&!(p.end>0)){delete p.end;delete p.dur}})}}
+function arrive(i){const b=BODIES[i];if(!b||S.unlocked!==i)return;S.unlocked++;if(S.unlocked===TRAP0)setTimeout(()=>toast('Un nouveau système apparaît au-delà de Proxima : TRAPPIST-1 et ses sept planètes'),2600);S.gold+=500;colOf(b.id);{const k=1+R('start')/100;S.res[b.res[0]]=(S.res[b.res[0]]||0)+Math.round(1200*k);S.res[b.res[1]]=(S.res[b.res[1]]||0)+Math.round(800*k)}syncLocks();
+   S.shards+=30;toast(`${b.name} atteinte · les troupes débarquent · +500 or · +30 éclats`);save()}
 function tick(){const t=now();healCol();let from=Math.min(S.last,t);const ev=[];
  for(let i=0;i<S.unlocked;i++)for(const p of colOf(BODIES[i].id))if(p&&p.end&&p.end<=t)ev.push([p.end,()=>{p.l++;delete p.end;delete p.dur;if(p.t==='qg')S.shards+=p.l}]);
  for(const k in S.train){const j=S.train[k];if(j.end<=t)ev.push([j.end,()=>{S.army[j.u]=(S.army[j.u]||0)+j.n;delete S.train[k]}])}
  (S.ops||[]).forEach(o=>{if(o.end<=t)ev.push([o.end,()=>{S.ops=S.ops.filter(x=>x!==o);toast(opResolve(o))}])});
  for(const id in S.ships){const sh=S.ships[id],j=sh.job;if(j&&j.end<=t)ev.push([j.end,()=>{sh.parts[j.p]=(sh.parts[j.p]||0)+1;sh.job=null;S.shards+=3*sh.parts[j.p]}])}
+ if(S.voy&&S.voy.end<=t){const v=S.voy;ev.push([v.end,()=>{S.voy=null;arrive(v.i)}])}
  if(S.lab.job&&S.lab.job.end<=t){const j=S.lab.job;ev.push([j.end,()=>{S.lab.lv[j.id]=(S.lab.lv[j.id]||0)+1;S.lab.job=null;RC=null;S.shards+=2}])}
  ev.sort((a,b)=>a[0]-b[0]);
  for(const e of ev){const at=Math.max(from,e[0]);accrue((at-from)/H);from=at;e[1]()}
@@ -1425,7 +1429,8 @@ const lnk=(t,s)=>`<button class="lnk" data-act="goreq:${t}">${s}<i>›</i></butt
 function pCost(id,k,L){const b=BY[id],m=Math.pow(1.6,L-1)*costMult('ship'),c={},d=SP[k];
  if(d.c[0])c[b.res[0]]=Math.round(d.c[0]*m);if(d.c[1])c[b.res[1]]=Math.round(d.c[1]*m);return c}
 const pGold=L=>40*L;
-const pTime=(k,L)=>Math.round(60*L*SP[k].tf*Math.max(.25,1-R('ptime')/100))*1000;
+const pTime=(k,L)=>{const sj=Math.max(0,BODIES.findIndex(b=>b.id===shipSel));return Math.round(1800*Math.pow(L,1.5)*SP[k].tf*(1+.15*sj)*Math.max(.25,1-R('ptime')/100))*1000};
+const VOYT=24*36e5;
 /* recherche : conditions, coût et durée d'un stade */
 function labReq(n){const o=[],lv=S.lab.lv;if(n.prev&&(lv[n.prev]||0)<3)o.push({s:`${LN[n.prev].name} niv. 3`});
  if(labLvl()<n.n+1)o.push({t:'labo',s:`Laboratoire niv. ${n.n+1}`});if(n.home){const i=BODIES.findIndex(v=>v.id===n.home);if(i>=S.unlocked)o.push({s:`Coloniser ${BODIES[i].name}`});else if(n.key==='rec'&&maxL(n.home,'caserne')<3)o.push({s:`Caserne de ${BODIES[i].name} niv. 3`})}else if(LTIER[n.n]>=S.unlocked)o.push({s:`Atteindre ${BODIES[LTIER[n.n]].name}`});return o}
@@ -1606,7 +1611,7 @@ function vShip(){
    h+=ok?`<div class="check ok"><span>Vaisseau de ${c.name} au niveau ${need}</span><b>${lv} / ${need}</b></div>`:`<button class="check" data-act="ship:${c.id}"><span>Vaisseau de ${c.name} au niveau ${need} ›</span><b>${lv} / ${need}</b></button>`});
   if(i===TRAP0){const k=trapKey();if(!k.ok)allOk=false;h+=k.ok?`<div class="check ok"><span>Clé de TRAPPIST-1 : collection du système solaire</span><b>${k.have} / ${k.need}</b></div>`:`<button class="check" data-act="goto:crew"><span>Clé de TRAPPIST-1 : tous les personnages du système solaire ›</span><b>${k.have} / ${k.need}</b></button>`}
   h+=(pw>=np?`<div class="check ok"><span>Armée à embarquer (puissance)</span><b>${fmt(pw)} / ${fmt(np)}</b></div>`:`<button class="check" data-act="goreq:caserne"><span>Armée à embarquer (puissance) ›</span><b>${fmt(pw)} / ${fmt(np)}</b></button>`)+
-   `<button class="btn big alien" data-act="launch"${allOk&&pw>=np?'':' disabled'}>Lancer l’expédition</button></div>`}
+   (S.voy?`<div class="voy"><b>Expédition en route vers ${d.name}</b><span>Arrivée dans <b data-end="${S.voy.end}"></b></span><i class="bar"><i data-prog="${S.voy.end}:${S.voy.dur}"></i></i></div>`:`<button class="btn big alien" data-act="launch"${allOk&&pw>=np?'':' disabled'}>Lancer l’expédition · 24 h de voyage</button>`)+`</div>`}
  h+=`<div class="panel"><div class="ph"><b>Pièces · ${sb.name}</b><span class="lvb">Chantier spatial : niv. ${ch}</span></div><p class="mut">Le niveau du vaisseau est celui de sa pièce la moins avancée. Les pièces se paient avec les ressources de ${sb.name}.</p>`;
  if(cap<1)h+=`<div class="note">Aucune destination au-delà de ${sb.name} pour l’instant : ce vaisseau n’a pas encore d’usage.</div>`;
  else if(!ch)h+=`<div class="note">Les pièces se fabriquent grâce au Chantier spatial de ${sb.name}.</div>${lnk('chantier','Chantier spatial')}`;
@@ -2363,10 +2368,9 @@ document.addEventListener('click',e=>{
  else if(a==='train'){const U=UNITS[x],k=sel+':'+x,n=U&&maxL(sel,U.b)&&(!U.home||U.home===sel&&maxL(sel,U.b)>=U.cl)?lotOf(x,maxL(sel,U.b)):0;if(n&&!S.train[k]){const c=uCost(sel,x,n),g=uGold(x,n);if(afford(c,g)){pay(c,g);const dur=uTime(x,n);S.train[k]={u:x,n,end:T+dur,dur}}}}
  else if(a==='part'){const sh=shipOf(shipSel),sj=BODIES.findIndex(b=>b.id===shipSel),N=(sh.parts[x]||0)+1;
   if(SP[x]&&!sh.job&&N<=PMAX&&sumL(shipSel,'chantier')>=N){const c=pCost(shipSel,x,N),g=pGold(N);if(afford(c,g)){pay(c,g);const dur=pTime(x,N);sh.job={p:x,end:T+dur,dur}}}}
- else if(a==='launch'){const i=S.unlocked;if(i<BODIES.length&&shipOk(i)&&power()>=needPower(i)&&(i!==TRAP0||trapKey().ok)){
+ else if(a==='launch'){const i=S.unlocked;if(!S.voy&&i<BODIES.length&&shipOk(i)&&power()>=needPower(i)&&(i!==TRAP0||trapKey().ok)){
    const f=Math.min(1,needPower(i)/Math.max(1,power()));for(const u in S.army)S.army[u]=Math.floor(S.army[u]*(1-f));
-   const b=BODIES[i];S.unlocked++;if(S.unlocked===TRAP0)setTimeout(()=>toast('Un nouveau système apparaît au-delà de Proxima : TRAPPIST-1 et ses sept planètes'),2600);S.gold+=500;colOf(b.id);{const k=1+R('start')/100;S.res[b.res[0]]=(S.res[b.res[0]]||0)+Math.round(1200*k);S.res[b.res[1]]=(S.res[b.res[1]]||0)+Math.round(800*k)}syncLocks();
-   S.shards+=30;toast(`${b.name} atteinte · les troupes débarquent · +500 or · +30 éclats`);save();openColony(b.id);return}}
+   S.voy={i,end:T+VOYT,dur:VOYT};save();toast(`Expédition lancée vers ${BODIES[i].name} · arrivée dans 24 h`);return}}
  else if(a==='labb'){labB=x;labSel=null}
  else if(a==='labn'){if(LN[x])labSel=x}
  else if(a==='labgo'){const n=LN[labSel],L=n?S.lab.lv[n.id]||0:10;if(n&&!S.lab.job&&L<10&&!labReq(n).length){const c=labCost(n,L),g=labGold(n,L);if(afford(c,g)){pay(c,g);const dur=labTime(n,L);S.lab.job={id:n.id,end:T+dur,dur}}}}
