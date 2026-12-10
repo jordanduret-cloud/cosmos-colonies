@@ -938,6 +938,10 @@ h2.v3h{margin:0;font-family:var(--disp);font-weight:800;font-size:28px;letter-sp
 .lockp b{color:#9fb3cc}.lockp{opacity:.85}.ctok{display:block;margin:6px 0;font-size:12px;color:#ffd28a}
 #psd{position:fixed;inset:0;z-index:190;background:rgba(4,8,18,.94);display:flex;align-items:center;justify-content:center;padding:16px}.psdin{display:grid;gap:10px}.svrow{display:flex;gap:8px;flex-wrap:wrap}.psdin textarea{background:#0a1222;color:#cfe0f5;border:1px solid #46e1ff;padding:8px;font:12px monospace;word-break:break-all;resize:vertical}.psdin input{background:#0a1222;color:#e6f0ff;border:1px solid #46e1ff;padding:12px;font:16px inherit;font-size:16px}
 .v3fk{display:grid!important;grid-template-columns:1fr 1fr;gap:4px;max-width:230px}.v3fk button{width:100%;padding:5px 8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#b9c6dc;background:rgba(8,14,28,.8);border:1px solid rgba(70,225,255,.3);cursor:pointer}.v3fk button.on{color:#04060d;background:var(--cy);border-color:var(--cy);font-weight:700}
+.sites{display:flex;flex-direction:column;gap:6px}.site{display:flex;align-items:center;gap:10px;width:100%;padding:6px 8px;text-align:left;color:inherit;font:inherit;background:rgba(70,225,255,.06);border:1px solid rgba(70,225,255,.25);cursor:pointer}
+.site .bimg{width:40px;height:40px;flex:none}.site .sm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.site .sm b{font-size:13px}.site .sm small{font-size:11px;color:#9fb0c8}
+.site .st{flex:none;width:96px;display:flex;flex-direction:column;align-items:flex-end;gap:4px}.site .st b{font-family:var(--mono);font-size:12px;color:var(--cy)}.site .st .bar{display:block;width:100%;height:4px}
+.site.free{cursor:default;background:rgba(90,230,140,.07);border-color:rgba(90,230,140,.35)}.site.free>i{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px;color:#6fe8a0;border:1px dashed rgba(90,230,140,.6)}.site.free .sm b{color:#8ff0b5}
 #pkv{position:fixed;inset:0;z-index:185;background:#050912;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 12px 24px}
 .pkvb{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .pkvh{display:flex;align-items:center;gap:12px;padding:12px;background:linear-gradient(135deg,rgba(70,225,255,.14),rgba(10,16,32,.9));border:1px solid rgba(70,225,255,.45);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
@@ -1570,10 +1574,13 @@ function vCol(){
  <div class="scene"><canvas id="surf" aria-label="Colonie de ${b.name} : touche une parcelle pour construire"></canvas><i class="v3aur" aria-hidden="true"></i><button class="c3t" data-act="col3d" aria-label="Basculer la vue 2D ou 3D">${c3on()?'Vue 2D':'Vue 3D'}</button><div class="scap"><h2>${b.name}</h2><div class="kind">${b.kind}</div></div>
  <div class="v3g"><span class="cy">OUVRIERS <b>${busy}/${BUILDERS}</b></span><span class="rd">PUISSANCE <b>${fmt(power())}</b></span><span class="gr">PARCELLES <b>${used}/${NPLOT}</b></span>${mastered(sel)?'<span class="mx">♛ MONDE MAÎTRISÉ · TOUT AU MAX</span>':''}</div>
  <button class="v3col" data-act="collect" aria-label="Récolter la production de ${b.name}"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></span><small>RÉCOLTER</small></button></div>`;
+ h+=sitePanel(b);
  h+=plotPanel(b);
  h+=`<div class="panel store"><div><b>Production en attente</b><div class="bar"><i data-pbar="${b.id}"></i></div><span class="mut" data-ptxt="${b.id}"></span></div><button class="btn" data-act="collect" data-pbtn="${b.id}">Récolter</button></div>`;
  h+=opsPanel(b);
  return h+crewSlots(b.id,'planet')}
+function sitePanel(b){const col=colOf(b.id),L=col.map((p,i)=>p&&p.end?{p,i}:null).filter(Boolean).sort((a,c)=>a.p.end-c.p.end),fr=BUILDERS-L.length;
+ return `<div class="panel sites"><div class="ph"><b>Chantiers en cours</b><span class="lvb">${L.length} / ${BUILDERS}</span></div>${L.length?L.map(({p,i})=>`<button class="site" data-act="selplot:${i}">${batHtml(b.id,p.t,'bimg')}<span class="sm"><b>${bName(b,p.t)}</b><small>${p.l?`Niveau ${p.l} → ${p.l+1}`:'Nouvelle construction'}</small></span><span class="st"><b data-end="${p.end}"></b><i class="bar"><i data-prog="${p.end}:${p.dur}"></i></i></span></button>`).join(''):''}${fr>0?`<div class="site free"><i aria-hidden="true">+</i><span class="sm"><b>Construction disponible</b><small>${fr} ouvrier${fr>1?'s':''} libre${fr>1?'s':''} · touche une parcelle libre</small></span></div>`:''}</div>`}
 function vLock(){
  const i=BODIES.findIndex(b=>b.id===lockSel),b=BODIES[i],nx=i===S.unlocked;
  return head(b.name,b.kind)+`<p class="desc">${b.desc}</p><div class="note">${nx?`Destination verrouillée. Il faut ${shipReq(i).map(q=>`le vaisseau de ${BODIES[q.j].name} au niveau ${q.lv}`).join(', ')}, et une armée de puissance ${fmt(needPower(i))}.${i===TRAP0?` Il faut aussi la clé de TRAPPIST-1 : posséder tous les personnages du système solaire (${trapKey().have} / ${trapKey().need}).`:''}`:`Trop loin pour l’instant. Atteins d’abord ${BODIES[S.unlocked].name}.`}</div><p class="mut">Ressources à découvrir : ${b.res.map(r=>RES[r].n).join(', ')}</p>${nx?'<button class="btn big" data-act="goto:ship">Ouvrir l’Atelier</button>':''}`}
@@ -1709,7 +1716,7 @@ function calShow(){const c=calState(),L=S.login;let el=$('#cal');if(!el){el=docu
  el.hidden=false}
 /* ===== ÉVÉNEMENTS (30 jours) : calendrier spécial, boutique, pack, et un mode de jeu ===== */
 /* Programme officiel : vide = aucun événement lancé. Ajouter par ex. {ev:'malvorn',type:'boss',start:'2027-01-04'} */
-const EVENT_PLAN=[];
+const EVENT_PLAN=[{ev:'nyx',type:'boss',start:'2026-12-14'}];
 const EVDAYS=30,EVD=864e5;
 const EVTYPES={
  boss:{n:'Super gardien',d:'Un gardien colossal aux millions de points de vie menace le système. Lance tes assauts : chaque coup rapporte des jetons, et les paliers de dégâts ouvrent des coffres.'},
@@ -2041,7 +2048,7 @@ function devPack(kind){const ev=kind.startsWith('ev:')?kind.slice(3):kind==='nyx
  packShow(kind,got)}
 function vDev(){if(shipSel!==devShip)shipSel=devShip;const b=BY[devShip],evc=ALLC().filter(c=>c.ev===devEv);
  let h=head('Développement','Page de test, hors partie : rien n’est enregistré ni dépensé ici.');
- {const E=evActive();h+=`<div class="panel"><div class="ph"><b>Tester un événement</b><span class="lvb">${E?'en cours : '+evName(E)+' · '+EVTYPES[E.type].n:'aucun en cours'}</span></div><p class="mut">Le programme officiel (EVENT_PLAN) est vide : aucun événement n’est lancé pour les joueurs. Ici tu peux en lancer un pour tester sur ta partie (durée normale : 30 jours, 3 jours pour le marchand).</p>
+ {const E=evActive();h+=`<div class="panel"><div class="ph"><b>Tester un événement</b><span class="lvb">${E?'en cours : '+evName(E)+' · '+EVTYPES[E.type].n:'aucun en cours'}</span></div><p class="mut">${EVENT_PLAN.length?'Programme officiel : '+EVENT_PLAN.map(p=>evName({ev:p.ev})+' · '+EVTYPES[p.type].n+' à partir du '+p.start.split('-').reverse().join('/')).join(' ; ')+'.':'Le programme officiel est vide : aucun événement n’est lancé pour les joueurs.'} Ici tu peux en lancer un pour tester sur ta partie (durée normale : 30 jours, 3 jours pour le marchand).</p>
   <div class="devevf"><select id="devevp">${EVTS.filter(([id])=>ALLC().some(c=>c.ev===id&&c.rar==='l')).map(([id,n])=>`<option value="${id}">${n}</option>`).join('')}</select><select id="devevt">${Object.keys(EVTYPES).map(k=>`<option value="${k}">${EVTYPES[k].n}</option>`).join('')}</select><button class="btn" data-act="devevt">Lancer le test</button></div>
   ${S.evTest?'<div class="devevf"><button class="btn ghost" data-act="goto:evt">Ouvrir l’événement</button><button class="btn ghost" data-act="devevday">Avancer d’un jour</button><button class="btn ghost" data-act="devevstop">Arrêter le test</button></div>':''}</div>`}
  {const aw=ALLC().filter(c=>ALTS.has(c.id)).sort((x,y)=>RORD.indexOf(y.rar)-RORD.indexOf(x.rar));
@@ -2253,6 +2260,7 @@ document.addEventListener('click',e=>{
  else if(a==='psdclose'){$('#psd').hidden=true;return}
  else if(a==='calopen'){calShow();return}
  else if(a==='pkview'){pkView(x);return}
+ else if(a==='selplot'){plot=+x;picker=null;render();return}
  else if(a==='freek'){S.freeK=x==='neo'?'neo':'std';save();render();return}
  else if(a==='pkvclose'){$('#pkv').hidden=true;return}
  else if(a==='calclose'){$('#cal').hidden=true;return}
