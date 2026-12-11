@@ -1180,7 +1180,17 @@ const CHARS=[
  {id:'neo-tess',art:'art/neo-tess-card.webp',n:"Tess",job:"La Mécanicienne",g:'f',k:'h',rar:'c',type:'build',val:9,set:'neo',bio:"Elle a réparé ton moteur. Et elle t'a fait un clin d'œil."},
  {id:'neo-grrr',art:'art/neo-grrr-card.webp',n:"Sergent Grrr",job:"Le Garde Canin",g:'m',k:'a',rar:'c',type:'army',val:7,set:'neo',bio:"Il mord d'abord. Il pose les questions jamais."},
  {id:'neo-blip',art:'art/neo-blip-card.webp',n:"Blip & Blop",job:"Les Jumeaux Gazeux",g:'m',k:'a',rar:'c',type:'cost',val:8,set:'neo',bio:"Deux nuages, un seul neurone. Mais ils négocient très bien."},
- {id:'neo-vix',art:'art/neo-vix-card.webp',n:"Vix",job:"La Voleuse à la Tire",g:'f',k:'h',rar:'c',type:'gold',val:10,set:'neo',bio:"Tu as encore ton portefeuille ? Vérifie."}
+ {id:'neo-vix',art:'art/neo-vix-card.webp',n:"Vix",job:"La Voleuse à la Tire",g:'f',k:'h',rar:'c',type:'gold',val:10,set:'neo',bio:"Tu as encore ton portefeuille ? Vérifie."},
+ {id:'neo-mycora',n:"Mycora",job:"La Reine du Réseau",g:'f',k:'a',rar:'x',type:'prod',val:155,set:'neo',bio:"Chaque champignon de la galaxie est une de ses pensées. Elle pense beaucoup."},
+ {id:'neo-prisma',n:"Prismaëlle",job:"L’Idole Absolue",g:'f',k:'ia',rar:'x',type:'gold',val:80,set:'neo',bio:"Un concert d'elle se voit depuis trois systèmes solaires. Littéralement."},
+ {id:'neo-xenos',n:"Xénos",job:"Le Généticien Divin",g:'m',k:'a',rar:'x',type:'build',val:85,set:'neo',bio:"Il a créé la moitié des espèces de la galaxie. L'autre moitié a des défauts de fabrication."},
+ {id:'neo-zahra',n:"Zahra Velours",job:"L’Impératrice du Crime",g:'f',k:'a',rar:'x',type:'army',val:150,set:'neo',bio:"Toutes les mafias de la galaxie lui versent un pourcentage. Celles qui ont refusé n'existent plus."},
+ {id:'neo-sporelle',n:"Sporelle",job:"La Sorcière des Moisissures",g:'f',k:'a',rar:'u',type:'prod',val:110,set:'neo',bio:"Elle ne jette pas de sorts. Elle les fait pousser."},
+ {id:'neo-glitch',n:"GLITCH",job:"La Diva Corrompue",g:'f',k:'ia',rar:'u',type:'gold',val:60,set:'neo',bio:"Un virus l'a infectée en plein concert. Elle a décidé que c'était mieux comme ça."},
+ {id:'neo-vesper',n:"Dr Vesper Nox",job:"La Chirurgienne des Étoiles",g:'f',k:'h',rar:'u',type:'build',val:65,set:'neo',bio:"Elle te rendra parfait. Tu n'auras pas ton mot à dire sur la définition de « parfait »."},
+ {id:'neo-mammon',n:"Baron Mammon",job:"Le Prêteur sur Gages",g:'m',k:'a',rar:'u',type:'cost',val:55,set:'neo',bio:"Il te prête tout ce que tu veux. Les intérêts sont calculés en années de vie."},
+ {id:'neo-abyssor',n:"Abyssor",job:"Le Kraken des Nébuleuses",g:'m',k:'a',rar:'u',type:'army',val:80,set:'neo',bio:"Les vaisseaux qui traversent sa nébuleuse en ressortent. En morceaux."},
+ {id:'neo-mantis',n:"Chrome Mantis",job:"L’Assassin Androïde",g:'m',k:'ia',rar:'u',type:'ship',val:40,set:'neo',bio:"Elle prie avant chaque contrat. Pas pour la cible."}
 ];
 const CH={};CHARS.forEach(c=>CH[c.id]=c);
 const RAR={c:'Commun',r:'Rare',e:'Épique',l:'Légendaire',u:'Légendaire ultra',x:'Céleste'},RORD='crelux';
@@ -2134,6 +2144,16 @@ const TAL={
  'jar-floralys':["Jardin infini", "production et ressources des missions ×2", {"res": 2}],
  'jar-epinea':["Ronces mortelles", "+70 % de dégâts contre les gardiens", {"dmg": 1.7}],
  'jar-ombral':["Racines profondes", "missions deux fois plus courtes", {"dur": 0.5}],
+ 'neo-mycora':["Réseau infini", "production et ressources des missions ×2,2", {"res": 2.2}],
+ 'neo-prisma':["Concert galactique", "ressources des missions ×2", {"res": 2}],
+ 'neo-xenos':["Création divine", "missions deux fois plus courtes", {"dur": 0.5}],
+ 'neo-zahra':["Syndicat galactique", "+90 % de dégâts contre les gardiens", {"dmg": 1.9}],
+ 'neo-sporelle':["Floraison toxique", "ressources des missions ×1,8", {"res": 1.8}],
+ 'neo-glitch':["Virus", "+60 % de dégâts contre les gardiens", {"dmg": 1.6}],
+ 'neo-vesper':["Bistouri parfait", "missions deux fois plus courtes", {"dur": 0.5}],
+ 'neo-mammon':["Intérêts composés", "ressources des missions ×1,8", {"res": 1.8}],
+ 'neo-abyssor':["Étreinte du vide", "+70 % de dégâts contre les gardiens", {"dmg": 1.7}],
+ 'neo-mantis':["Frappe silencieuse", "missions deux fois plus courtes", {"dur": 0.5}],
  'aer-solenne':['Aube éternelle','production et ressources des missions ×2',{res:2}],
  'aer-kaeli':['Vigie céleste','missions deux fois plus courtes',{dur:.5}],
  'aer-corvax':['Foudre','+70 % de dégâts contre les gardiens',{dmg:1.7}],
