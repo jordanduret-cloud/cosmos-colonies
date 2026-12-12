@@ -659,6 +659,7 @@ h2.v3h{margin:0;font-family:var(--disp);font-weight:800;font-size:28px;letter-sp
 .v3pk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .v3pk{position:relative;overflow:hidden;padding:8px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:1px solid;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
 .v3pk.el{background:linear-gradient(180deg,rgba(255,182,72,.2),rgba(10,14,28,.96));border-color:rgba(255,182,72,.6)}
+.v3pk.cs{margin-top:10px;background:linear-gradient(180deg,rgba(150,110,255,.25),rgba(10,14,28,.96));border-color:rgba(170,140,255,.7)}.v3pk.cs img{filter:drop-shadow(0 0 12px rgba(170,140,255,.7))}.v3pk.cs b{color:#e2d6ff}.v3pk.cs .btn{background:linear-gradient(180deg,#efe6ff,#9b7bff);color:#160530}
 .v3pk.nv{background:linear-gradient(180deg,rgba(255,79,123,.22),rgba(10,14,28,.96));border-color:rgba(255,79,123,.65)}
 .v3pk img{position:relative;height:78px}
 .v3pk.el img{filter:drop-shadow(0 0 12px rgba(255,182,72,.6))}
@@ -1190,13 +1191,43 @@ const CHARS=[
  {id:'neo-vesper',art:'art/neo-vesper-card.webp',n:"Dr Vesper Nox",job:"La Chirurgienne des Étoiles",g:'f',k:'h',rar:'u',type:'build',val:65,set:'neo',bio:"Elle te rendra parfait. Tu n'auras pas ton mot à dire sur la définition de « parfait »."},
  {id:'neo-mammon',art:'art/neo-mammon-card.webp',n:"Baron Mammon",job:"Le Prêteur sur Gages",g:'m',k:'a',rar:'u',type:'cost',val:55,set:'neo',bio:"Il te prête tout ce que tu veux. Les intérêts sont calculés en années de vie."},
  {id:'neo-abyssor',art:'art/neo-abyssor-card.webp',n:"Abyssor",job:"Le Kraken des Nébuleuses",g:'m',k:'a',rar:'u',type:'army',val:80,set:'neo',bio:"Les vaisseaux qui traversent sa nébuleuse en ressortent. En morceaux."},
- {id:'neo-mantis',art:'art/neo-mantis-card.webp',n:"Chrome Mantis",job:"L’Assassin Androïde",g:'m',k:'ia',rar:'u',type:'ship',val:40,set:'neo',bio:"Elle prie avant chaque contrat. Pas pour la cible."}
+ {id:'neo-mantis',art:'art/neo-mantis-card.webp',n:"Chrome Mantis",job:"L’Assassin Androïde",g:'m',k:'ia',rar:'u',type:'ship',val:40,set:'neo',bio:"Elle prie avant chaque contrat. Pas pour la cible."},
+ {id:'cos-sidera',n:"Sidéra",job:"L’Impératrice des Constellations",g:'f',k:'alien',rar:'x',type:'prod',val:155,set:'cos',bio:"Chaque constellation du ciel est un dessin qu'elle a tracé du bout du doigt."},
+ {id:'cos-vortea',n:"Vortéa",job:"La Dame des Galaxies",g:'f',k:'alien',rar:'x',type:'gold',val:80,set:'cos',bio:"Quand elle tourne sur elle-même, une galaxie naît dans son sillage."},
+ {id:'cos-pulsar',n:"Pulsar",job:"Le Souverain des Étoiles Mortes",g:'m',k:'alien',rar:'x',type:'army',val:150,set:'cos',bio:"Il règne sur toutes les étoiles éteintes. Elles battent encore, au rythme de son cœur."},
+ {id:'cos-comethe',n:"Cométhe",job:"La Messagère des Comètes",g:'f',k:'alien',rar:'u',type:'ship',val:40,set:'cos',bio:"Elle traverse la galaxie en une nuit. Elle laisse toujours une traînée derrière elle."},
+ {id:'cos-lunaria',n:"Lunaria",job:"La Dame des Marées Lunaires",g:'f',k:'alien',rar:'u',type:'prod',val:110,set:'cos',bio:"Quand elle soupire, les océans de dix mondes montent d'un coup."},
+ {id:'cos-quasara',n:"Quasara",job:"La Reine des Rayons",g:'f',k:'alien',rar:'u',type:'army',val:85,set:'cos',bio:"Au cœur de chaque galaxie, une reine brûle. C'est elle."},
+ {id:'cos-nebulos',n:"Nébulos",job:"Le Berger des Nébuleuses",g:'m',k:'alien',rar:'u',type:'cost',val:55,set:'cos',bio:"Il mène les nébuleuses paître dans l'espace. Il n'en a jamais perdu une."},
+ {id:'cos-meteora',n:"Météora",job:"La Danseuse des Météores",g:'f',k:'alien',rar:'l',type:'gold',val:45,set:'cos',bio:"Elle danse sous la pluie d'étoiles filantes. Elle n'a jamais été touchée."},
+ {id:'cos-saturnia',n:"Saturnia",job:"La Dame aux Anneaux",g:'f',k:'alien',rar:'l',type:'prod',val:70,set:'cos',bio:"Elle s'allonge sur les anneaux de sa planète. Les lunes tournent autour d'elle pour la regarder."},
+ {id:'cos-polaris',n:"Polaris",job:"La Gardienne du Nord",g:'f',k:'alien',rar:'l',type:'build',val:45,set:'cos',bio:"Elle est restée immobile au même endroit du ciel pendant des millénaires. C'est grâce à elle qu'on retrouve son chemin."},
+ {id:'cos-andromede',n:"Andromède",job:"La Libérée",g:'f',k:'alien',rar:'l',type:'army',val:55,set:'cos',bio:"On l'avait enchaînée aux étoiles. Les étoiles ont cédé avant elle."},
+ {id:'cos-zodiak',n:"Zodiak",job:"Le Chasseur Astral",g:'m',k:'alien',rar:'l',type:'army',val:55,set:'cos',bio:"Ses flèches sont des étoiles filantes. Elles ne manquent jamais leur cible."},
+ {id:'cos-selenis',n:"Sélénis",job:"La Nymphe des Cratères",g:'f',k:'alien',rar:'e',type:'prod',val:38,set:'cos',bio:"Elle passe ses nuits assise au bord d'un cratère à regarder la Terre."},
+ {id:'cos-brumelle',n:"Brumelle",job:"La Fée des Poussières d’Étoiles",g:'f',k:'alien',rar:'e',type:'gold',val:35,set:'cos',bio:"Une pincée de sa poussière et tout se met à briller."},
+ {id:'cos-gravitas',n:"Gravitas",job:"Le Colosse Gravitationnel",g:'m',k:'alien',rar:'e',type:'build',val:38,set:'cos',bio:"Tout ce qui l'approche finit par tourner autour de lui."},
+ {id:'cos-corona',n:"Corona",job:"La Flamme Solaire",g:'f',k:'alien',rar:'e',type:'army',val:32,set:'cos',bio:"Elle tourne la tête et tout un hémisphère passe en été."},
+ {id:'cos-opale',n:"Opale",job:"La Gemme Stellaire",g:'f',k:'alien',rar:'e',type:'cost',val:30,set:'cos',bio:"Elle change de couleur selon qui la regarde. Personne n'a vu la même."},
+ {id:'cos-vesperion',n:"Vespérion",job:"L’Étoile du Soir",g:'m',k:'alien',rar:'e',type:'ship',val:24,set:'cos',bio:"Il apparaît chaque soir le premier. Il aime être regardé."},
+ {id:'cos-scintille',n:"Scintille",job:"L’Étincelle Errante",g:'f',k:'alien',rar:'r',type:'ship',val:17,set:'cos',bio:"Elle surfe sur les étoiles filantes. Elle n'a aucun sens de l'orientation."},
+ {id:'cos-mira',n:"Mira",job:"La Variable",g:'f',k:'alien',rar:'r',type:'stock',val:6,set:'cos',bio:"Elle brille fort, puis faiblement, puis fort. Elle n'arrive pas à se décider."},
+ {id:'cos-orbis',n:"Orbis",job:"Le Petit Planétoïde",g:'m',k:'alien',rar:'r',type:'prod',val:20,set:'cos',bio:"Il jongle avec ses lunes. Il en fait tomber une sur deux."},
+ {id:'cos-cephea',n:"Céphéa",job:"La Danseuse du Voile",g:'f',k:'alien',rar:'r',type:'gold',val:20,set:'cos',bio:"Elle danse sur les nuages de gaz. Ils retiennent leur souffle pour la porter."},
+ {id:'cos-halo',n:"Halo",job:"Le Gardien des Anneaux",g:'m',k:'alien',rar:'r',type:'army',val:18,set:'cos',bio:"Il garde les anneaux de sa planète. Personne ne passe sans son accord."},
+ {id:'cos-astralys',n:"Astralys",job:"La Nageuse du Vide",g:'f',k:'alien',rar:'r',type:'ship',val:17,set:'cos',bio:"Elle nage dans l'espace comme d'autres dans un lac."},
+ {id:'cos-lucciola',n:"Lucciola",job:"La Luciole Cosmique",g:'f',k:'alien',rar:'c',type:'build',val:9,set:'cos',bio:"Elle éclaire le chemin des voyageurs perdus."},
+ {id:'cos-grain',n:"Grain",job:"La Poussière d’Étoile",g:'m',k:'alien',rar:'c',type:'stock',val:4,set:'cos',bio:"C'est le plus petit morceau d'étoile qui existe. Il est très fier."},
+ {id:'cos-petille',n:"Pétille",job:"L’Apprentie Astronome",g:'f',k:'alien',rar:'c',type:'prod',val:11,set:'cos',bio:"Elle a découvert une nouvelle étoile. Elle lui a donné le nom de son chat."},
+ {id:'cos-bolide',n:"Bolide",job:"Le Petit Météore",g:'m',k:'alien',rar:'c',type:'army',val:7,set:'cos',bio:"Il fonce, il rebondit, il fonce encore."},
+ {id:'cos-selva',n:"Selva",job:"La Jardinière des Lunes",g:'f',k:'alien',rar:'c',type:'prod',val:11,set:'cos',bio:"Elle fait pousser des petites lunes dans des pots. Elles grandissent vite."},
+ {id:'cos-ombrin',n:"Ombrin",job:"L’Ombre Filante",g:'m',k:'alien',rar:'c',type:'ship',val:8,set:'cos',bio:"Il dort le jour, file la nuit, et s'étire entre les deux."}
 ];
 const CH={};CHARS.forEach(c=>CH[c.id]=c);
 const RAR={c:'Commun',r:'Rare',e:'Épique',l:'Légendaire',u:'Légendaire ultra',x:'Céleste'},RORD='crelux';
 const EFFECT={prod:v=>`+${v} % de production sur sa planète`,cost:v=>`−${v} % sur les coûts de sa planète`,stock:v=>`+${v} h de stockage sur sa planète`,build:v=>`−${v} % de temps de construction sur sa planète`,gold:v=>`+${v} % d’or sur sa planète`,ship:v=>`−${v} % sur les pièces du vaisseau`,army:v=>`+${v} % de puissance de l’armée`};
-const ODDS={'ev:anniv':[0,0,0,84,13,3],std:[69.4,23,6,1.2,.3,.1],neo:[69.4,23,6,1.2,.3,.1],elite:[33,44,17,4.5,1.2,.3],nova:[0,0,70,24,5,1],celeste:[0,0,0,75,20,5],nyx:[40,32,20,6.5,0,1.5]};
-const PACKX={nova:{n:'Pack Nova',cost:40,d:'Que des épiques ou mieux. Vraies chances de légendaires.'},nyx:{n:'Pack Nyxara',cost:80,cards:4,d:'Événement : uniquement des personnages de Nyxara. Seul pack où trouver ses légendaires et sa Céleste.'},celeste:{n:'Pack Céleste',cost:120,cards:5,d:'Que des légendaires ou mieux : seul pack avec 5 % de Céleste par carte.'}},PKN={nyx:'Pack Nyxara',std:'Pack standard',neo:'Pack Horizon',elite:'Pack élite',nova:'Pack Nova',celeste:'Pack Céleste'};
+const ODDS={cos:[34,30,20,11,4,1],'ev:anniv':[0,0,0,84,13,3],std:[69.4,23,6,1.2,.3,.1],neo:[69.4,23,6,1.2,.3,.1],elite:[33,44,17,4.5,1.2,.3],nova:[0,0,70,24,5,1],celeste:[0,0,0,75,20,5],nyx:[40,32,20,6.5,0,1.5]};
+const PACKX={cos:{n:'Pack Panthéon cosmique',cost:90,cards:5,d:'Les êtres célestes du Panthéon cosmique.'},nova:{n:'Pack Nova',cost:40,d:'Que des épiques ou mieux. Vraies chances de légendaires.'},nyx:{n:'Pack Nyxara',cost:80,cards:4,d:'Événement : uniquement des personnages de Nyxara. Seul pack où trouver ses légendaires et sa Céleste.'},celeste:{n:'Pack Céleste',cost:120,cards:5,d:'Que des légendaires ou mieux : seul pack avec 5 % de Céleste par carte.'}},PKN={cos:'Pack Panthéon cosmique',nyx:'Pack Nyxara',std:'Pack standard',neo:'Pack Horizon',elite:'Pack élite',nova:'Pack Nova',celeste:'Pack Céleste'};
 const LVN=[1,2,3,5,7,10,14,19,25,32];
 const LOC={};BODIES.forEach((b,i)=>b.res.forEach((r,j)=>LOC[r]=[i,j]));
 /* un vaisseau par colonie : pour atteindre le monde i, le vaisseau de la colonie j doit être au niveau i − j */
@@ -1688,6 +1719,7 @@ function vPacks(){
  <section class="v3free" aria-label="Packs gratuits"><div class="v3ring" data-pkring><span><img src="${pkImg(fK())}" alt=""></span></div><div class="v3fm"><b>Packs gratuits</b><div class="v3fk" role="radiogroup" aria-label="Pack à ouvrir">${[['std','Classique']].concat(NEO_OPEN?[['neo',neoOn()?'Horizon':'Horizon · 6 colonies']]:[]).map(([k,l])=>`<button role="radio" aria-checked="${fK()===k}" class="${fK()===k?'on':''}" data-act="freek:${k}" ${k==='neo'&&!neoOn()?'disabled title="Se débloque avec ta 6e colonie"':''}>${l}</button>`).join('')}</div><button class="pkvb2" data-act="pkview:${fK()}">Voir les cartes</button><div class="pkc" data-pkc></div></div><button class="btn v3fb" data-act="pack:${fK()}" data-free></button></section>
  <div class="v3pk2"><section class="v3pk el" aria-label="Pack élite"><i class="v3pf" aria-hidden="true"></i><img src="art/misc/pack-elite.webp" alt=""><b>PACK ÉLITE</b><span>Plus de rares et d’épiques</span><button class="pkvb2" data-act="pkview:elite">Voir les cartes</button><button class="btn" data-act="pack:elite" data-cred="${ELITE}">${ELITE} OR</button></section>
  <section class="v3pk nv" aria-label="Pack Nova"><i class="v3pf" aria-hidden="true"></i><img src="art/misc/pack-nova.webp" alt=""><b>PACK NOVA</b><span>Épique ou mieux garanti</span><button class="pkvb2" data-act="pkview:nova">Voir les cartes</button><button class="btn" data-act="pack:nova" data-shard="${N.cost}">${N.cost} ÉCLATS</button></section></div>
+ ${cosOn()?`<section class="v3pk cs" aria-label="Pack Panthéon cosmique"><i class="v3pf" aria-hidden="true"></i><img src="${pkImg('cos')}" onerror="this.onerror=null;this.src='art/misc/pack-celeste.webp'" alt=""><b>PANTHÉON COSMIQUE</b><span>5 cartes · nouveaux êtres célestes</span><button class="pkvb2" data-act="pkview:cos">Voir les cartes</button><button class="btn" data-act="pack:cos" data-shard="${PACKX.cos.cost}">${PACKX.cos.cost} ÉCLATS</button></section>`:''}
  <div class="shbox">${SHD}<div><b>Éclats stellaires : <span data-shards></span></b><span class="mut">Rares : +1 par niveau du centre de commandement, +3 par niveau de pièce de vaisseau, +2 par recherche, +30 par nouveau monde, +2 par carte en trop au niveau 10. L’or vient des comptoirs et de chaque nouveau monde (+500).</span></div></div>`;
  return h}
 function vOpts(){
@@ -2158,6 +2190,13 @@ const TAL={
  'neo-mammon':["Intérêts composés", "ressources des missions ×1,8", {"res": 1.8}],
  'neo-abyssor':["Étreinte du vide", "+70 % de dégâts contre les gardiens", {"dmg": 1.7}],
  'neo-mantis':["Frappe silencieuse", "missions deux fois plus courtes", {"dur": 0.5}],
+ 'cos-sidera':["Carte du ciel", "production et ressources des missions ×2,2", {"res": 2.2}],
+ 'cos-vortea':["Spirale", "missions deux fois plus courtes", {"dur": 0.5}],
+ 'cos-pulsar':["Battement mortel", "+90 % de dégâts contre les gardiens", {"dmg": 1.9}],
+ 'cos-comethe':["Messagère", "missions deux fois plus courtes", {"dur": 0.5}],
+ 'cos-lunaria':["Grande marée", "ressources des missions ×1,8", {"res": 1.8}],
+ 'cos-quasara':["Jet stellaire", "+70 % de dégâts contre les gardiens", {"dmg": 1.7}],
+ 'cos-nebulos':["Troupeau céleste", "ressources des missions ×1,6", {"res": 1.6}],
  'aer-solenne':['Aube éternelle','production et ressources des missions ×2',{res:2}],
  'aer-kaeli':['Vigie céleste','missions deux fois plus courtes',{dur:.5}],
  'aer-corvax':['Foudre','+70 % de dégâts contre les gardiens',{dmg:1.7}],
@@ -2210,7 +2249,7 @@ function collPanel(){S.coll=S.coll||{};const sets=CSETS.map(st=>({st,P:setPool(s
  <div class="cset lk"><b>Liens de peuple</b><span class="cv">trio = bonus · 2 trios = ×2</span><span class="cb">Remplis les 3 postes d’une colonie ou du vaisseau avec 3 personnages du même peuple : le bonus de ce peuple s’active pour tout l’empire. Deux trios du même peuple le doublent. Deux du même peuple sur une colonie : +15 % de production sur cette colonie.</span>
  <div class="pplr">${pp.map(p=>{const n=pc[p]||0,B=PBON[p],on=n>=1;return `<span class="${on?'on':''}" style="--pc:${PEOPLE[p][1]}">${PEOPLE[p][0]} · ${n} trio${n>1?'s':''} · ${cbTxt(B[0],Math.max(1,Math.min(2,n))*B[1])}</span>`}).join('')}</div></div></details>`}
 
-const pkImg=k=>k.startsWith('ev:')?(k==='ev:anniv'&&!ANNART.pack?'art/misc/pack-celeste.webp':`art/misc/packs-ev/${k.slice(3)}.webp`):k==='nyx'?'art/misc/packs-ev/nyx.webp':k==='neo'?'art/misc/pack-neo.webp':`art/misc/pack-${k==='std'?'std':k==='nova'?'nova':k==='celeste'?'celeste':'elite'}.webp`;
+const pkImg=k=>k.startsWith('ev:')?(k==='ev:anniv'&&!ANNART.pack?'art/misc/pack-celeste.webp':`art/misc/packs-ev/${k.slice(3)}.webp`):k==='nyx'?'art/misc/packs-ev/nyx.webp':k==='neo'?'art/misc/pack-neo.webp':k==='cos'?'art/misc/pack-cos.webp':`art/misc/pack-${k==='std'?'std':k==='nova'?'nova':k==='celeste'?'celeste':'elite'}.webp`;
 const pkName=k=>k==='ev:anniv'?'Pack Anniversaire':k.startsWith('ev:')?'Pack '+(EVTS.find(e=>e[0]===k.slice(3))||[0,k])[1]:PKN[k];
 function devPack(kind){const ev=kind.startsWith('ev:')?kind.slice(3):kind==='nyx'?'nyx':null,o=ODDS[ev?'nyx':kind],n=ev?4:(PACKX[kind]&&PACKX[kind].cards||3),got=[];
  const cand=(ev?ALLC():CHARS).filter(c=>ev?c.ev===ev:!(c.ev&&'lux'.includes(c.rar)));if(!cand.length){toast('Aucun personnage pour ce pack');return}
@@ -2280,20 +2319,20 @@ function live(){
   const bt=document.querySelector(`[data-pbtn="${id}"]`);if(bt)bt.disabled=!p.txt})}
 
 const PKMAX=3,pkI=()=>4*H*(1-R('pack')/100),pkN=t=>Math.max(0,Math.min(PKMAX,Math.floor((t-S.packT)/pkI())));
-const NEO_OPEN=false,neoOn=()=>NEO_OPEN&&S.unlocked>=6,fK=()=>neoOn()&&S.freeK==='neo'?'neo':'std';
-function packPool(kind){const evk=kind.startsWith('ev:')?kind.slice(3):kind==='nyx'?'nyx':null;return evk?ALLC().filter(c=>c.ev===evk&&!c.excl):kind==='neo'?CHARS.filter(c=>c.set==='neo'):kind==='std'?CHARS.filter(c=>!c.ev&&!c.set):CHARS.filter(c=>!c.ev&&(c.set!=='neo'||neoOn()))}
+const COS_DATE='2027-03-01',cosOn=()=>now()>=new Date(COS_DATE+'T00:00:00').getTime()||!!S.cosDev,NEO_OPEN=false,neoOn=()=>NEO_OPEN&&S.unlocked>=6,fK=()=>neoOn()&&S.freeK==='neo'?'neo':'std';
+function packPool(kind){const evk=kind.startsWith('ev:')?kind.slice(3):kind==='nyx'?'nyx':null;return evk?ALLC().filter(c=>c.ev===evk&&!c.excl):kind==='neo'?CHARS.filter(c=>c.set==='neo'):kind==='cos'?CHARS.filter(c=>c.set==='cos'):kind==='std'?CHARS.filter(c=>!c.ev&&!c.set):CHARS.filter(c=>!c.ev&&c.set!=='cos'&&(c.set!=='neo'||neoOn()))}
 function pkView(kind){const evk=kind.startsWith('ev:')||kind==='nyx',o=ODDS[kind]||ODDS[evk?'nyx':kind]||ODDS.std,P=packPool(kind);let el=$('#pkv');if(!el){el=document.createElement('div');el.id='pkv';document.body.appendChild(el)}
  const rows=RORD.split('').map((r,i)=>[r,i]).reverse().filter(([r,i])=>o[i]>0).map(([r,i])=>{const L=P.filter(c=>c.rar===r).sort((a,b)=>(S.crew[b.id]?1:0)-(S.crew[a.id]?1:0));if(!L.length)return'';const own=L.filter(c=>S.crew[c.id]).length;
   return `<section class="pkvr" style="--rc:var(--${r})"><h4><b>${RAR[r]}</b><span>${String(o[i]).replace('.',',')} % par carte · ${own}/${L.length} possédés</span></h4><div class="pkvg">${L.map(c=>{const ow=!!S.crew[c.id];if(c.hidden&&!ow)return `<div class="pkvc pkl sec"><span class="pkvi">?</span><small>Personnage secret</small></div>`;return `<div class="pkvc${ow?'':' pkl'}">${c.art?`<img src="${cArt(c)}" alt="" loading="lazy" decoding="async">`:`<span class="pkvi">${c.n[0]}</span>`}<small>${c.n.split(',')[0]}</small>${ow?'<i>✓</i>':''}</div>`}).join('')}</div></section>`}).join('');
- el.innerHTML=`<div class="pkvb" role="dialog" aria-modal="true" aria-label="Cartes du ${pkName(kind)}"><div class="pkvh"><img src="${pkImg(kind)}" alt=""><div><small>CONTENU DU PACK</small><b>${pkName(kind)}</b><span>${evk?'Uniquement les personnages de ce peuple.':kind==='neo'?'Uniquement les nouvelles recrues de l’Horizon.':kind==='std'?'Les personnages d’origine du jeu.':'Personnages hors événements, recrues de l’Horizon comprises.'} Les cartes grisées ne sont pas encore dans ta collection.</span></div><button class="btn ghost" data-act="pkvclose" aria-label="Fermer">✕</button></div>${rows||'<p class="mut">Aucun personnage.</p>'}</div>`;el.hidden=false}
-function openPack(kind,free){if(kind==='neo'&&!neoOn())return;
+ el.innerHTML=`<div class="pkvb" role="dialog" aria-modal="true" aria-label="Cartes du ${pkName(kind)}"><div class="pkvh"><img src="${pkImg(kind)}" alt=""><div><small>CONTENU DU PACK</small><b>${pkName(kind)}</b><span>${evk?'Uniquement les personnages de ce peuple.':kind==='neo'?'Uniquement les nouvelles recrues de l’Horizon.':kind==='cos'?'Uniquement les êtres célestes du Panthéon cosmique.':kind==='std'?'Les personnages d’origine du jeu.':'Personnages hors événements, recrues de l’Horizon comprises.'} Les cartes grisées ne sont pas encore dans ta collection.</span></div><button class="btn ghost" data-act="pkvclose" aria-label="Fermer">✕</button></div>${rows||'<p class="mut">Aucun personnage.</p>'}</div>`;el.hidden=false}
+function openPack(kind,free){if(kind==='neo'&&!neoOn())return;if(kind==='cos'&&!cosOn())return;
  const t=now();shopInit();S.pk1=1;
  if(free){}else if(kind==='std'||kind==='neo'){const n=pkN(t);if(!n)return;S.packT=n>=PKMAX?t-(PKMAX-1)*pkI():S.packT+pkI()}else if(PACKX[kind]){if(S.shards<PACKX[kind].cost)return;S.shards-=PACKX[kind].cost}else{if(S.gold<ELITE)return;S.gold-=ELITE}
  const got=[];
  const evk=kind.startsWith('ev:')?kind.slice(3):null;
  for(let n=0;n<(evk?(evk==='anniv'?8:4):PACKX[kind]&&PACKX[kind].cards||3);n++){
   let x=Math.random()*100,ri=0;const o=ODDS[kind]||ODDS.nyx;while(ri<5&&x>=o[ri]){x-=o[ri];ri++}
-  let pool=CHARS.filter(c=>c.rar===RORD[ri]&&!c.excl&&(evk?c.ev===evk:kind==='nyx'?c.ev==='nyx':kind==='neo'?c.set==='neo':kind==='std'?!c.ev&&!c.set:!c.ev&&(c.set!=='neo'||neoOn()))).flatMap(c=>c.hidden?[c]:[c,c,c]);if(!pool.length)pool=CHARS.filter(c=>evk?c.ev===evk:true);const c=pool[Math.floor(Math.random()*pool.length)];
+  let pool=CHARS.filter(c=>c.rar===RORD[ri]&&!c.excl&&(evk?c.ev===evk:kind==='nyx'?c.ev==='nyx':kind==='neo'?c.set==='neo':kind==='cos'?c.set==='cos':kind==='std'?!c.ev&&!c.set:!c.ev&&c.set!=='cos'&&(c.set!=='neo'||neoOn()))).flatMap(c=>c.hidden?[c]:[c,c,c]);if(!pool.length)pool=CHARS.filter(c=>evk?c.ev===evk:true);const c=pool[Math.floor(Math.random()*pool.length)];
   const had=S.crew[c.id]||0,l0=lvlOf(c.id);let tag;
   const fp=pplOf(c),fg=had?FGAIN[c.rar]:0;if(fg)S.frag[fp]=(S.frag[fp]||0)+fg;if(had>=LVN[9]){S.gold+=25;S.shards+=2;tag=`+25 or · +2 éclats · +${fg} fragments`}else{S.crew[c.id]=had+1;tag=!had?'Nouveau':(lvlOf(c.id)>l0?`Niveau ${lvlOf(c.id)}`:'Doublon')+` · +${fg} fragments`}
   got.push({c,tag})}
