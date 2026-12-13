@@ -626,6 +626,7 @@ h2.v3h{margin:0;font-family:var(--disp);font-weight:800;font-size:28px;letter-sp
 .v3tm>span{width:42px;height:48px;overflow:hidden;display:grid;place-items:center;background:#0a1222;clip-path:var(--hxp)}
 .v3tm img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
 .v3te{font-size:12px;color:#a9bbd8}
+.shzc{all:unset;display:block;width:100%;cursor:zoom-in;-webkit-tap-highlight-color:transparent}.shz{all:unset;flex:none;width:46px;height:50px;cursor:zoom-in;border:1px solid var(--rc);overflow:hidden;display:block}.shz img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}.evof>span{flex:1;min-width:0}
 .v3tal{align-items:center}.v3tl{flex:none;font-family:var(--disp);font-size:10px;letter-spacing:.14em;color:#ffd36a;padding-right:2px}
 .v3soon{margin-top:14px;padding:12px;background:rgba(16,28,52,.7);border:1px solid rgba(255,211,106,.3)}.v3soon h3{margin:0 0 8px;font-family:var(--disp);font-size:11px;letter-spacing:.16em;color:#ffd36a}.v3soon .sn{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(120,170,230,.15)}.v3soon .sn:first-of-type{border-top:0}.v3soon img{width:38px;height:52px;object-fit:contain;flex:none}.v3soon span{flex:1;min-width:0;display:flex;flex-direction:column}.v3soon b{font-family:var(--disp);font-size:13px;color:#eaf3ff}.v3soon small{color:#9fb3cc;font-size:11px}.v3soon em{font-style:normal;font-family:var(--disp);font-weight:700;color:#ffd36a;font-size:12.5px;white-space:nowrap}
 #news{position:fixed;inset:0;z-index:300;background:rgba(3,6,14,.78);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-left,0px))}#news .nwb{max-width:420px;width:100%;max-height:85vh;overflow:auto;padding:20px;background:linear-gradient(160deg,#101d38,#0a1226);border:1px solid rgba(70,225,255,.4);box-shadow:0 0 40px rgba(70,225,255,.18)}#news small{font-family:var(--disp);letter-spacing:.18em;color:#46e1ff;font-size:10.5px}#news h2{margin:4px 0 12px;font-family:var(--disp);color:#fff;font-size:22px}#news ul{margin:0 0 16px;padding-left:18px;display:flex;flex-direction:column;gap:9px;color:#cfe0f5;font-size:13px;line-height:1.45}#news b{color:#fff}#news .btn{width:100%}
@@ -1740,7 +1741,7 @@ let devShip='terre',devLv=6,devEv='dragon';const ALLC=()=>CHARS.concat(DEVCHARS)
 const dayKey=(t=now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const shopInit=()=>{S.tk=S.tk||{m15:0,h1:0,h8:0};S.frag=S.frag||{};S.ctr=S.ctr||0;const k=dayKey();
  if(!S.shop||S.shop.day!==k){let h=hsh(k+'cc');const rnd=()=>{h=(h*1103515245+12345)>>>0;return h/4294967296};
-  const pool=CHARS.filter(c=>!c.hidden&&c.rar!=='x'&&!(c.ev&&'lux'.includes(c.rar))&&lvlOf(c.id)<10);
+  const pool=CHARS.filter(c=>!c.hidden&&relOk(c)&&c.rar!=='x'&&!(c.ev&&'lux'.includes(c.rar))&&lvlOf(c.id)<10);
   const hi=pool.filter(c=>'elu'.includes(c.rar)),pick=[];
   if(hi.length)pick.push(hi[Math.floor(rnd()*hi.length)]);
   for(let g=0;pick.length<4&&g<200;g++){const c=pool[Math.floor(rnd()*pool.length)];if(c&&!pick.includes(c))pick.push(c)}
@@ -1873,10 +1874,10 @@ function evAct(a,x){const E=evActive();if(!E)return;const s=evState(E),p=s.p,m=e
  if(a==='mbuy'){const it=mOffers(E).find(o=>o.k===x);if(!it||p.bought.includes(x))return;if(it.cost.some(([r,n])=>(S.res[r]||0)<n))return;it.cost.forEach(([r,n])=>S.res[r]-=n);p.bought.push(x);it.give();save();toast(`Échange conclu : ${it.n}`);render();return}}
 const faRoom=(E,i)=>i===14?'boss':[2,6,10].includes(i)?'tresor':[4,8,12].includes(i)?'choix':'combat';
 function mOffers(E){const rs=[...new Set(BODIES.slice(0,S.unlocked).flatMap(b=>b.res))].slice(-4),h=hsh(evKey(E));
- const pool=CHARS.filter(c=>!c.hidden&&'re'.includes(c.rar)&&!(c.ev&&'lux'.includes(c.rar))),c1=pool[h%Math.max(1,pool.length)],c2=pool[(h>>5)%Math.max(1,pool.length)];
+ const pool=CHARS.filter(c=>!c.hidden&&relOk(c)&&'re'.includes(c.rar)&&!(c.ev&&'lux'.includes(c.rar))),c1=pool[h%Math.max(1,pool.length)],c2=pool[(h>>5)%Math.max(1,pool.length)];
  const amt=i=>Math.round(400*Math.pow(1.35,S.unlocked)*(1+i*.5)/rv(rs[i%rs.length]||'fer')*rv(rs[0]||'fer'));
- return [c1&&{k:'c1',n:c1.n+' ('+RAR[c1.rar]+')',cost:[[rs[0],amt(0)],[rs[1]||rs[0],amt(1)]],give:()=>evGive(c1.id)},
-  c2&&c2!==c1&&{k:'c2',n:c2.n+' ('+RAR[c2.rar]+')',cost:[[rs[2]||rs[0],amt(2)]],give:()=>evGive(c2.id)},
+ return [c1&&{k:'c1',cid:c1.id,n:c1.n+' ('+RAR[c1.rar]+')',cost:[[rs[0],amt(0)],[rs[1]||rs[0],amt(1)]],give:()=>evGive(c1.id)},
+  c2&&c2!==c1&&{k:'c2',cid:c2.id,n:c2.n+' ('+RAR[c2.rar]+')',cost:[[rs[2]||rs[0],amt(2)]],give:()=>evGive(c2.id)},
   {k:'tk',n:'2 accélérateurs de 8 h',cost:[[rs[3]||rs[0],amt(1)]],give:()=>{S.tk.h8+=2}},
   {k:'nova',n:'Pack Nova',cost:[[rs[1]||rs[0],amt(2)]],give:()=>setTimeout(()=>openPack('nova',1),300)}].filter(Boolean).map(o=>({...o,cost:o.cost.filter(c=>c[0])}))}
 const evTime=ms=>{const t=Math.ceil(ms/6e4),d=Math.floor(t/1440),h=Math.floor(t%1440/60),mn=t%60;return d?`${d} j ${h} h`:h?`${h} h ${mn} min`:`${mn} min`};
@@ -2006,22 +2007,22 @@ function vEvt(){const E=evActive();if(!E)return head('Événement','Aucun évén
    ty==='choix'?`<p class="mut">Deux chemins s’offrent à toi.</p><div class="evch"><button class="btn" data-act="eva:choice:risk">Chemin risqué · 50 % : jetons ×2, sinon 4 h de repos</button><button class="btn ghost" data-act="eva:choice:safe">Chemin sûr · 12 fragments</button></div>`:
    ty==='tresor'?`<button class="btn big" data-act="eva:room">Ouvrir le trésor</button>`:
    `<p class="mut">Puissance requise : <b>${fmt(req)}</b> (la tienne avec le bonus : ${fmt(Math.round(power()*m))}).</p><button class="btn big" data-act="eva:room">${ty==='boss'?'Affronter le gardien de la faille':'Entrer dans la salle'}</button>`}</div>`}
- if(E.type==='marchand'){h+=`<div class="panel"><div class="ph"><b>Marchandises</b><span class="lvb">1 exemplaire</span></div>${mOffers(E).map(o=>{const ok=!p.bought.includes(o.k)&&o.cost.every(([r,n])=>(S.res[r]||0)>=n);return `<div class="evof"><span><b>${o.n}</b><small>${o.cost.map(([r,n])=>`<img class="ico" src="${RI(r)}" alt="">${fmt(n)} ${RES[r].n}`).join(' · ')}</small></span><button class="btn" data-act="eva:mbuy:${o.k}" ${ok?'':'disabled'}>${p.bought.includes(o.k)?'Acheté':'Échanger'}</button></div>`}).join('')}</div>`;return h}
+ if(E.type==='marchand'){h+=`<div class="panel"><div class="ph"><b>Marchandises</b><span class="lvb">1 exemplaire</span></div>${mOffers(E).map(o=>{const ok=!p.bought.includes(o.k)&&o.cost.every(([r,n])=>(S.res[r]||0)>=n);return `<div class="evof">${o.cid?zImg(o.cid):''}<span><b>${o.n}</b><small>${o.cost.map(([r,n])=>`<img class="ico" src="${RI(r)}" alt="">${fmt(n)} ${RES[r].n}`).join(' · ')}</small></span><button class="btn" data-act="eva:mbuy:${o.k}" ${ok?'':'disabled'}>${p.bought.includes(o.k)?'Acheté':'Échanger'}</button></div>`}).join('')}</div>`;return h}
  /* calendrier spécial */
  h+=`<div class="panel"><div class="ph"><b>Calendrier de l’événement</b><span class="lvb">${s.days.length} / ${ND} jours</span></div><div class="evcal">${Array.from({length:ND},(_,k)=>{const dd=k+1,r=EVCAL(dd,ND),got=s.days.includes(dd);return `<div class="${got?'got':''}${dd===d?' td':''}${['big1','c2','r2','big'].includes(r[0])?' bg':''}" title="${r[1]}"><b>${dd}</b><i>${{big1:'★',c2:'♦',r2:'♦',big:'✦',pk:'▣',frag:'◈',tk:'⏩',tok:'●'}[r[0]]}</i></div>`}).join('')}</div>
   <p class="mut">Aujourd’hui : <b>${EVCAL(d,ND)[1]}</b>.</p><button class="btn big" data-act="evclaim" ${s.days.includes(d)?'disabled':''}>${s.days.includes(d)?'Déjà récupéré · reviens demain':'Récupérer le jour '+d}</button>
   ${lg?`<div class="evleg" style="--rc:var(--l)">${card(lg,true,true)}<div><small>LÉGENDAIRE DE L’ÉVÉNEMENT</small><b>${lg.n}</b><span>Connecte-toi ${EVLEG} jours sur ${ND} pour le débloquer (${Math.min(EVLEG,s.days.length)} / ${EVLEG}).</span><button class="btn" data-act="evleg" ${s.leg||s.days.length<EVLEG?'disabled':''}>${s.leg?'Débloqué':'Débloquer'}</button></div></div>`:''}</div>`;
  /* boutique */
- h+=`<div class="panel"><div class="ph"><b>Boutique de l’événement</b><span class="lvb"><img class="evti" src="art/evt/jeton.webp" alt="jetons">${s.tok}</span></div>${EVSHOP(E).map(([k,n,c,mx])=>{const b=s.shop[k]||0;return `<div class="evof"><span><b>${n}</b>${k==='pack'?`<button class="pkvb2" data-act="pkview:ev:${E.ev}">Voir les cartes</button>`:''}<small>${mx<99?`${b} / ${mx} achetés`:''}</small></span><button class="btn" data-act="evbuy:${k}" ${b>=mx||s.tok<c?'disabled':''}>${b>=mx?'Épuisé':c+' <img class=\"evti\" src=\"art/evt/jeton.webp\" alt=\"jetons\">'}</button></div>`}).join('')}</div>`;
+ h+=`<div class="panel"><div class="ph"><b>Boutique de l’événement</b><span class="lvb"><img class="evti" src="art/evt/jeton.webp" alt="jetons">${s.tok}</span></div>${EVSHOP(E).map(([k,n,c,mx])=>{const b=s.shop[k]||0;return `<div class="evof">${k.startsWith('ch_')?zImg(k.slice(3)):''}<span><b>${n}</b>${k==='pack'?`<button class="pkvb2" data-act="pkview:ev:${E.ev}">Voir les cartes</button>`:''}<small>${mx<99?`${b} / ${mx} achetés`:''}</small></span><button class="btn" data-act="evbuy:${k}" ${b>=mx||s.tok<c?'disabled':''}>${b>=mx?'Épuisé':c+' <img class=\"evti\" src=\"art/evt/jeton.webp\" alt=\"jetons\">'}</button></div>`}).join('')}</div>`;
  return h}
 
 /* boutique */
 function shopTab(){shopInit();
  if(packTab==='offres'){const left=24*36e5-(now()-new Date(new Date(now()).setHours(0,0,0,0)));
-  return `<p class="mut">Offres renouvelées chaque jour (dans ${Math.ceil(left/36e5)} h). Les célestes ne sont jamais vendus ici : packs ou fragments seulement.</p><div class="shgrid">${S.shop.offers.map(id=>{const c=CH[id];if(!c)return'';const b=S.shop.bought.includes(id),pr=OPRICE[c.rar],mx=lvlOf(id)>=10;
-   return `<div class="shc">${card(c,true,true)}<button class="btn" data-act="sbuy:${id}" ${b||mx||S.shards<pr?'disabled':''}>${b?'Acheté':mx?'Niveau max':pr+' '+SHD}</button></div>`}).join('')}</div>`}
- if(packTab==='frag'){const ps=[...new Set(CHARS.filter(c=>!c.hidden).map(pplOf))];
-  return `<p class="mut">Chaque doublon tiré dans un pack rapporte des fragments de son peuple (1 à 20 selon le rang). Échange-les contre exactement le personnage qui te manque, célestes compris.</p>`+ps.map(pe=>{const f=S.frag[pe]||0,L=CHARS.filter(c=>!c.hidden&&pplOf(c)===pe&&lvlOf(c.id)<10).sort((a,b)=>(S.crew[a.id]?1:0)-(S.crew[b.id]?1:0)||RORD.indexOf(b.rar)-RORD.indexOf(a.rar));
+  return `<p class="mut">Offres renouvelées chaque jour (dans ${Math.ceil(left/36e5)} h). Les célestes ne sont jamais vendus ici : packs ou fragments seulement.</p><div class="shgrid">${S.shop.offers.map(id=>{const c=CH[id];if(!c||!relOk(c))return'';const b=S.shop.bought.includes(id),pr=OPRICE[c.rar],mx=lvlOf(id)>=10;
+   return `<div class="shc"><button class="shzc" data-act="czoom:${id}" aria-label="Agrandir ${c.n}">${card(c,true,true)}</button><button class="btn" data-act="sbuy:${id}" ${b||mx||S.shards<pr?'disabled':''}>${b?'Acheté':mx?'Niveau max':pr+' '+SHD}</button></div>`}).join('')}</div>`}
+ if(packTab==='frag'){const ps=[...new Set(CHARS.filter(c=>!c.hidden&&relOk(c)).map(pplOf))];
+  return `<p class="mut">Chaque doublon tiré dans un pack rapporte des fragments de son peuple (1 à 20 selon le rang). Échange-les contre exactement le personnage qui te manque, célestes compris.</p>`+ps.map(pe=>{const f=S.frag[pe]||0,L=CHARS.filter(c=>!c.hidden&&relOk(c)&&pplOf(c)===pe&&lvlOf(c.id)<10).sort((a,b)=>(S.crew[a.id]?1:0)-(S.crew[b.id]?1:0)||RORD.indexOf(b.rar)-RORD.indexOf(a.rar));
    return `<details class="frg"><summary><span style="color:${pplName(pe)[1]}">${pplName(pe)[0]}</span><b>${fragIco(pe)}${f} fragments</b></summary><div class="frl">${L.map(c=>`<div class="frr"><span class="frp" style="--rc:${RCOL[c.rar]}">${c.art?`<img src="${c.art}" alt="" loading="lazy">`:'<b>?</b>'}</span><span class="frt"><b style="color:${RCOL[c.rar]}">${c.n}</b> · ${RAR[c.rar]}${S.crew[c.id]?` · niv. ${lvlOf(c.id)}`:' · <em>manquant</em>'}</span><button class="btn ghost" data-act="fbuy:${c.id}" ${f<FCOST[c.rar]?'disabled':''}>${FCOST[c.rar]} fragments</button></div>`).join('')||'<p class="mut">Tous au niveau maximum.</p>'}</div></details>`}).join('')}
  if(packTab==='tk'){const n=S.shop.buys||0;
   return `<p class="mut">Un accélérateur fait avancer d’un coup une construction, une recherche, un entraînement ou une pièce de vaisseau. Utilise-le avec le bouton ⏩ à côté du minuteur. Achats limités à ${TKMAX} par jour (${n}/${TKMAX} aujourd’hui). On en gagne aussi en expédition et dans le calendrier.</p>
@@ -2129,6 +2130,7 @@ const CSETS=[
  {id:'re',n:'Tous les épiques',rar:'e',k:'gold',v:5},{id:'rl',n:'Tous les légendaires',rar:'lu',k:'crew',v:5},{id:'rx',n:'Tous les célestes',rar:'x',k:'shard',v:10}];
 [...new Set(ALLC().map(c=>c.ev).filter(Boolean))].forEach(e=>{if(!CSETS.some(x=>x.id===e))CSETS.splice(5,0,{id:e,n:'Peuple '+pplName(e)[0],f:c=>c.ev===e,k:'prod',v:10,t:'Ami du peuple '+pplName(e)[0]});if(!PBON[e])PBON[e]=['prod',6]});
 const setPool=st=>CHARS.filter(c=>!c.hidden&&(st.rar?st.rar.includes(c.rar)&&!(c.set==='neo'&&!neoOn())&&!(c.set==='cos'&&!cosOn()):st.f(c)));
+const relOk=c=>!(c.set==='neo'&&!neoOut())&&!(c.set==='cos'&&!cosOn());
 const pcDone=c=>{const k=c.ev||c.set||'std';return !!(S.coll&&S.coll[k])},pcCol=c=>c.set==='neo'?'#46e1ff':c.set==='cos'?'#ffd36a':c.ev?pplName(c.ev)[1]:'#7fd0ff';
 const trioOf=w=>{const q=slotsOf(w).map(id=>id&&CH[id]);return q.length>=3&&q.every(Boolean)&&q.every(c=>pplOf(c)===pplOf(q[0]))?pplOf(q[0]):null};
 const pplCount=()=>{const o={};for(const w in S.slots){const p=trioOf(w);if(p)o[p]=(o[p]||0)+1}return o};
@@ -2367,6 +2369,7 @@ function packShow(kind,got){
  ov.hidden=false}
 function pkOpen(){const ov=$('#ov');if(!ov.classList.contains('s-idle'))return;ov.className='pk s-charge';
  pkLater(1600,()=>{ov.className='pk s-burst'});pkLater(2100,()=>{ov.className='pk s-cards'})}
+const zImg=id=>{const c=CH[id]||ALLC().find(x=>x.id===id);return c&&c.art?`<button class="shz" data-act="czoom:${id}" aria-label="Agrandir ${c.n}" style="--rc:var(--${c.rar})"><img src="${tArt(c)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${cArt(c)}'"></button>`:''};
 function cardZoom(c){let L=$('#devlb');if(!L){L=document.createElement('div');L.id='devlb';L.onclick=()=>L.hidden=true;document.body.appendChild(L)}L.innerHTML=c.art?`<img src="${fullOf(c)}" onerror="this.onerror=null;this.src='${c.art}'" alt="" style="border-color:var(--${c.rar})"><b>${c.n}</b><small>${RAR[c.rar]}${c.job?' · '+c.job:''} · toucher pour fermer</small>`:`<div style="width:min(80vw,360px)">${card(c,true,true)}</div><small>toucher pour fermer</small>`;L.hidden=false}
 function pkFlip(i){if(!PK||PK.done[i])return;const sl=document.querySelectorAll('.pk-slot')[i];if(!sl)return;PK.done[i]=true;sl.classList.add('on');if(PK.done.every(Boolean)){const b=document.querySelector('[data-act="pkall"]');if(b)b.hidden=true}
  if('lux'.includes(PK.got[i].c.rar)){PK.legQ=PK.legQ||[];PK.legQ.push(PK.got[i].c);if($('.pk-leg').hidden&&!PK.legWait){PK.legWait=1;pkLater(350,()=>{PK.legWait=0;pkNextLeg()})}}}
@@ -2425,6 +2428,7 @@ document.addEventListener('click',e=>{
  else if(a==='full'){const c=CH[x],d=document.createElement('div');d.className='fullimg';d.setAttribute('role','dialog');d.setAttribute('aria-label',c.n);d.innerHTML=`<img src="${fullOf(c)}" onerror="this.onerror=null;this.src='${c.art}'" alt="${c.n}"><button data-act="fullclose" aria-label="Fermer">×</button>`;d.addEventListener('click',()=>d.remove());document.body.appendChild(d);return}
  else if(a==='fullclose'){return}
  else if(a==='crewf'){crewF=x;render();return}
+ else if(a==='czoom'){const c=CH[x]||ALLC().find(y=>y.id===x);if(c)cardZoom(c);return}
  else if(a==='crewt'){crewT=crewT===x?'':x;render();return}
  else if(a==='crewwo'){crewWO=!crewWO;render();return}
  else if(a==='crewworld'){crewW=x||'';crewWO=false;render();return}
