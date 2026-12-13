@@ -577,6 +577,7 @@ h2.v3h{margin:0;font-family:var(--disp);font-weight:800;font-size:28px;letter-sp
 
 /* carte V3 */
 .grid{gap:12px}
+.card.v3.pcomp{background:linear-gradient(135deg,var(--pc),#fff 48%,var(--pc));padding:3px;filter:drop-shadow(0 0 6px var(--pc))}
 .card.v3{all:unset;box-sizing:border-box;display:block;width:100%;position:relative;cursor:pointer;font-family:var(--body);font-size:11px;line-height:1.3;color:#e9f2ff;padding:2px;background:var(--fr3);clip-path:polygon(1.3em 0,100% 0,100% calc(100% - 1.3em),calc(100% - 1.3em) 100%,0 100%,0 1.3em);-webkit-tap-highlight-color:transparent;text-align:left}
 .card.v3:focus-visible{outline:2px solid #46e1ff;outline-offset:2px}
 .card.v3::before,.card.v3::after{content:none!important}
@@ -625,6 +626,9 @@ h2.v3h{margin:0;font-family:var(--disp);font-weight:800;font-size:28px;letter-sp
 .v3tm>span{width:42px;height:48px;overflow:hidden;display:grid;place-items:center;background:#0a1222;clip-path:var(--hxp)}
 .v3tm img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
 .v3te{font-size:12px;color:#a9bbd8}
+.v3tal{align-items:center}.v3tl{flex:none;font-family:var(--disp);font-size:10px;letter-spacing:.14em;color:#ffd36a;padding-right:2px}
+.v3soon{margin-top:14px;padding:12px;background:rgba(16,28,52,.7);border:1px solid rgba(255,211,106,.3)}.v3soon h3{margin:0 0 8px;font-family:var(--disp);font-size:11px;letter-spacing:.16em;color:#ffd36a}.v3soon .sn{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(120,170,230,.15)}.v3soon .sn:first-of-type{border-top:0}.v3soon img{width:38px;height:52px;object-fit:contain;flex:none}.v3soon span{flex:1;min-width:0;display:flex;flex-direction:column}.v3soon b{font-family:var(--disp);font-size:13px;color:#eaf3ff}.v3soon small{color:#9fb3cc;font-size:11px}.v3soon em{font-style:normal;font-family:var(--disp);font-weight:700;color:#ffd36a;font-size:12.5px;white-space:nowrap}
+#news{position:fixed;inset:0;z-index:300;background:rgba(3,6,14,.78);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-left,0px))}#news .nwb{max-width:420px;width:100%;max-height:85vh;overflow:auto;padding:20px;background:linear-gradient(160deg,#101d38,#0a1226);border:1px solid rgba(70,225,255,.4);box-shadow:0 0 40px rgba(70,225,255,.18)}#news small{font-family:var(--disp);letter-spacing:.18em;color:#46e1ff;font-size:10.5px}#news h2{margin:4px 0 12px;font-family:var(--disp);color:#fff;font-size:22px}#news ul{margin:0 0 16px;padding-left:18px;display:flex;flex-direction:column;gap:9px;color:#cfe0f5;font-size:13px;line-height:1.45}#news b{color:#fff}#news .btn{width:100%}
 .v3chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
 .v3chips button{flex:none;height:34px;padding:0 11px;display:flex;align-items:center;gap:6px;font-family:var(--disp);font-weight:700;font-size:11.5px;letter-spacing:.06em;color:#cfe0f5;background:rgba(16,28,52,.85);border:1px solid rgba(120,170,230,.3);clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
 .v3chips i{width:7px;height:7px;transform:rotate(45deg);background:var(--cc);box-shadow:0 0 6px var(--cc)}
@@ -1488,7 +1492,7 @@ function fmt(n){n=Math.floor(n);if(n<1e4)return n.toLocaleString('fr-FR');if(n<1
 function fh(ms){const s=Math.max(0,Math.ceil(ms/1e3)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return h?`${h} h ${String(m).padStart(2,'0')}`:m?`${m} min ${String(r).padStart(2,'0')}`:`${s} s`}
 
 /* ---------- interface ---------- */
-let shipSel='terre',labB='tech',labSel=null,crewW='',crewWO=false,crewF='all',packTab='packs',partSel=null;
+let shipSel='terre',labB='tech',labSel=null,crewW='',crewWO=false,crewF='all',crewT='',packTab='packs',partSel=null;
 let view='col',sel='terre',plot=0,lockSel=null,picker=null,resetArm=false,toastT=0,hl=null,demo=-1;
 
 /* personnages d’événements pas encore lancés : visibles seulement dans la page de développement */
@@ -1565,8 +1569,8 @@ const av=c=>`<span class="av" style="--rc:var(--${c.rar})">${c.art?`<img class="
 function card(c,own,big){
  if(!own)return `<button class="card v3 r-${c.rar} unk" style="--rc:var(--${c.rar})" data-act="char:${c.id}" aria-label="Personnage inconnu"><span class="c3in"><span class="c3unk"><b>?</b><em>${RAR[c.rar]}</em><small>À recruter dans un pack</small></span></span></button>`;
  const L=lvlOf(c.id)||1,tag=big?'div':'button',n=S.crew[c.id]||0,nx=L<10?LVN[L]:0,pv=LVN[L-1]||0,cpw=L<10?Math.max(4,Math.round((n-pv)/Math.max(1,nx-pv)*100)):100,
-  art=c.art?`<img class="c3art" src="${cArt(c)}" alt="" loading="lazy" decoding="async">`:`<span class="c3art c3none">${NOART}</span>`;
- const h=`<${tag} class="card v3 r-${c.rar}${big?' big':''}${altOn(c)?' awk':''}" style="--rc:var(--${c.rar})"${big?'':` data-act="char:${c.id}"`} aria-label="${c.n}, niveau ${L}"><span class="c3in"><i class="c3aura"></i>${art}<i class="c3foil"></i><i class="c3fade"></i><i class="c3scan"></i>${altOn(c)?'<i class="c3frame"></i>':''}<span class="c3lv"><b>${L}</b></span><span class="c3rar">${c.ev?({nyx:'NYXARA',dragon:'DRAKHAR',prisme:'VAËL',solstice:'VHARN',machines:'AXIOMES',solarques:'SOLARQUES',chronides:'CHRONIDES',malvorn:'MALVORN',voiles:'VOILES',aerides:'AÉRIDES',anniv:'ANNIVERSAIRE',jardin:'JARDIN COSMIQUE',abysses:'THALASSYNS'}[c.ev]||c.ev.toUpperCase())+' · ':''}${c.hidden?'SECRET · ':''}${c.rar==='u'?'ULTRA':RAR[c.rar].toUpperCase()}</span><span class="c3txt"><b class="c3n">${c.n}</b><span class="c3job">${c.job}</span><span class="c3fx">${EFFECT[c.type](cval(c))}</span><span class="c3ft"><span class="c3st">${'★'.repeat(RORD.indexOf(c.rar)+1)}</span><span class="c3cp">${L<10?`${n}/${nx}`:'MAX'}<i><i style="width:${cpw}%"></i></i></span></span></span></span></${tag}>`;
+  art=c.art?`<img class="c3art" src="${big?cArt(c):tArt(c)}" alt="" loading="lazy" decoding="async"${big?'':` onerror="this.onerror=null;this.src='${cArt(c)}'"`}>`:`<span class="c3art c3none">${NOART}</span>`;
+ const h=`<${tag} class="card v3 r-${c.rar}${big?' big':''}${altOn(c)?' awk':''}${pcDone(c)?' pcomp':''}" style="--rc:var(--${c.rar});--pc:${pcCol(c)}"${big?'':` data-act="char:${c.id}"`} aria-label="${c.n}, niveau ${L}"><span class="c3in"><i class="c3aura"></i>${art}<i class="c3foil"></i><i class="c3fade"></i><i class="c3scan"></i>${altOn(c)?'<i class="c3frame"></i>':''}<span class="c3lv"><b>${L}</b></span><span class="c3rar">${c.ev?({nyx:'NYXARA',dragon:'DRAKHAR',prisme:'VAËL',solstice:'VHARN',machines:'AXIOMES',solarques:'SOLARQUES',chronides:'CHRONIDES',malvorn:'MALVORN',voiles:'VOILES',aerides:'AÉRIDES',anniv:'ANNIVERSAIRE',jardin:'JARDIN COSMIQUE',abysses:'THALASSYNS'}[c.ev]||c.ev.toUpperCase())+' · ':''}${c.hidden?'SECRET · ':''}${c.rar==='u'?'ULTRA':RAR[c.rar].toUpperCase()}</span><span class="c3txt"><b class="c3n">${c.n}</b><span class="c3job">${c.job}</span><span class="c3fx">${EFFECT[c.type](cval(c))}</span><span class="c3ft"><span class="c3st">${'★'.repeat(RORD.indexOf(c.rar)+1)}</span><span class="c3cp">${L<10?`${n}/${nx}`:'MAX'}<i><i style="width:${cpw}%"></i></i></span></span></span></span></${tag}>`;
  return L>=10?`<span class="cmax${big?' big':''}" style="--rc:var(--${c.rar})">${h}</span>`:h}
 function whereOf(id){for(const w in S.slots)if(S.slots[w].includes(id))return w==='ship'?'Vaisseau':BY[w].name;return''}
 function crewSlots(w,role){
@@ -1702,10 +1706,11 @@ function vCrew(){
  <div class="v3team"><span class="v3vt">AFFECTÉS</span>${asg.length?asg.map(c=>`<button class="v3tm" style="--rc:var(--${c.rar})" data-act="char:${c.id}" aria-label="${c.n}, ${whereOf(c.id)}"><span>${c.art?`<img src="${cArt(c)}" alt="">`:'<b>?</b>'}</span></button>`).join(''):'<span class="v3te">Affecte des personnages depuis une colonie ou le vaisseau : ils apparaîtront ici.</span>'}</div>
  ${collPanel()}
  <div class="v3chips" role="group" aria-label="Filtrer par rareté">${FL.map(([k,n,col])=>`<button aria-pressed="${k===crewF}" data-act="crewf:${k}" style="--cc:${col}"><i></i>${n}</button>`).join('')}</div>
+ <div class="v3chips v3tal" role="group" aria-label="Trier par talent"><span class="v3tl">TALENT</span>${TALCAT.map(([k,n])=>`<button aria-pressed="${crewT===k}" data-act="crewt:${k}" style="--cc:#ffd36a"><i></i>${n}</button>`).join('')}</div>
  <div class="v3fav"><button class="v3favb${crewWO?' on':''}" data-act="crewwo" aria-expanded="${crewWO}"><span><small>MONDE DE PRÉDILECTION</small><b>${crewW?BY[crewW].name:'Tous les mondes'}</b></span>${crewW?`<i class="v3pdot" style="--pc:${BY[crewW].col}"></i>`:''}<em>${crewWO?'▲':'▼'}</em></button>
  ${crewWO?`<div class="v3wg" role="group" aria-label="Filtrer par monde de prédilection"><button aria-pressed="${!crewW}" data-act="crewworld:" style="--pc:#46e1ff"><i class="v3pdot"></i><b>Tous</b><small>${VIS.filter(c=>S.crew[c.id]).length}/${VIS.length}</small></button>${BODIES.map((b,i)=>`<button aria-pressed="${crewW===b.id}" data-act="crewworld:${b.id}" style="--pc:${b.col}" class="${i<S.unlocked?'':'lk'}"><i class="v3pdot"></i><b>${b.name}</b><small>${VIS.filter(c=>favOf(c)===b.id&&S.crew[c.id]).length}/${VIS.filter(c=>favOf(c)===b.id).length}</small></button>`).join('')}</div>`:''}</div>
  ${crewW?(()=>{const L=VIS.filter(c=>favOf(c)===crewW),o=L.filter(c=>S.crew[c.id]);return `<p class="mut">★ Personnages dont le monde de prédilection est <b>${BY[crewW].name}</b> : leur bonus est ×1,5 quand ils sont affectés sur ce monde. Tu en possèdes ${o.length} sur ${L.length}${o.length>=3?' : de quoi remplir les 3 postes d’équipage.':'.'}</p>`})():''}
- <div class="grid">${VIS.filter(F[crewF]||F.all).filter(c=>!crewW||favOf(c)===crewW).sort((a,b)=>crewW?(S.crew[b.id]?1:0)-(S.crew[a.id]?1:0)||RORD.indexOf(b.rar)-RORD.indexOf(a.rar):0).map(c=>card(c,!!S.crew[c.id])).join('')||'<p class="mut">Aucun personnage ne correspond à ces filtres.</p>'}</div>`}
+ <div class="grid">${VIS.filter(F[crewF]||F.all).filter(c=>!crewW||favOf(c)===crewW).filter(c=>!crewT||talV(c,crewT)>0).sort((a,b)=>crewT?(S.crew[b.id]?1:0)-(S.crew[a.id]?1:0)||talV(b,crewT)-talV(a,crewT):crewW?(S.crew[b.id]?1:0)-(S.crew[a.id]?1:0)||RORD.indexOf(b.rar)-RORD.indexOf(a.rar):0).map(c=>card(c,!!S.crew[c.id])).join('')||'<p class="mut">Aucun personnage ne correspond à ces filtres.</p>'}</div>`}
 function vPacks(){
  const od=k=>`<div class="odds">${RORD.split('').map((r,i)=>ODDS[k][i]?`<span style="color:var(--${r})">${RAR[r]} ${String(ODDS[k][i]).replace('.',',')} %</span>`:'').join('')}</div>`,
   P=PACKX.celeste,N=PACKX.nova,X=PACKX.nyx;
@@ -1716,10 +1721,10 @@ function vPacks(){
  h+=`<section class="v3cel" aria-label="Pack Céleste"><i class="v3cr" aria-hidden="true"></i><i class="v3orb" aria-hidden="true"><i></i><i></i><i></i></i>${Array.from({length:10},(_,i)=>`<i class="v3sp" aria-hidden="true" style="left:${(i*31+9)%90}%;top:${(i*17+12)%58}%;--s:${6+(i%3)*3}px;--t:${1.6+(i%4)*.6}s"></i>`).join('')}
   <span class="v3ck">OFFRE SUPRÊME</span><span class="v3cb">5 % CÉLESTE / CARTE</span><img class="v3cp" src="art/misc/pack-celeste.webp" alt="">
   <div class="v3cbot"><b>PACK CÉLESTE</b><span>5 cartes · légendaire ou mieux garanti <button class="pkvb2" data-act="pkview:celeste">Voir les cartes</button></span><button class="btn v3shb" data-act="pack:celeste" data-shard="${P.cost}">OUVRIR · ${P.cost} ${SHD}</button></div></section>
- <section class="v3free" aria-label="Packs gratuits"><div class="v3ring" data-pkring><span><img src="${pkImg(fK())}" alt=""></span></div><div class="v3fm"><b>Packs gratuits</b><div class="v3fk" role="radiogroup" aria-label="Pack à ouvrir">${[['std','Classique']].concat(NEO_OPEN?[['neo',neoOn()?'Horizon':'Horizon · 6 colonies']]:[]).map(([k,l])=>`<button role="radio" aria-checked="${fK()===k}" class="${fK()===k?'on':''}" data-act="freek:${k}" ${k==='neo'&&!neoOn()?'disabled title="Se débloque avec ta 6e colonie"':''}>${l}</button>`).join('')}</div><button class="pkvb2" data-act="pkview:${fK()}">Voir les cartes</button><div class="pkc" data-pkc></div></div><button class="btn v3fb" data-act="pack:${fK()}" data-free></button></section>
+ <section class="v3free" aria-label="Packs gratuits"><div class="v3ring" data-pkring><span><img src="${pkImg(fK())}" alt=""></span></div><div class="v3fm"><b>Packs gratuits</b><div class="v3fk" role="radiogroup" aria-label="Pack à ouvrir">${[['std','Classique']].concat(neoOut()?[['neo',neoOn()?'Horizon':'Horizon · 6 colonies']]:[]).map(([k,l])=>`<button role="radio" aria-checked="${fK()===k}" class="${fK()===k?'on':''}" data-act="freek:${k}" ${k==='neo'&&!neoOn()?'disabled title="Se débloque avec ta 6e colonie"':''}>${l}</button>`).join('')}</div><button class="pkvb2" data-act="pkview:${fK()}">Voir les cartes</button><div class="pkc" data-pkc></div></div><button class="btn v3fb" data-act="pack:${fK()}" data-free></button></section>
  <div class="v3pk2"><section class="v3pk el" aria-label="Pack élite"><i class="v3pf" aria-hidden="true"></i><img src="art/misc/pack-elite.webp" alt=""><b>PACK ÉLITE</b><span>Plus de rares et d’épiques</span><button class="pkvb2" data-act="pkview:elite">Voir les cartes</button><button class="btn" data-act="pack:elite" data-cred="${ELITE}">${ELITE} OR</button></section>
  <section class="v3pk nv" aria-label="Pack Nova"><i class="v3pf" aria-hidden="true"></i><img src="art/misc/pack-nova.webp" alt=""><b>PACK NOVA</b><span>Épique ou mieux garanti</span><button class="pkvb2" data-act="pkview:nova">Voir les cartes</button><button class="btn" data-act="pack:nova" data-shard="${N.cost}">${N.cost} ÉCLATS</button></section></div>
- ${cosOn()?`<section class="v3pk cs" aria-label="Pack Panthéon cosmique"><i class="v3pf" aria-hidden="true"></i><img src="${pkImg('cos')}" onerror="this.onerror=null;this.src='art/misc/pack-celeste.webp'" alt=""><b>PANTHÉON COSMIQUE</b><span>5 cartes · nouveaux êtres célestes</span><button class="pkvb2" data-act="pkview:cos">Voir les cartes</button><button class="btn" data-act="pack:cos" data-shard="${PACKX.cos.cost}">${PACKX.cos.cost} ÉCLATS</button></section>`:''}
+ ${cosOn()?`<section class="v3pk cs" aria-label="Pack Panthéon cosmique"><i class="v3pf" aria-hidden="true"></i><img src="${pkImg('cos')}" onerror="this.onerror=null;this.src='art/misc/pack-celeste.webp'" alt=""><b>PANTHÉON COSMIQUE</b><span>5 cartes · nouveaux êtres célestes</span><button class="pkvb2" data-act="pkview:cos">Voir les cartes</button><button class="btn" data-act="pack:cos" data-shard="${PACKX.cos.cost}">${PACKX.cos.cost} ÉCLATS</button></section>`:''}${soonPanel()}
  <div class="shbox">${SHD}<div><b>Éclats stellaires : <span data-shards></span></b><span class="mut">Rares : +1 par niveau du centre de commandement, +3 par niveau de pièce de vaisseau, +2 par recherche, +30 par nouveau monde, +2 par carte en trop au niveau 10. L’or vient des comptoirs et de chaque nouveau monde (+500).</span></div></div>`;
  return h}
 function vOpts(){
@@ -2112,16 +2117,19 @@ const cbTxt=(k,v)=>`${CBK[k][1]}${v} % ${CBK[k][0]}`;
 const PBON={hum:['prod',5],ia:['bcost',5],alien:['gold',6],nyx:['army',6],dragon:['gdmg',8],prisme:['shard',8],solstice:['loss',8],machines:['army',8]};
 /* collections : une fois complète, le bonus est acquis pour toujours */
 const CSETS=[
- {id:'std',n:'Équipage du système solaire',f:c=>!c.ev,k:'prod',v:10,t:'Amiral du système solaire'},
+ {id:'std',n:'Équipage du système solaire',f:c=>!c.ev&&!c.set,k:'prod',v:10,t:'Amiral du système solaire'},
  {id:'nyx',n:'Peuple Nyxara',f:c=>c.ev==='nyx',k:'army',v:10,t:'Ami des Nyxara'},
  {id:'dragon',n:'Peuple Drakhar',f:c=>c.ev==='dragon',k:'gdmg',v:12,t:'Frère des écailles'},
  {id:'prisme',n:'Peuple Vaël',f:c=>c.ev==='prisme',k:'shard',v:12,t:'Rêveur Vaël'},
  {id:'solstice',n:'Peuple Vharn',f:c=>c.ev==='solstice',k:'loss',v:12,t:'Sœur de la Dérive'},
  {id:'machines',n:'Peuple Axiomes',f:c=>c.ev==='machines',k:'army',v:12,t:'Allié des Axiomes'},
+ {id:'neo',n:'Recrues Horizon',f:c=>c.set==='neo',k:'gold',v:10,t:'Pionnier de l’Horizon'},
+ {id:'cos',n:'Panthéon cosmique',f:c=>c.set==='cos',k:'prod',v:12,t:'Élu du Panthéon'},
  {id:'rc',n:'Tous les communs',rar:'c',k:'prod',v:3},{id:'rr',n:'Tous les rares',rar:'r',k:'army',v:3},
  {id:'re',n:'Tous les épiques',rar:'e',k:'gold',v:5},{id:'rl',n:'Tous les légendaires',rar:'lu',k:'crew',v:5},{id:'rx',n:'Tous les célestes',rar:'x',k:'shard',v:10}];
 [...new Set(ALLC().map(c=>c.ev).filter(Boolean))].forEach(e=>{if(!CSETS.some(x=>x.id===e))CSETS.splice(5,0,{id:e,n:'Peuple '+pplName(e)[0],f:c=>c.ev===e,k:'prod',v:10,t:'Ami du peuple '+pplName(e)[0]});if(!PBON[e])PBON[e]=['prod',6]});
-const setPool=st=>CHARS.filter(c=>!c.hidden&&(st.rar?st.rar.includes(c.rar):st.f(c)));
+const setPool=st=>CHARS.filter(c=>!c.hidden&&(st.rar?st.rar.includes(c.rar)&&!(c.set==='neo'&&!neoOn())&&!(c.set==='cos'&&!cosOn()):st.f(c)));
+const pcDone=c=>{const k=c.ev||c.set||'std';return !!(S.coll&&S.coll[k])},pcCol=c=>c.set==='neo'?'#46e1ff':c.set==='cos'?'#ffd36a':c.ev?pplName(c.ev)[1]:'#7fd0ff';
 const trioOf=w=>{const q=slotsOf(w).map(id=>id&&CH[id]);return q.length>=3&&q.every(Boolean)&&q.every(c=>pplOf(c)===pplOf(q[0]))?pplOf(q[0]):null};
 const pplCount=()=>{const o={};for(const w in S.slots){const p=trioOf(w);if(p)o[p]=(o[p]||0)+1}return o};
 let CBC=null,CBT=0;
@@ -2132,6 +2140,8 @@ const duoB=w=>{const q=slotsOf(w),a=q[0]&&CH[q[0]],b=q[1]&&CH[q[1]];return a&&b&
 function collCheck(){S.coll=S.coll||{};CSETS.forEach(st=>{if(S.coll[st.id])return;const P=setPool(st);if(P.length&&P.every(c=>S.crew[c.id])){S.coll[st.id]=1;S.shards=(S.shards||0)+100;CBC=null;save();setTimeout(()=>toast(`Collection complète : ${st.n} ! ${cbTxt(st.k,st.v)} pour toujours${st.t?` · titre « ${st.t} »`:''} · +100 éclats`),500)}})}
 const trapKey=()=>{const P=setPool(CSETS[0]),have=P.filter(c=>S.crew[c.id]).length;return{have,need:P.length,ok:!!(S.coll&&S.coll.std)||have>=P.length}};
 /* talents uniques des commandants légendaires, ultra et célestes */
+const TALCAT=[['dmg','Dégâts'],['res','Ressources'],['dur','Missions rapides'],['loss','Moins de pertes']];
+const talV=(c,k)=>{const T=TAL[c.id];if(!T)return 0;const o=T[2];return k==='dmg'?(o.dmg||1)-1+((o.first||1)-1)*.3:k==='res'?Math.max(o.res||1,o.gold||1,o.sh||1)-1:k==='dur'?(o.dur?1-o.dur:0):k==='loss'?(o.loss!==undefined?1-o.loss:0):0};
 const TAL={
  selene:['Mémoire d’ombre','+50 % de ressources rapportées par les missions',{res:1.5}],
  tisseur:['Toile de fortune','+60 % d’or rapporté par les missions',{gold:1.6}],
@@ -2240,7 +2250,7 @@ function favOf(c){if(FAVC[c.id])return FAVC[c.id];const j=(c.job+' '+c.bio).toLo
 const ALTS=new Set(['selene','atlas','rhea','tisseur','vaelis','orion','astree','eon','nyx-sevra','nyx-kaelor','nyx-ylae','lumen','kairos','vh-aska','vh-helvara','ax-fractale','ax-entropie','ax-omega','dra-khorr','dra-sythra','dra-vazkar','vae-thalyne','vae-sorahn','vae-aurelys','vh-runa','tha-karkhar','sol-ysmera','sol-orelan','sol-calyxa','sol-vesperine','sol-lumeria','sol-helion','sol-auralis','tha-octavia','tha-abyssa','chr-paradoxe','chr-sablier','chr-aeon','mal-vessalith','mal-kharzul','mal-sevrine','voi-sylas','voi-mireille','voi-nihil','neo-omega','jar-ombral','neo-vexa','aer-kaeli','jar-floralys','aer-corvax','aer-solenne','jar-epinea','neo-abyssor','neo-glitch','neo-gorgo','neo-kresh','neo-lyra','neo-mammon','neo-mantis','neo-mycora','neo-prisma','neo-sentinel','neo-sirocco','neo-sporelle','neo-vesper','neo-xenos','neo-zahra']);
 const AWK=c=>'lux'.includes(c.rar)&&lvlOf(c.id)>=10;
 const altOn=c=>ALTS.has(c.id)&&AWK(c)&&!!(S.alt&&S.alt[c.id]);
-const cArt=c=>altOn(c)?`art/alt/${c.id}-card.webp`:c.art;
+const cArt=c=>altOn(c)?`art/alt/${c.id}-card.webp`:c.art,tArt=c=>(cArt(c)||'').replace(/^art\//,'art/thumb/');
 function collPanel(){S.coll=S.coll||{};const sets=CSETS.map(st=>({st,P:setPool(st)})).filter(x=>x.P.length),done=sets.filter(x=>S.coll[x.st.id]).length,pc=pplCount();
  const ttl=sets.filter(x=>S.coll[x.st.id]&&x.st.t).map(x=>`<span class="ttl">${x.st.t}</span>`).join('');
  const pp=Object.keys(PEOPLE).filter(p=>CHARS.some(c=>pplOf(c)===p));
@@ -2319,7 +2329,7 @@ function live(){
   const bt=document.querySelector(`[data-pbtn="${id}"]`);if(bt)bt.disabled=!p.txt})}
 
 const PKMAX=3,pkI=()=>4*H*(1-R('pack')/100),pkN=t=>Math.max(0,Math.min(PKMAX,Math.floor((t-S.packT)/pkI())));
-const COS_DATE='2027-03-01',cosOn=()=>now()>=new Date(COS_DATE+'T00:00:00').getTime()||!!S.cosDev,NEO_OPEN=false,neoOn=()=>NEO_OPEN&&S.unlocked>=6,fK=()=>neoOn()&&S.freeK==='neo'?'neo':'std';
+const COS_DATE='2027-03-01',cosOn=()=>now()>=new Date(COS_DATE+'T00:00:00').getTime()||!!S.cosDev,NEO_DATE='2027-07-01',neoOut=()=>now()>=new Date(NEO_DATE+'T00:00:00').getTime()||!!S.neoDev,neoOn=()=>neoOut()&&S.unlocked>=6,fK=()=>neoOn()&&S.freeK==='neo'?'neo':'std';
 function packPool(kind){const evk=kind.startsWith('ev:')?kind.slice(3):kind==='nyx'?'nyx':null;return evk?ALLC().filter(c=>c.ev===evk&&!c.excl):kind==='neo'?CHARS.filter(c=>c.set==='neo'):kind==='cos'?CHARS.filter(c=>c.set==='cos'):kind==='std'?CHARS.filter(c=>!c.ev&&!c.set):CHARS.filter(c=>!c.ev&&c.set!=='cos'&&(c.set!=='neo'||neoOn()))}
 function pkView(kind){const evk=kind.startsWith('ev:')||kind==='nyx',o=ODDS[kind]||ODDS[evk?'nyx':kind]||ODDS.std,P=packPool(kind);let el=$('#pkv');if(!el){el=document.createElement('div');el.id='pkv';document.body.appendChild(el)}
  const rows=RORD.split('').map((r,i)=>[r,i]).reverse().filter(([r,i])=>o[i]>0).map(([r,i])=>{const L=P.filter(c=>c.rar===r).sort((a,b)=>(S.crew[b.id]?1:0)-(S.crew[a.id]?1:0));if(!L.length)return'';const own=L.filter(c=>S.crew[c.id]).length;
@@ -2415,6 +2425,7 @@ document.addEventListener('click',e=>{
  else if(a==='full'){const c=CH[x],d=document.createElement('div');d.className='fullimg';d.setAttribute('role','dialog');d.setAttribute('aria-label',c.n);d.innerHTML=`<img src="${fullOf(c)}" onerror="this.onerror=null;this.src='${c.art}'" alt="${c.n}"><button data-act="fullclose" aria-label="Fermer">×</button>`;d.addEventListener('click',()=>d.remove());document.body.appendChild(d);return}
  else if(a==='fullclose'){return}
  else if(a==='crewf'){crewF=x;render();return}
+ else if(a==='crewt'){crewT=crewT===x?'':x;render();return}
  else if(a==='crewwo'){crewWO=!crewWO;render();return}
  else if(a==='crewworld'){crewW=x||'';crewWO=false;render();return}
  else if(a==='ptab'){packTab=x;render();return}
@@ -3126,6 +3137,22 @@ function frame(ms){requestAnimationFrame(frame);const t=ms/1e3;
  else if(view==='col')drawSurface(t);
  else if((view==='ship'||view==='dev')&&R3)drawShip(t)}
 
+
+/* ---------- bientôt dans la boutique ---------- */
+const SOON=()=>{const t=now(),L=[];
+ const add=(d,n,sub,img)=>{const ts=new Date(d+'T00:00:00').getTime();if(ts>t&&ts-t<200*864e5)L.push({ts,n,sub,img})};
+ add(COS_DATE,'Pack Panthéon cosmique','30 êtres célestes · 5 cartes',pkImg('cos'));
+ add(NEO_DATE,'Pack Horizon','40 nouvelles recrues · pack gratuit au choix',pkImg('neo'));
+ const an=EVENT_PLAN.find(e=>e.type==='anniv');if(an)add(an.start,'Anniversaire · 1 an','calendrier, mini-jeux et Pack Anniversaire',pkImg('ev:anniv'));
+ return L.sort((a,b)=>a.ts-b.ts)};
+function soonPanel(){const L=SOON();if(!L.length)return'';const fd=ms=>{const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);return d>0?`${d} j ${h} h`:`${h} h ${Math.floor(ms%36e5/6e4)} min`};
+ return `<section class="v3soon" aria-label="Bientôt"><h3>BIENTÔT DANS LA BOUTIQUE</h3>${L.map(o=>`<div class="sn"><img src="${o.img}" alt="" onerror="this.style.visibility='hidden'"><span><b>${o.n}</b><small>${o.sub}</small></span><em data-soon="${o.ts}">${fd(o.ts-now())}</em></div>`).join('')}</section>`}
+/* ---------- nouveautés ---------- */
+const NEWS_V=3,NEWS=['<b>Panthéon cosmique</b> · 30 êtres célestes, nouveau pack dans la Boutique le 1er mars 2027.','<b>Pack Horizon</b> · 40 nouvelles recrues à partir du 1er juillet 2027 (dès ta 6e colonie).','<b>Anniversaire · 1 an</b> · le 1er décembre 2027 : calendrier, 3 mini-jeux et 43 personnages.','<b>Collections</b> · complète un peuple pour gagner un titre, un bonus permanent et un cadre doré sur ses cartes. Horizon et Panthéon ont aussi leur collection.','<b>Équipage</b> · nouveau tri par talent : dégâts, ressources, missions rapides, moins de pertes.','<b>Boutique</b> · compte à rebours des prochaines sorties.'];
+function newsShow(){if(!S||(S.newsV|0)>=NEWS_V)return;const cl=document.getElementById('cal');if(cl&&!cl.hidden&&getComputedStyle(cl).display!=='none'){setTimeout(newsShow,2000);return}if(typeof tutActive==='function'&&tutActive())return;if(!S.pseudo||(S.tut|0)<TUT.length)return;
+ const d=document.createElement('div');d.id='news';d.setAttribute('role','dialog');d.setAttribute('aria-label','Nouveautés');
+ d.innerHTML=`<div class="nwb"><small>MISE À JOUR</small><h2>Nouveautés</h2><ul>${NEWS.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn" data-nwok>C’est parti</button></div>`;
+ d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-nwok]')){S.newsV=NEWS_V;save();d.remove()}});document.body.appendChild(d)}
 /* ---------- démarrage ---------- */
 resize();syncLocks();place(0);initShip();if(R3)loadShip();tick();syncShip();
 if(!BY[sel]||BODIES.indexOf(BY[sel])>=S.unlocked)sel='terre';
@@ -3135,6 +3162,8 @@ let n=0;setInterval(()=>{if(tick()){syncShip();save();if(!vOpen&&$('#ov').hidden
 document.addEventListener('visibilitychange',()=>{tick();syncShip();save();if(!vOpen&&$('#ov').hidden)render()});
 requestAnimationFrame(frame);
 setTimeout(()=>{try{init2()}catch(e){R2=null}},60);
+setTimeout(()=>{try{newsShow()}catch(e){}},1500);
+setInterval(()=>document.querySelectorAll('[data-soon]').forEach(e=>{const ms=+e.dataset.soon-now();if(ms<=0)return;const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);e.textContent=d>0?`${d} j ${h} h`:`${h} h ${Math.floor(ms%36e5/6e4)} min`}),30000);
 })();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
