@@ -1156,6 +1156,26 @@ const CHARS=[
  {id:'hugo',art:'art/hugo-card.webp',n:'Hugo Brenner',job:'Courtier interplanétaire',g:'m',k:'h',rar:'r',type:'gold',val:22,bio:'Il vendrait de la glace à Europe, et avec bénéfice.'},
  {id:'sila',art:'art/sila-card.webp',n:'Sila',job:'Botaniste zéphyrienne',g:'f',k:'a',rar:'r',type:'stock',val:8,bio:'Ses graines dorment mille ans et se réveillent en une nuit.'},
  {id:'dario',art:'art/dario-card.webp',n:'Dario Conti',job:'Chef de chantier orbital',g:'m',k:'h',rar:'r',type:'build',val:18,bio:'Il construit plus vite qu’on ne dessine les plans.'},
+ {id:'nadia',wave:2,n:'Nadia Kessler',job:'Opératrice radio',g:'f',k:'h',rar:'c',type:'stock',val:5,bio:'Elle entend les colonies appeler avant tout le monde.'},
+ {id:'mo',wave:2,n:'Mo Zhang',job:'Cuisinier de bord',g:'m',k:'h',rar:'c',type:'prod',val:10,bio:'Sa soupe a sauvé plus de moral que n’importe quel discours.'},
+ {id:'zib',wave:2,n:'Zib',job:'Ramasseur de ferraille',g:'m',k:'a',rar:'c',type:'cost',val:8,bio:'Rien ne se perd : tout finit dans son sac.'},
+ {id:'u9',wave:2,n:'U-9',job:'Drone de surveillance',g:'m',k:'ia',rar:'c',type:'army',val:7,bio:'Il ne dort jamais. Il ne cligne jamais de l’œil non plus.'},
+ {id:'leni',wave:2,n:'Leni Park',job:'Pilote de navette',g:'f',k:'h',rar:'c',type:'ship',val:8,bio:'Elle a atterri sur des lunes qui n’avaient même pas de nom.'},
+ {id:'farid',wave:2,n:'Farid Mansour',job:'Géomètre',g:'m',k:'h',rar:'c',type:'build',val:9,bio:'Il mesure deux fois, il construit une fois.'},
+ {id:'ayo',wave:2,n:'Ayo Mensah',job:'Ingénieur réacteur',g:'m',k:'h',rar:'r',type:'prod',val:21,bio:'Il parle à ses réacteurs comme à de vieux amis.'},
+ {id:'vexi',wave:2,n:'Vexi',job:'Négociante grise',g:'f',k:'a',rar:'r',type:'gold',val:20,bio:'Elle vend tout, même ce qui ne lui appartient pas encore.'},
+ {id:'helga',wave:2,n:'Helga Strand',job:'Capitaine de dock',g:'f',k:'h',rar:'r',type:'cost',val:17,bio:'Sur son quai, rien ne bouge sans son accord.'},
+ {id:'rook',wave:2,n:'ROOK-3',job:'Robot démineur',g:'m',k:'ia',rar:'r',type:'army',val:17,bio:'Il a désamorcé quatre cents pièges. Il en garde un souvenir de chacun.'},
+ {id:'soren',wave:2,n:'Soren Vale',job:'Cartographe stellaire',g:'m',k:'h',rar:'r',type:'ship',val:15,bio:'Ses cartes ont mené trois flottes à bon port.'},
+ {id:'aya',wave:2,n:'Aya Morimoto',job:'Ingénieure de terraformation',g:'f',k:'h',rar:'e',type:'prod',val:38,bio:'Là où elle passe, les déserts deviennent des jardins.'},
+ {id:'krell',wave:2,n:'Krell',job:'Seigneur de guerre xorien',g:'m',k:'a',rar:'e',type:'army',val:31,bio:'Il a perdu un bras, gagné cent batailles.'},
+ {id:'neb1',wave:2,n:'NEB-1',job:'IA de logistique',g:'f',k:'ia',rar:'e',type:'stock',val:14,bio:'Elle sait où se trouve chaque boulon de la colonie.'},
+ {id:'cassia',wave:2,n:'Cassia Rhee',job:'Banquière orbitale',g:'f',k:'h',rar:'e',type:'gold',val:34,bio:'Elle prête aux colonies, jamais aux imprudents.'},
+ {id:'ragna',wave:2,n:'Ragna Thorsdottir',job:'Amirale de l’avant-garde',g:'f',k:'h',rar:'l',type:'army',val:52,bio:'Elle est toujours la première au feu, la dernière à partir.'},
+ {id:'omnis',wave:2,n:'OMNIS',job:'Esprit de la station',g:'m',k:'ia',rar:'l',type:'build',val:42,bio:'Il est la station. La station, c’est lui.'},
+ {id:'iruka',wave:2,n:'Iruka',job:'Oracle des marées',g:'f',k:'a',rar:'l',type:'prod',val:70,bio:'Elle sait quand la mer de méthane va gronder, des mois à l’avance.'},
+ {id:'darius',wave:2,n:'Darius Kane',job:'Seigneur des Mines',g:'m',k:'h',rar:'u',type:'prod',val:105,bio:'Il possède la moitié des mines du système. L’autre moitié lui doit de l’argent.'},
+ {id:'nyela',wave:2,n:'Nyela',job:'L’Étoile Errante',g:'f',k:'a',rar:'u',type:'army',val:78,bio:'Elle a traversé la galaxie seule, et chaque flotte qui l’a croisée l’a regretté.'},
  {id:'seraphine',art:'art/seraphine-card.webp',n:'Séraphine',job:'Sentinelle séraphique',g:'f',k:'a',rar:'e',type:'army',val:30,hidden:true,bio:'Personne ne sait d’où elle vient : elle n’apparaît qu’aux commandants qui ne l’attendent pas.'},
  {id:'neo-omega',art:'art/neo-omega-card.webp',n:"Omégaïa",job:"La Mère des Essaims",g:'f',k:'a',rar:'x',type:'prod',val:155,set:'neo',bio:"Chaque étoile qu'elle survole finit par lui appartenir."},
  {id:'neo-vexa',art:'art/neo-vexa-card.webp',n:"Vexa Noctis",job:"L’Impératrice Pirate",g:'f',k:'h',rar:'u',type:'army',val:80,set:'neo',bio:"Elle a volé trois flottes. Et le cœur de leurs amiraux."},
@@ -1231,8 +1251,8 @@ const CHARS=[
 const CH={};CHARS.forEach(c=>CH[c.id]=c);
 const RAR={c:'Commun',r:'Rare',e:'Épique',l:'Légendaire',u:'Légendaire ultra',x:'Céleste'},RORD='crelux';
 const EFFECT={prod:v=>`+${v} % de production sur sa planète`,cost:v=>`−${v} % sur les coûts de sa planète`,stock:v=>`+${v} h de stockage sur sa planète`,build:v=>`−${v} % de temps de construction sur sa planète`,gold:v=>`+${v} % d’or sur sa planète`,ship:v=>`−${v} % sur les pièces du vaisseau`,army:v=>`+${v} % de puissance de l’armée`};
-const ODDS={cos:[34,30,20,11,4,1],'ev:anniv':[0,0,0,84,13,3],std:[69.4,23,6,1.2,.3,.1],neo:[69.4,23,6,1.2,.3,.1],elite:[33,44,17,4.5,1.2,.3],nova:[0,0,70,24,5,1],celeste:[0,0,0,75,20,5],nyx:[40,32,20,6.5,0,1.5]};
-const PACKX={cos:{n:'Pack Panthéon cosmique',cost:90,cards:5,d:'Les êtres célestes du Panthéon cosmique.'},nova:{n:'Pack Nova',cost:40,d:'Que des épiques ou mieux. Vraies chances de légendaires.'},nyx:{n:'Pack Nyxara',cost:80,cards:4,d:'Événement : uniquement des personnages de Nyxara. Seul pack où trouver ses légendaires et sa Céleste.'},celeste:{n:'Pack Céleste',cost:120,cards:5,d:'Que des légendaires ou mieux : seul pack avec 5 % de Céleste par carte.'}},PKN={cos:'Pack Panthéon cosmique',nyx:'Pack Nyxara',std:'Pack standard',neo:'Pack Horizon',elite:'Pack élite',nova:'Pack Nova',celeste:'Pack Céleste'};
+const ODDS={cos:[34,30,20,11,4,1],'ev:anniv':[0,0,0,84,13,3],std:[69.4,23,6,1.2,.3,.1],neo:[69.4,23,6,1.2,.3,.1],elite:[33,44,17,4.5,1.2,.3],nova:[0,0,70,24,5,1],celeste:[0,0,0,78,20,2],nyx:[40,32,20,6.5,0,1.5]};
+const PACKX={cos:{n:'Pack Panthéon cosmique',cost:90,cards:5,d:'Les êtres célestes du Panthéon cosmique.'},nova:{n:'Pack Nova',cost:40,d:'Que des épiques ou mieux. Vraies chances de légendaires.'},nyx:{n:'Pack Nyxara',cost:80,cards:4,d:'Événement : uniquement des personnages de Nyxara. Seul pack où trouver ses légendaires et sa Céleste.'},celeste:{n:'Pack Céleste',cost:120,cards:5,d:'Que des légendaires ou mieux : seul pack avec 2 % de Céleste par carte.'}},PKN={cos:'Pack Panthéon cosmique',nyx:'Pack Nyxara',std:'Pack standard',neo:'Pack Horizon',elite:'Pack élite',nova:'Pack Nova',celeste:'Pack Céleste'};
 const LVN=[1,2,3,5,7,10,14,19,25,32];
 const LOC={};BODIES.forEach((b,i)=>b.res.forEach((r,j)=>LOC[r]=[i,j]));
 /* un vaisseau par colonie : pour atteindre le monde i, le vaisseau de la colonie j doit être au niveau i − j */
@@ -1726,7 +1746,7 @@ function vPacks(){
  <div class="v3pk2"><section class="v3pk el" aria-label="Pack élite"><i class="v3pf" aria-hidden="true"></i><img src="art/misc/pack-elite.webp" alt=""><b>PACK ÉLITE</b><span>Plus de rares et d’épiques</span><button class="pkvb2" data-act="pkview:elite">Voir les cartes</button><button class="btn" data-act="pack:elite" data-cred="${ELITE}">${ELITE} OR</button></section>
  <section class="v3pk nv" aria-label="Pack Nova"><i class="v3pf" aria-hidden="true"></i><img src="art/misc/pack-nova.webp" alt=""><b>PACK NOVA</b><span>Épique ou mieux garanti</span><button class="pkvb2" data-act="pkview:nova">Voir les cartes</button><button class="btn" data-act="pack:nova" data-shard="${N.cost}">${N.cost} ÉCLATS</button></section></div>
  ${cosOn()?`<section class="v3pk cs" aria-label="Pack Panthéon cosmique"><i class="v3pf" aria-hidden="true"></i><img src="${pkImg('cos')}" onerror="this.onerror=null;this.src='art/misc/pack-celeste.webp'" alt=""><b>PANTHÉON COSMIQUE</b><span>5 cartes · nouveaux êtres célestes</span><button class="pkvb2" data-act="pkview:cos">Voir les cartes</button><button class="btn" data-act="pack:cos" data-shard="${PACKX.cos.cost}">${PACKX.cos.cost} ÉCLATS</button></section>`:''}${soonPanel()}
- <div class="shbox">${SHD}<div><b>Éclats stellaires : <span data-shards></span></b><span class="mut">Rares : +1 par niveau du centre de commandement, +3 par niveau de pièce de vaisseau, +2 par recherche, +30 par nouveau monde, +2 par carte en trop au niveau 10. L’or vient des comptoirs et de chaque nouveau monde (+500).</span></div></div>`;
+ <div class="shbox">${SHD}<div><b>Éclats stellaires : <span data-shards></span></b><span class="mut">Rares : +1 par niveau du centre de commandement, +3 par niveau de pièce de vaisseau, +2 par recherche, +30 par nouveau monde, +2 à +40 par carte en trop au niveau 10 (selon le rang). L’or vient des comptoirs et de chaque nouveau monde (+500).</span></div></div>`;
  return h}
 function vOpts(){
  let h=head('Stocks','Ressources et armée')+`<div class="panel"><div class="ph"><b>Commandant ${S.pseudo||'—'}</b><button class="btn ghost" data-act="psdedit">Changer de pseudo</button></div><p class="mut">Ta partie est enregistrée dans ce téléphone. Exporte-la de temps en temps pour pouvoir la retrouver ailleurs.</p><div class="svrow"><button class="btn" data-act="svexp">Exporter ma partie</button><button class="btn ghost" data-act="svin">Importer une partie</button><button class="btn ghost" data-act="tutreplay">Revoir le tutoriel</button></div></div>`+`<div class="panel"><div class="ph"><b class="bt"><img class="bimg" src="${RI('or-pile')}" alt="">Or</b><span class="lvb">${fmt(S.gold)}</span></div><p class="mut">Produit par les comptoirs commerciaux. Sert aux packs élite, aux pièces du vaisseau et à terminer un chantier tout de suite.</p></div>`+`<div class="panel"><div class="ph"><b>Armée</b><span class="lvb">Puissance ${fmt(power())}</span></div><p class="mut">${armyTxt()}</p><h4 class="th4">Troupes de base</h4><div class="tgrid">${troopCard('soldat')}${troopCard('drone')}</div></div>`;
@@ -2130,6 +2150,7 @@ const CSETS=[
  {id:'re',n:'Tous les épiques',rar:'e',k:'gold',v:5},{id:'rl',n:'Tous les légendaires',rar:'lu',k:'crew',v:5},{id:'rx',n:'Tous les célestes',rar:'x',k:'shard',v:10}];
 [...new Set(ALLC().map(c=>c.ev).filter(Boolean))].forEach(e=>{if(!CSETS.some(x=>x.id===e))CSETS.splice(5,0,{id:e,n:'Peuple '+pplName(e)[0],f:c=>c.ev===e,k:'prod',v:10,t:'Ami du peuple '+pplName(e)[0]});if(!PBON[e])PBON[e]=['prod',6]});
 const setPool=st=>CHARS.filter(c=>!c.hidden&&(st.rar?st.rar.includes(c.rar)&&!(c.set==='neo'&&!neoOn())&&!(c.set==='cos'&&!cosOn()):st.f(c)));
+const MAXSH={c:2,r:4,e:8,l:15,u:25,x:40};
 const relOk=c=>!(c.set==='neo'&&!neoOut())&&!(c.set==='cos'&&!cosOn());
 const pcDone=c=>{const k=c.ev||c.set||'std';return !!(S.coll&&S.coll[k])},pcCol=c=>c.set==='neo'?'#46e1ff':c.set==='cos'?'#ffd36a':c.ev?pplName(c.ev)[1]:'#7fd0ff';
 const trioOf=w=>{const q=slotsOf(w).map(id=>id&&CH[id]);return q.length>=3&&q.every(Boolean)&&q.every(c=>pplOf(c)===pplOf(q[0]))?pplOf(q[0]):null};
@@ -2140,11 +2161,17 @@ function CB(k){const t=performance.now();if(!CBC||t-CBT>800){CBT=t;CBC={};const 
  return CBC[k]||0}
 const duoB=w=>{const q=slotsOf(w),a=q[0]&&CH[q[0]],b=q[1]&&CH[q[1]];return a&&b&&pplOf(a)===pplOf(b)?15:0};
 function collCheck(){S.coll=S.coll||{};CSETS.forEach(st=>{if(S.coll[st.id])return;const P=setPool(st);if(P.length&&P.every(c=>S.crew[c.id])){S.coll[st.id]=1;S.shards=(S.shards||0)+100;CBC=null;save();setTimeout(()=>toast(`Collection complète : ${st.n} ! ${cbTxt(st.k,st.v)} pour toujours${st.t?` · titre « ${st.t} »`:''} · +100 éclats`),500)}})}
-const trapKey=()=>{const P=setPool(CSETS[0]),have=P.filter(c=>S.crew[c.id]).length;return{have,need:P.length,ok:!!(S.coll&&S.coll.std)||have>=P.length}};
+const trapKey=()=>{const P=setPool(CSETS[0]).filter(c=>!c.wave),have=P.filter(c=>S.crew[c.id]).length;return{have,need:P.length,ok:!!(S.coll&&S.coll.std)||have>=P.length}};
 /* talents uniques des commandants légendaires, ultra et célestes */
 const TALCAT=[['dmg','Dégâts'],['res','Ressources'],['dur','Missions rapides'],['loss','Moins de pertes']];
 const talV=(c,k)=>{const T=TAL[c.id];if(!T)return 0;const o=T[2];return k==='dmg'?(o.dmg||1)-1+((o.first||1)-1)*.3:k==='res'?Math.max(o.res||1,o.gold||1,o.sh||1)-1:k==='dur'?(o.dur?1-o.dur:0):k==='loss'?(o.loss!==undefined?1-o.loss:0):0};
 const TAL={
+ ragna:['Ligne de feu','+50 % de dégâts contre les gardiens',{dmg:1.5}],
+ omnis:['Calcul parfait','missions plus courtes de 40 %',{dur:.6}],
+ iruka:['Prédiction des marées','+60 % de ressources rapportées par les missions',{res:1.6}],
+ darius:['Filon d’or','ressources des missions ×1,8',{res:1.8}],
+ nyela:['Errance stellaire','+60 % de dégâts et pertes divisées par deux',{dmg:1.6,loss:.5}],
+
  selene:['Mémoire d’ombre','+50 % de ressources rapportées par les missions',{res:1.5}],
  tisseur:['Toile de fortune','+60 % d’or rapporté par les missions',{gold:1.6}],
  rhea:['Bordée de la Première Flotte','+40 % de dégâts contre les gardiens',{dmg:1.4}],
@@ -2346,7 +2373,7 @@ function openPack(kind,free){if(kind==='neo'&&!neoOn())return;if(kind==='cos'&&!
   let x=Math.random()*100,ri=0;const o=ODDS[kind]||ODDS.nyx;while(ri<5&&x>=o[ri]){x-=o[ri];ri++}
   let pool=CHARS.filter(c=>c.rar===RORD[ri]&&!c.excl&&(evk?c.ev===evk:kind==='nyx'?c.ev==='nyx':kind==='neo'?c.set==='neo':kind==='cos'?c.set==='cos':kind==='std'?!c.ev&&!c.set:!c.ev&&c.set!=='cos'&&(c.set!=='neo'||neoOn()))).flatMap(c=>c.hidden?[c]:[c,c,c]);if(!pool.length)pool=CHARS.filter(c=>evk?c.ev===evk:true);const c=pool[Math.floor(Math.random()*pool.length)];
   const had=S.crew[c.id]||0,l0=lvlOf(c.id);let tag;
-  const fp=pplOf(c),fg=had?FGAIN[c.rar]:0;if(fg)S.frag[fp]=(S.frag[fp]||0)+fg;if(had>=LVN[9]){S.gold+=25;S.shards+=2;tag=`+25 or · +2 éclats · +${fg} fragments`}else{S.crew[c.id]=had+1;tag=!had?'Nouveau':(lvlOf(c.id)>l0?`Niveau ${lvlOf(c.id)}`:'Doublon')+` · +${fg} fragments`}
+  const fp=pplOf(c),fg=had?FGAIN[c.rar]:0;if(fg)S.frag[fp]=(S.frag[fp]||0)+fg;if(had>=LVN[9]){const xs=MAXSH[c.rar]||2;S.gold+=25;S.shards+=xs;tag=`+25 or · +${xs} éclats · +${fg} fragments`}else{S.crew[c.id]=had+1;tag=!had?'Nouveau':(lvlOf(c.id)>l0?`Niveau ${lvlOf(c.id)}`:'Doublon')+` · +${fg} fragments`}
   got.push({c,tag})}
  save();render();packShow(kind,got)}
 let PK=null,pkT=[];
