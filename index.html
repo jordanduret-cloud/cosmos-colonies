@@ -649,6 +649,7 @@ h2.v3h{margin:0;font-family:var(--disp);font-weight:800;font-size:28px;letter-sp
 nav button span.nl{font-size:9.5px;letter-spacing:.04em;white-space:nowrap}nav .evdot{display:none;position:absolute;top:8px;right:calc(50% - 22px);width:8px;height:8px;border-radius:50%;background:#ff4f9a;box-shadow:0 0 8px #ff4f9a;animation:evp 1.6s infinite}nav button.live .evdot{display:block}@keyframes evp{50%{opacity:.35}}
 .nxev h3{margin:0 0 8px;font-family:var(--disp);font-size:11px;letter-spacing:.16em;color:var(--ec)}.nxb{position:relative;aspect-ratio:16/7;overflow:hidden;border:1px solid var(--ec);background:#0a1222}.nxb img{width:100%;height:100%;object-fit:cover;object-position:70% 40%}.nxb.nob img{display:none}.nxn{position:absolute;left:12px;bottom:10px;font-family:var(--disp);font-weight:700;font-size:22px;color:#fff;text-shadow:0 2px 10px #000,0 0 18px var(--ec)}
 .nxr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}.nxr div{display:flex;flex-direction:column}.nxr b{font-family:var(--disp);color:#fff;font-size:15px}.nxr small{color:#9fb3cc;font-size:12px}.nxr em{font-style:normal;font-family:var(--disp);font-weight:700;color:#ffd36a;font-size:15px;white-space:nowrap}.nxd{margin:8px 0 0;color:#b8c8dd;font-size:12.5px;line-height:1.45}.nxl{display:flex;align-items:center;gap:10px;margin-top:10px}.nxl span{display:flex;flex-direction:column}.nxl small{color:#9fb3cc;font-size:11px}.nxl b{font-family:var(--disp);color:var(--ec)}
+.mvb{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 10px;padding:10px 12px;background:linear-gradient(90deg,#3d2a0c,#101c34);border:1px solid #ffb547;box-shadow:0 0 18px rgba(255,181,71,.25)}.mvb span{display:flex;flex-direction:column;min-width:0}.mvb b{font-family:var(--disp);color:#ffd36a;font-size:14px}.mvb small{color:#cfe0f5;font-size:11.5px;line-height:1.35}.mvb .btn{flex:none}
 .v3soon{margin-top:14px;padding:12px;background:rgba(16,28,52,.7);border:1px solid rgba(255,211,106,.3)}.v3soon h3{margin:0 0 8px;font-family:var(--disp);font-size:11px;letter-spacing:.16em;color:#ffd36a}.v3soon .sn{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(120,170,230,.15)}.v3soon .sn:first-of-type{border-top:0}.v3soon img{width:38px;height:52px;object-fit:contain;flex:none}.v3soon span{flex:1;min-width:0;display:flex;flex-direction:column}.v3soon b{font-family:var(--disp);font-size:13px;color:#eaf3ff}.v3soon small{color:#9fb3cc;font-size:11px}.v3soon em{font-style:normal;font-family:var(--disp);font-weight:700;color:#ffd36a;font-size:12.5px;white-space:nowrap}
 #news{position:fixed;inset:0;z-index:300;background:rgba(3,6,14,.78);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-left,0px))}#news .nwb{max-width:420px;width:100%;max-height:85vh;overflow:auto;padding:20px;background:linear-gradient(160deg,#101d38,#0a1226);border:1px solid rgba(70,225,255,.4);box-shadow:0 0 40px rgba(70,225,255,.18)}#news small{font-family:var(--disp);letter-spacing:.18em;color:#46e1ff;font-size:10.5px}#news h2{margin:4px 0 12px;font-family:var(--disp);color:#fff;font-size:22px}#news ul{margin:0 0 16px;padding-left:18px;display:flex;flex-direction:column;gap:9px;color:#cfe0f5;font-size:13px;line-height:1.45}#news b{color:#fff}#news .btn{width:100%}
 .v3chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
@@ -1537,7 +1538,7 @@ function fh(ms){const s=Math.max(0,Math.ceil(ms/1e3)),h=Math.floor(s/3600),m=Mat
 
 /* ---------- interface ---------- */
 let shipSel='terre',labB='tech',labSel=null,crewW='',crewWO=false,crewF='all',crewT='',packTab='packs',partSel=null;
-let view='col',sel='terre',plot=0,lockSel=null,picker=null,resetArm=false,toastT=0,hl=null,demo=-1;
+let view='col',sel='terre',plot=0,lockSel=null,picker=null,resetArm=false,toastT=0,hl=null,demo=-1,mv=null;
 
 /* personnages d’événements pas encore lancés : visibles seulement dans la page de développement */
 const DEVCHARS=[
@@ -1662,6 +1663,7 @@ function plotPanel(b){
   else{const c=bCost(id,p.t,p.l);h+=`<div class="needs">${costHTML(c)}${timeHTML(bTime(id,p.t,p.l))}</div><button class="btn big" data-act="upg" data-cost='${JSON.stringify(c)}'${full?' data-block':''}>${full?'Chantiers occupés':'Améliorer'}</button>`}}
  if(p.t!=='qg'&&!p.end){const rf=refund(id,p);
   h+=`<div class="demo"><span class="mut">${demo===plot?`Tu récupères ${Object.keys(rf).map(k=>`${fmt(rf[k])} ${RES[k].n}`).join(' et ')}.`:'Besoin de place ? Libère cette parcelle.'}</span><button class="btn ghost" data-act="demo">${demo===plot?'Confirmer la démolition':'Démolir'}</button></div>`}
+ if(p.t!=='qg')h+=`<div class="demo"><span class="mut">Changer ce bâtiment de place, sans rien perdre.</span><button class="btn ghost" data-act="mvstart">Déplacer</button></div>`;
  h+='</div>';
  if(p.t==='labo'&&p.l)h+=`<button class="btn big" data-act="goto:lab">Ouvrir les recherches</button>`;
  const u=p.t==='caserne'?'soldat':p.t==='usine'?'drone':null;
@@ -1671,7 +1673,8 @@ function plotPanel(b){
 function mastPanel(id){const c=S.col[id]||[],p=c.filter(Boolean),ty=Object.keys(BT),have=ty.filter(t=>p.some(x=>x.t===t)).length,maxd=p.filter(x=>x.l>=MAXL&&!x.end).length,ok=mastered(id);
  if(ok)return `<div class="mastb on"><span class="mcr">♛</span><div><b>Monde maîtrisé</b><span>Production et or ×1,5 ici · +5 % sur tous les mondes par monde maîtrisé (${mastN()})</span></div></div>`;
  return `<div class="mastb"><span class="mcr">♛</span><div><b>Maîtrise du monde</b><span>Centre de commandement et tous les bâtiments construits au niveau ${MAXL} : production ×1,5 ici, +5 % partout, 150 éclats et 5 000 or.</span><span class="mpr">Bâtiments au niveau ${MAXL} : ${maxd}/${p.length}${(k=>k>0&&k<=3)(p.filter(x=>x.l<MAXL||x.end).length)?` · reste : ${c.map((x,i)=>x&&(x.l<MAXL||x.end)?`<button class="mgo" data-act="goplot:${i}">${bName(BY[id],x.t)} niv. ${x.l}${x.end?' (en chantier)':''} →</button>`:'').filter(Boolean).join(' ')}`:''}</span></div></div>`}
-function vCol(){
+function vCol(){return mvBanner()+vCol0()}
+function vCol0(){
  const b=BY[sel],col=colOf(sel),busy=col.filter(p=>p&&p.end).length,used=col.filter(Boolean).length;
  let h=`<div class="chips">${BODIES.slice(0,S.unlocked).map(v=>`<button class="${v.id===sel?'on':''}${mastered(v.id)?' mst':''}" data-act="planet:${v.id}">${mxTag(v.id)?mxTag(v.id)+' ':''}${v.name}</button>`).join('')}</div>
  ${mastPanel(b.id)}<div class="v3rib">${b.res.map(id=>`<div class="v3rc"><img src="${RI(id)}" alt=""><div><b data-res="${id}"></b><span data-rate="${id}"></span></div><small>${RES[id].n}</small></div>`).join('')}</div>
@@ -2442,7 +2445,7 @@ function goReq(t){
  if(view==='ship')sel=shipSel;
  let id=sel,idx=find(sel);
  if(idx<0&&view!=='col'&&view!=='ship')for(let i=0;i<S.unlocked;i++){const k=find(BODIES[i].id);if(k>=0){id=BODIES[i].id;idx=k;break}}
- sel=id;view='col';picker=null;lockSel=null;hl=null;demo=-1;
+ sel=id;view='col';picker=null;lockSel=null;hl=null;demo=-1;mv=null;
  if(idx>=0)plot=idx;
  else{const e=colOf(sel).findIndex(p=>!p);if(e<0){plot=QG;toast('Plus de parcelle libre sur cette colonie')}else{plot=e;hl=t}}
  focusOn(sel,BY[sel].r*7+5);render();
@@ -2454,16 +2457,18 @@ function rush(o){const c=finCost(o.end);if(S.gold>=c){S.gold-=c;o.end=now()}else
 document.addEventListener('change',e=>{const s=e.target.closest('select[data-opcmd]');if(s){opCmd[s.dataset.opcmd]=s.value||null;render()}});
 document.addEventListener('click',e=>{
  const nb=e.target.closest('nav button');
- if(nb){const v=nb.dataset.v;picker=null;resetArm=false;lockSel=null;hl=null;demo=-1;if(tick())syncShip();
+ if(nb){const v=nb.dataset.v;picker=null;resetArm=false;lockSel=null;hl=null;demo=-1;mv=null;if(tick())syncShip();
   if(v==='sys'){view='sys';focusOn('soleil',78)}else if(v==='col'){openColony(sel);return}else view=v;
   render();$('#page').scrollTop=0;return}
  if(e.target.id==='surf'){const r=e.target.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;let best=-1,bd=.02;const z3=c3on()&&C3&&C3.scr&&C3.scr.length;if(z3&&C3.moved>8){C3.moved=0;return}
   (z3?C3.scr:PLOTS).forEach((p,i)=>{const d=Math.pow(px-p[0],2)+Math.pow((py-p[1]+(z3?0:.06))*r.height/r.width,2);if(d<bd){bd=d;best=i}});
-  if(best>=0){plot=best;picker=null;hl=null;demo=-1;render()}return}
+  if(best>=0){if(mv!==null){mvTo(best);return}plot=best;picker=null;hl=null;demo=-1;render()}return}
  const el=e.target.closest('[data-act]');if(!el)return;
  const[a,x,y]=el.dataset.act.split(':');CBC=null;tick();setTimeout(()=>{try{tutTick()}catch(e){}},0);
  const col=colOf(sel),p=col[plot],T=now();
  if(a==='close')lockSel=null;
+ else if(a==='mvstart'){if(p&&p.t!=='qg'){mv=plot;demo=-1;render();$('#page').scrollTop=0}return}
+ else if(a==='mvcancel'){mv=null;render();return}
  else if(a==='ovclose'){pkStop();PK=null;$('#ov').hidden=true;$('#ov').className=''}
  else if(a==='goreq'){goReq(x);save();return}
  else if(a==='pkopen'){pkOpen();return}
@@ -2538,7 +2543,7 @@ document.addEventListener('click',e=>{
  else if(a==='psdclose'){$('#psd').hidden=true;return}
  else if(a==='calopen'){calShow();return}
  else if(a==='pkview'){pkView(x);return}
- else if(a==='selplot'){plot=+x;picker=null;render();return}
+ else if(a==='selplot'){if(mv!==null){mvTo(+x);return}plot=+x;picker=null;render();return}
  else if(a==='freek'){S.freeK=x==='neo'?'neo':'std';save();render();return}
  else if(a==='pkvclose'){$('#pkv').hidden=true;return}
  else if(a==='calclose'){$('#cal').hidden=true;return}
@@ -3238,6 +3243,15 @@ function batShow(o){const E=o.E,pe=pplName(E.ev)[0],img=SGNAME[E.ev]?`art/evt/sg
  at(t1+1400,end);$b('.btskip').onclick=end;
  const ns=document.createElement('span');ns.className='btsr';ns.setAttribute('aria-live','polite');ns.textContent=`Assaut : ${fmt(o.d)} dégâts, ${o.ls} soldats et ${o.ld} drones perdus, +${o.tk} jetons.`;B.appendChild(ns)}
 
+
+/* ---------- déplacer un bâtiment ---------- */
+function mvTo(i){const col=colOf(sel),from=mv;if(from===null||!col[from]){mv=null;render();return}
+ if(i===from){mv=null;render();return}
+ if(i===QG){toast('Le centre de commandement reste à sa place.');return}
+ const a=col[from],b=col[i];col[i]=a;col[from]=b||null;mv=null;plot=i;demo=-1;save();
+ toast(b?`${bName(BY[sel],a.t)} et ${bName(BY[sel],b.t)} ont échangé leur place.`:`${bName(BY[sel],a.t)} a été déplacé.`);render()}
+function mvBanner(){if(mv===null||view!=='col')return'';const q=colOf(sel)[mv];if(!q){mv=null;return''}
+ return `<div class="mvb" role="status"><span><b>Déplacer : ${bName(BY[sel],q.t)}</b><small>Touche une parcelle vide pour le déplacer, ou un autre bâtiment pour échanger leur place.</small></span><button class="btn ghost" data-act="mvcancel">Annuler</button></div>`}
 /* ---------- prochain événement ---------- */
 function nextEv(){const t=now(),A=evActive(),L=EVENT_PLAN.map(p=>({ev:p.ev,type:p.type,start:evPlanDate(p.start)})).filter(p=>p.start>t&&!(A&&p.start<=A.start)).sort((a,b)=>a.start-b.start);return L[0]||null}
 function nextEvCard(){const N=nextEv();if(!N)return'';const pe=N.type==='anniv'?'Anniversaire · 1 an':pplName(N.ev)[0],col=N.type==='anniv'?'#ffd36a':pplName(N.ev)[1],T=EVTYPES[N.type]||{n:'',d:''},lg=N.type==='anniv'?null:evLeg(N),ms=N.start-now(),dd=new Date(N.start).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
