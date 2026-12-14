@@ -655,6 +655,9 @@ nav button span.nl{font-size:9.5px;letter-spacing:.04em;white-space:nowrap}nav .
 .panel.store.mini{padding:8px 12px;gap:12px;flex-direction:row!important;flex-wrap:nowrap;align-items:center}.panel.store.mini>div{flex:1 1 auto;min-width:0;text-align:left}.panel.store.mini .btn{flex:none;margin:0}.panel.store.mini b{font-size:12.5px}.panel.store.mini .mut{font-size:11.5px}.panel.store.mini .bar{height:5px;margin:4px 0}.panel.store.mini .btn{min-height:32px;padding:5px 14px;font-size:11.5px}
 .v3rib{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}.v3rc{padding:4px 8px}.v3rc img{width:24px;height:24px}
 .panel.bsh .btn.big,.panel.bsh .btn.ghost,.panel.bsh .btn{min-height:38px;padding:7px 12px;font-size:12px;letter-spacing:.1em;line-height:1.2}.bsh .needs{margin:6px 0 0}
+.v3part.job{border-color:#ffb648!important;box-shadow:0 0 0 1px #ffb648,0 0 16px rgba(255,182,72,.55);animation:jobp 1.8s ease-in-out infinite}@keyframes jobp{50%{box-shadow:0 0 0 1px #ffb648,0 0 4px rgba(255,182,72,.2)}}.v3part small.jt{color:#ffd36a;font-weight:700}.v3part small.jt b{color:#fff}
+.jobhl{display:flex;flex-direction:column;gap:2px;padding:8px 10px;margin-bottom:6px;background:linear-gradient(90deg,rgba(255,182,72,.22),rgba(255,182,72,.05));border:1px solid #ffb648;box-shadow:0 0 14px rgba(255,182,72,.3)}.jobhl small{font-family:var(--disp);font-size:10px;letter-spacing:.16em;color:#ffb648}.jobhl>b{font-family:var(--disp);font-size:17px;color:#ffd36a}.jobhl span{color:#eaf3ff;font-size:13px}.jobhl span b{font-family:var(--disp);font-size:16px;color:#fff}
+@media (prefers-reduced-motion:reduce){.v3part.job{animation:none}}
 .v3soon{margin-top:14px;padding:12px;background:rgba(16,28,52,.7);border:1px solid rgba(255,211,106,.3)}.v3soon h3{margin:0 0 8px;font-family:var(--disp);font-size:11px;letter-spacing:.16em;color:#ffd36a}.v3soon .sn{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(120,170,230,.15)}.v3soon .sn:first-of-type{border-top:0}.v3soon img{width:38px;height:52px;object-fit:contain;flex:none}.v3soon span{flex:1;min-width:0;display:flex;flex-direction:column}.v3soon b{font-family:var(--disp);font-size:13px;color:#eaf3ff}.v3soon small{color:#9fb3cc;font-size:11px}.v3soon em{font-style:normal;font-family:var(--disp);font-weight:700;color:#ffd36a;font-size:12.5px;white-space:nowrap}
 #news{position:fixed;inset:0;z-index:300;background:rgba(3,6,14,.78);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-left,0px))}#news .nwb{max-width:420px;width:100%;max-height:85vh;overflow:auto;padding:20px;background:linear-gradient(160deg,#101d38,#0a1226);border:1px solid rgba(70,225,255,.4);box-shadow:0 0 40px rgba(70,225,255,.18)}#news small{font-family:var(--disp);letter-spacing:.18em;color:#46e1ff;font-size:10.5px}#news h2{margin:4px 0 12px;font-family:var(--disp);color:#fff;font-size:22px}#news ul{margin:0 0 16px;padding-left:18px;display:flex;flex-direction:column;gap:9px;color:#cfe0f5;font-size:13px;line-height:1.45}#news b{color:#fff}#news .btn{width:100%}
 .v3chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
@@ -1497,7 +1500,7 @@ function arrive(i){const b=BODIES[i];if(!b||S.unlocked!==i)return;S.unlocked++;i
 function tick(){const t=now();healCol();let from=Math.min(S.last,t);const ev=[];
  for(let i=0;i<S.unlocked;i++)for(const p of colOf(BODIES[i].id))if(p&&p.end&&p.end<=t)ev.push([p.end,()=>{p.l++;delete p.end;delete p.dur;if(p.t==='qg')S.shards+=p.l}]);
  for(const k in S.train){const j=S.train[k];if(j.end<=t)ev.push([j.end,()=>{S.army[j.u]=(S.army[j.u]||0)+j.n;delete S.train[k]}])}
- (S.ops||[]).forEach(o=>{if(o.end<=t)ev.push([o.end,()=>{S.ops=S.ops.filter(x=>x!==o);toast(opResolve(o))}])});
+ (S.ops||[]).forEach(o=>{if(o.end<=t)ev.push([o.end,()=>{S.ops=S.ops.filter(x=>x!==o);const r=opResolve(o),tk=evTokAdd(o.k==='boss'?40:15);toast(r+(tk?` · +${tk} jetons de l’événement`:''))}])});
  for(const id in S.ships){const sh=S.ships[id],j=sh.job;if(j&&j.end<=t)ev.push([j.end,()=>{sh.parts[j.p]=(sh.parts[j.p]||0)+1;sh.job=null;S.shards+=3*sh.parts[j.p]}])}
  if(S.voy&&S.voy.end<=t){const v=S.voy;ev.push([v.end,()=>{S.voy=null;arrive(v.i)}])}
  if(S.lab.job&&S.lab.job.end<=t){const j=S.lab.job;ev.push([j.end,()=>{S.lab.lv[j.id]=(S.lab.lv[j.id]||0)+1;S.lab.job=null;RC=null;S.shards+=2}])}
@@ -1715,10 +1718,10 @@ function vShip(){
  if(cap>=1){
   if(!partSel||!SP[partSel])partSel=(sh.job&&sh.job.p)||keys.find(k=>(sh.parts[k]||0)<cap)||keys[0];
   h+=`<div class="v3parts">${keys.map(k=>{const L=sh.parts[k]||0,N=L+1,job=sh.job&&sh.job.p===k,stt=job?'EN COURS':N>cap?'MAX':ch<N?`CHANTIER ${N}`:L?'AMÉLIORABLE':'À FABRIQUER';
-   return `<button class="v3part${k===partSel?' sel':''}${job?' job':''}${!job&&N<=cap&&ch>=N?' up':''}" data-act="psel:${k}" style="--p:${Math.round(L/Math.max(1,cap)*100)}%" aria-pressed="${k===partSel}"><span class="v3pr"><span>${partHtml(k)}</span><b>N${L}</b></span><span class="v3pn">${SP[k].n}</span><small>${stt}</small></button>`}).join('')}</div>`;
+   return `<button class="v3part${k===partSel?' sel':''}${job?' job':''}${!job&&N<=cap&&ch>=N?' up':''}" data-act="psel:${k}" style="--p:${Math.round(L/Math.max(1,cap)*100)}%" aria-pressed="${k===partSel}"><span class="v3pr"><span>${partHtml(k)}</span><b>N${L}</b></span><span class="v3pn">${SP[k].n}</span>${job?`<small class="jt">N${L} → N${L+1} · <b data-end="${sh.job.end}"></b></small>`:`<small>${stt}</small>`}</button>`}).join('')}</div>`;
   {const k=partSel,L=sh.parts[k]||0,N=L+1,job=sh.job&&sh.job.p===k;
   h+=`<div class="row v3pd"><span class="bimg pbig">${partHtml(k)}</span><div class="rmain"><b>${SP[k].n}</b><span class="mut">${L?`Niveau ${L}`:'À fabriquer'}</span></div><div class="rside">`;
-  if(job)h+=`<span class="mut">Terminé dans <b data-end="${sh.job.end}"></b></span><button class="btn ghost" data-act="jfin" data-fin="${sh.job.end}"></button><div class="tkrow">${tkBtns('jfin')}</div>`;
+  if(job)h+=`<div class="jobhl"><small>AMÉLIORATION EN COURS</small><b>Niveau ${L} → ${L+1}</b><span>Terminé dans <b data-end="${sh.job.end}"></b></span></div><button class="btn ghost" data-act="jfin" data-fin="${sh.job.end}"></button><div class="tkrow">${tkBtns('jfin')}</div>`;
   else if(N>cap)h+='<span class="ok">Niveau maximum utile</span>';
   else if(ch<N)h+=`<div class="req"><span class="mut">Il faut d’abord :</span>${lnk('chantier',`Chantier spatial niv. ${N}`)}</div>`;
   else{const c=pCost(shipSel,k,N),g=pGold(N);h+=`<div class="needs">${costHTML(c,g)}${timeHTML(pTime(k,N))}</div><button class="btn" data-act="part:${k}" data-cost='${JSON.stringify(c)}' data-gold="${g}"${sh.job?' data-block':''}>${L?'Améliorer':'Fabriquer'}</button>`}
@@ -1868,7 +1871,7 @@ const evDay=E=>Math.min(evLenD(E),Math.floor((now()-E.start)/EVD)+1);
 const evLeft=E=>Math.max(0,E.start+evLenD(E)*EVD-now());
 const evPick=(E,rar,n)=>{const L=evChars(E).filter(c=>c.rar===rar);let h=hsh(evKey(E)+rar);const out=[];for(let k=0;k<L.length&&out.length<n;k++){h=(h*1103515245+12345)>>>0;const c=L[h%L.length];if(!out.includes(c))out.push(c)}return out};
 const evLeg=E=>{const L=evChars(E).filter(c=>c.rar==='l');return L[hsh(evKey(E)+'leg')%Math.max(1,L.length)]};
-const evGive=id=>{const had=S.crew[id]||0;if(had<LVN[9])S.crew[id]=had+1};
+const evGive=id=>{const had=S.crew[id]||0,l0=lvlOf(id);if(had<LVN[9]){S.crew[id]=had+1;const c=CH[id]||ALLC().find(x=>x.id===id);if(c)evLvTok(c,l0)}};
 /* bonus des personnages du peuple de l'événement : +10 % par personnage possédé, ×2 avec le légendaire de l'événement */
 const evMult=E=>{const own=evChars(E).filter(c=>S.crew[c.id]).length,lg=evLeg(E);return (1+own*.1)*(lg&&S.crew[lg.id]?2:1)};
 function evState(E){S.evs=S.evs||{};const k=evKey(E);let s=S.evs[k];
@@ -2406,9 +2409,10 @@ function openPack(kind,free){if(kind==='neo'&&!neoOn())return;if(kind==='cos'&&!
   let x=Math.random()*100,ri=0;const o=ODDS[kind]||ODDS.nyx;while(ri<5&&x>=o[ri]){x-=o[ri];ri++}
   let pool=CHARS.filter(c=>c.rar===RORD[ri]&&!c.excl&&(evk?c.ev===evk:kind==='nyx'?c.ev==='nyx':kind==='neo'?c.set==='neo':kind==='cos'?c.set==='cos':kind==='std'?!c.ev&&!c.set:!c.ev&&c.set!=='cos'&&(c.set!=='neo'||neoOn()))).flatMap(c=>c.hidden?[c]:[c,c,c]);if(!pool.length)pool=CHARS.filter(c=>evk?c.ev===evk:true);const c=pool[Math.floor(Math.random()*pool.length)];
   const had=S.crew[c.id]||0,l0=lvlOf(c.id);let tag;
-  const fp=pplOf(c),fg=had?FGAIN[c.rar]:0;if(fg)S.frag[fp]=(S.frag[fp]||0)+fg;if(had>=LVN[9]){const xs=MAXSH[c.rar]||2;S.gold+=25;S.shards+=xs;tag=`+25 or · +${xs} éclats · +${fg} fragments`}else{S.crew[c.id]=had+1;tag=!had?'Nouveau':(lvlOf(c.id)>l0?`Niveau ${lvlOf(c.id)}`:'Doublon')+` · +${fg} fragments`}
+  const fp=pplOf(c),fg=had?FGAIN[c.rar]:0;if(fg)S.frag[fp]=(S.frag[fp]||0)+fg;if(had>=LVN[9]){const xs=MAXSH[c.rar]||2;S.gold+=25;S.shards+=xs;tag=`+25 or · +${xs} éclats · +${fg} fragments`}else{S.crew[c.id]=had+1;tag=!had?'Nouveau':(lvlOf(c.id)>l0?`Niveau ${lvlOf(c.id)}`:'Doublon')+` · +${fg} fragments`;const lt=evLvTok(c,l0);if(lt)tag+=` · +${lt} jetons`}
   got.push({c,tag})}
- save();render();packShow(kind,got)}
+ {const tk=evTokAdd(PKTOK[kind]||0);if(tk)got.evtk=tk}
+ save();render();packShow(kind,got);if(got.evtk)setTimeout(()=>toast(`+${got.evtk} jetons de l’événement`),900)}
 let PK=null,pkT=[];
 const pkLater=(ms,f)=>pkT.push(setTimeout(f,ms));
 const pkStop=()=>{pkT.forEach(clearTimeout);pkT=[]};
@@ -3249,6 +3253,11 @@ function batShow(o){const E=o.E,pe=pplName(E.ev)[0],img=SGNAME[E.ev]?`art/evt/sg
  const ns=document.createElement('span');ns.className='btsr';ns.setAttribute('aria-live','polite');ns.textContent=`Assaut : ${fmt(o.d)} dégâts, ${o.ls} soldats et ${o.ld} drones perdus, +${o.tk} jetons.`;B.appendChild(ns)}
 
 
+
+/* ---------- jetons d'événement en plus ---------- */
+const PKTOK={elite:10,nova:20,celeste:40,cos:25};
+function evTokAdd(n){const E=evActive();if(!E||!n||E.type==='marchand')return 0;const st=evState(E);st.tok=(st.tok||0)+n;return n}
+function evLvTok(c,l0){const E=evActive();if(!E||!c||c.ev!==E.ev)return 0;const d=lvlOf(c.id)-l0;return d>0?evTokAdd(20*d):0}
 /* ---------- déplacer un bâtiment ---------- */
 function mvTo(i){const col=colOf(sel),from=mv;if(from===null||!col[from]){mv=null;render();return}
  if(i===from){mv=null;render();return}
