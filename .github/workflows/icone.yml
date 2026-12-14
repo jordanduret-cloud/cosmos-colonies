@@ -1,0 +1,23 @@
+name: Icône de l'événement
+on:
+  schedule:
+    - cron: '7 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  icone:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/icon.py
+      - run: |
+          if git diff --quiet manifest.json; then echo "Pas de changement"; exit 0; fi
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git commit -am "Icône aux couleurs de l'événement"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
