@@ -1790,6 +1790,7 @@ function vOpts(){
   h+=`<div class="resline">${b.res.map(id=>`<div class="rchip"><b><img class="ric" src="${RI(id)}" alt="">${RES[id].n}</b><span class="stock" data-res="${id}"></span><span class="mut" data-rate="${id}"></span></div>`).join('')}</div><div class="tgrid">${troopCard('u_'+b.id,b.id)}</div>`});
  return h+`<h3>Outils du prototype</h3><p class="mut">Pour tester sans attendre. La partie est enregistrée dans ce navigateur uniquement.</p><div class="tools"><button class="btn" data-act="goto:dev">Page de développement</button><button class="btn ghost" data-act="goto:lab">Recherche</button><button class="btn ghost" data-act="ff">Avancer de 8 heures</button><button class="btn ghost" data-act="all">Débloquer toutes les cartes</button><button class="btn ghost" data-act="max10">Mes cartes au niveau 10</button><button class="btn ghost" data-act="shards">+100 éclats</button><button class="btn ghost" data-act="reset">${resetArm?'Confirmer : tout effacer':'Réinitialiser la partie'}</button></div>`}
 /* ===== Page de développement (hors jeu) ===== */
+const DEVPK={cos:'cos',neo:'neo'},DEVSETS=()=>EVTS.concat([['cos','Panthéon cosmique (pack de mars)'],['neo','Pack Horizon']]),devIn=(c,id)=>id==='cos'||id==='neo'?c.set===id:c.ev===id;
 const EVTS=[['anniv','Anniversaire (1 an de Cosmos Colonies)'],['aerides','Aérides (Peuple du ciel)'],['voiles','Ordre des Voiles (Assassins)'],['malvorn','Malvorn (Démons de Morgath)'],['chronides','Chronides (Êtres du temps)'],['solarques','Solarques (Dynastie solaire)'],['nyx','Nyxara'],['solstice','Vharn (Solstice glacé)'],['eclipse','Éclipse noire'],['abysses','Thalassyns (Abysses)'],['forge','Forge stellaire'],['jardin','Jardin cosmique (Sylvanes)'],['machines','Axiomes (Âge des machines)'],['dragon','Drakhar (dragons)'],['prisme','Vaël (Nébuleuse prisme)'],['keth','Guerre des Keth']];
 let devShip='terre',devLv=6,devEv='dragon';const ALLC=()=>CHARS.concat(DEVCHARS).filter(Boolean);
 /* ===== boutique, accélérateurs, comptoir, contrats, calendrier, objectifs, tutoriel ===== */
@@ -2328,11 +2329,11 @@ function collPanel(){S.coll=S.coll||{};const sets=CSETS.map(st=>({st,P:setPool(s
 const pkImg=k=>k.startsWith('ev:')?(k==='ev:anniv'&&!ANNART.pack?'art/misc/pack-celeste.webp':`art/misc/packs-ev/${k.slice(3)}.webp`):k==='nyx'?'art/misc/packs-ev/nyx.webp':k==='neo'?'art/misc/pack-neo.webp':k==='cos'?'art/misc/pack-cos.webp':`art/misc/pack-${k==='std'?'std':k==='nova'?'nova':k==='celeste'?'celeste':'elite'}.webp`;
 const pkName=k=>k==='ev:anniv'?'Pack Anniversaire':k.startsWith('ev:')?'Pack '+(EVTS.find(e=>e[0]===k.slice(3))||[0,k])[1]:PKN[k];
 function devPack(kind){const ev=kind.startsWith('ev:')?kind.slice(3):kind==='nyx'?'nyx':null,o=ODDS[ev?'nyx':kind],n=ev?4:(PACKX[kind]&&PACKX[kind].cards||3),got=[];
- const cand=(ev?ALLC():CHARS).filter(c=>ev?c.ev===ev:!(c.ev&&'lux'.includes(c.rar)));if(!cand.length){toast('Aucun personnage pour ce pack');return}
+ const cand=(kind==='cos'||kind==='neo')?CHARS.filter(c=>c.set===kind):(ev?ALLC():CHARS).filter(c=>ev?c.ev===ev:!(c.ev&&'lux'.includes(c.rar)));if(!cand.length){toast('Aucun personnage pour ce pack');return}
  for(let i=0;i<n;i++){let x=Math.random()*100,ri=0;while(ri<5&&x>=o[ri]){x-=o[ri];ri++}
   let pool=cand.filter(c=>c.rar===RORD[ri]);if(!pool.length)pool=cand;pool=pool.flatMap(c=>c.hidden?[c]:[c,c,c]);got.push({c:pool[Math.floor(Math.random()*pool.length)],tag:'Test'})}
  packShow(kind,got)}
-function vDev(){if(shipSel!==devShip)shipSel=devShip;const b=BY[devShip],evc=ALLC().filter(c=>c.ev===devEv);
+function vDev(){if(shipSel!==devShip)shipSel=devShip;const b=BY[devShip],evc=ALLC().filter(c=>devIn(c,devEv));
  let h=head('Développement','Page de test, hors partie : rien n’est enregistré ni dépensé ici.');
  {const E=evActive();h+=`<div class="panel"><div class="ph"><b>Tester un événement</b><span class="lvb">${E?'en cours : '+evName(E)+' · '+EVTYPES[E.type].n:'aucun en cours'}</span></div><p class="mut">${EVENT_PLAN.length?'Programme officiel : '+EVENT_PLAN.map(p=>evName({ev:p.ev})+' · '+EVTYPES[p.type].n+' à partir du '+p.start.split('-').reverse().join('/')).join(' ; ')+'.':'Le programme officiel est vide : aucun événement n’est lancé pour les joueurs.'} Ici tu peux en lancer un pour tester sur ta partie (durée normale : 30 jours, 3 jours pour le marchand).</p>
   <div class="devevf"><select id="devevp">${EVTS.filter(([id])=>ALLC().some(c=>c.ev===id&&c.rar==='l')).map(([id,n])=>`<option value="${id}">${n}</option>`).join('')}</select><select id="devevt">${Object.keys(EVTYPES).map(k=>`<option value="${k}">${EVTYPES[k].n}</option>`).join('')}</select><button class="btn" data-act="devevt">Lancer le test</button></div>
@@ -2349,10 +2350,10 @@ function vDev(){if(shipSel!==devShip)shipSel=devShip;const b=BY[devShip],evc=ALL
  h+=`<div class="panel"><div class="ph"><b>Packs du jeu</b><span class="lvb">ouverture gratuite</span></div><p class="mut">Ouvre n’importe quel pack pour tester l’animation et les taux. Les cartes tirées ne vont pas dans l’équipage.</p>
  <div class="devpk">${['std','elite','nova','celeste','nyx'].map(k=>`<button data-act="devpk:${k}"><img src="${pkImg(k)}" alt=""><b>${pkName(k)}</b><small>${(PACKX[k]&&PACKX[k].cards)||3} cartes</small></button>`).join('')}</div></div>`;
  h+=`<div class="panel"><div class="ph"><b>Événements</b><span class="lvb">${EVTS.length} packs prêts</span></div><p class="mut">Pour préparer un événement : ses personnages (champ « ev » à son identifiant) apparaissent ici dès qu’ils sont créés, avant d’être mis dans le jeu.</p>
- <div class="devpk">${EVTS.map(([id,n])=>{const c=ALLC().filter(x=>x.ev===id).length;return `<button class="${id===devEv?'on':''}" data-act="devev:${id}"><img src="${pkImg('ev:'+id)}" alt=""><b>${n}</b><small>${c?c+' personnages':'aucun personnage'}</small></button>`}).join('')}</div>
- <div id="devevc"></div>${(()=>{const en=EVTS.find(e=>e[0]===devEv)[1],gen=evc.filter(c=>c.art),todo=evc.filter(c=>!c.art),srt=a=>[...a].sort((x,y)=>RORD.indexOf(y.rar)-RORD.indexOf(x.rar));
+ <div class="devpk">${DEVSETS().map(([id,n])=>{const c=ALLC().filter(x=>devIn(x,id)).length;return `<button class="${id===devEv?'on':''}" data-act="devev:${id}"><img src="${pkImg(DEVPK[id]||'ev:'+id)}" alt=""><b>${n}</b><small>${c?c+' personnages':'aucun personnage'}</small></button>`}).join('')}</div>
+ <div id="devevc"></div>${(()=>{const en=DEVSETS().find(e=>e[0]===devEv)[1],gen=evc.filter(c=>c.art),todo=evc.filter(c=>!c.art),srt=a=>[...a].sort((x,y)=>RORD.indexOf(y.rar)-RORD.indexOf(x.rar));
  if(!evc.length)return `<h3>${en}</h3><p class="mut">Pas encore de personnages pour cet événement. Dès que j’en crée, ils apparaîtront ici avec un bouton pour tester le pack.</p>`;
- return `<h3>${en} · ${gen.length} / ${evc.length} cartes générées</h3><button class="btn" data-act="devpk:ev:${devEv}">Ouvrir un pack ${en} (test)</button>
+ return `<h3>${en} · ${gen.length} / ${evc.length} cartes générées</h3><button class="btn" data-act="devpk:${DEVPK[devEv]||'ev:'+devEv}">Ouvrir un pack ${en} (test)</button>
  ${gen.length?`<div class="devcards">${srt(gen).map(c=>`<div class="devc" data-act="devimg:${c.id}">${card(c,true,true)}<small>${RAR[c.rar]}</small></div>`).join('')}</div>`:'<p class="mut">Aucune illustration générée pour l’instant.</p>'}
  ${todo.length?`<h3 class="devtodo">Encore à générer · ${todo.length}</h3><ul class="devtl">${srt(todo).map(c=>`<li><b style="color:var(--${c.rar})">${RAR[c.rar]}</b> ${c.n}</li>`).join('')}</ul>`:'<p class="mut">Toutes les cartes de cet événement sont générées.</p>'}`})()}</div>`;
  return h}
@@ -2552,7 +2553,7 @@ document.addEventListener('click',e=>{
  else if(a==='psdedit'){pseudoShow(1);return}
  else if(a==='psdclose'){$('#psd').hidden=true;return}
  else if(a==='calopen'){calShow();return}
- else if(a==='pkview'){pkView(x);return}
+ else if(a==='pkview'){pkView(y?x+':'+y:x);return}
  else if(a==='selplot'){if(mv!==null){mvTo(+x);return}plot=+x;picker=null;render();return}
  else if(a==='freek'){S.freeK=x==='neo'?'neo':'std';save();render();return}
  else if(a==='pkvclose'){$('#pkv').hidden=true;return}
