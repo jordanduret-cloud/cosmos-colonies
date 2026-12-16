@@ -659,6 +659,7 @@ nav button span.nl{font-size:9.5px;letter-spacing:.04em;white-space:nowrap}nav .
 .jobhl{display:flex;flex-direction:row;align-items:center;gap:8px;padding:3px 8px;margin-bottom:2px;background:linear-gradient(90deg,rgba(255,182,72,.22),rgba(255,182,72,.05));border:1px solid #ffb648;box-shadow:0 0 14px rgba(255,182,72,.3)}.jobhl small{font-family:var(--disp);font-size:10px;letter-spacing:.16em;color:#ffb648}.jobhl>b{font-family:var(--disp);font-size:13px;color:#ffd36a}.jobhl span{color:#eaf3ff;font-size:11.5px}.jobhl span b{font-family:var(--disp);font-size:12.5px;color:#fff}.jobhl small{font-size:9px!important}
 @media (prefers-reduced-motion:reduce){.v3part.job{animation:none}}
 #page .v3exp .btn.big{min-height:40px;padding:8px 12px;font-size:12px;letter-spacing:.1em;line-height:1.25}#page .v3pd .btn,#page .v3pd .btn.ghost{min-height:28px;padding:4px 10px;font-size:10.5px;letter-spacing:.06em;line-height:1.2;margin-top:4px}#page .v3pd .tkrow .btn{min-height:26px;padding:3px 8px;font-size:10px}#page .v3pd .jobhl>b{font-size:11.5px}#page .v3pd .jobhl span b{font-size:11.5px}
+#evcp{position:fixed;inset:0;z-index:250;background:rgba(3,6,14,.8);display:flex;align-items:center;justify-content:center;padding:16px}#evcp .evcpb{width:100%;max-width:420px;max-height:90vh;overflow:auto;padding:16px;background:linear-gradient(160deg,#101d38,#0a1226);border:1px solid var(--ec);box-shadow:0 0 30px color-mix(in srgb,var(--ec) 35%,transparent);display:flex;flex-direction:column;gap:10px}#evcp .calh small{color:var(--ec)}#evcp .btn{width:100%}
 .v3soon{margin-top:14px;padding:12px;background:rgba(16,28,52,.7);border:1px solid rgba(255,211,106,.3)}.v3soon h3{margin:0 0 8px;font-family:var(--disp);font-size:11px;letter-spacing:.16em;color:#ffd36a}.v3soon .sn{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(120,170,230,.15)}.v3soon .sn:first-of-type{border-top:0}.v3soon img{width:38px;height:52px;object-fit:contain;flex:none}.v3soon span{flex:1;min-width:0;display:flex;flex-direction:column}.v3soon b{font-family:var(--disp);font-size:13px;color:#eaf3ff}.v3soon small{color:#9fb3cc;font-size:11px}.v3soon em{font-style:normal;font-family:var(--disp);font-weight:700;color:#ffd36a;font-size:12.5px;white-space:nowrap}
 #news{position:fixed;inset:0;z-index:300;background:rgba(3,6,14,.78);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-left,0px))}#news .nwb{max-width:420px;width:100%;max-height:85vh;overflow:auto;padding:20px;background:linear-gradient(160deg,#101d38,#0a1226);border:1px solid rgba(70,225,255,.4);box-shadow:0 0 40px rgba(70,225,255,.18)}#news small{font-family:var(--disp);letter-spacing:.18em;color:#46e1ff;font-size:10.5px}#news h2{margin:4px 0 12px;font-family:var(--disp);color:#fff;font-size:22px}#news ul{margin:0 0 16px;padding-left:18px;display:flex;flex-direction:column;gap:9px;color:#cfe0f5;font-size:13px;line-height:1.45}#news b{color:#fff}#news .btn{width:100%}
 .v3chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
@@ -2155,7 +2156,7 @@ function tutTick(){if(!S.pseudo){tutOff();if(!$('#psd')||$('#psd').hidden)pseudo
   if(!t)tutEl=null;tutPos();return}
  tutOff();el.className='';
  const u=UNL.find(x=>!S.seen[x[0]]&&x[1]());if(u&&!blk){el.innerHTML=`<div class="tutin"><i class="tuta" aria-hidden="true">✦</i><p><b>${u[2]}</b><br>${u[3]}</p><div><button class="btn" data-act="tutseen:${u[0]}">Compris</button></div></div>`;el.hidden=false;return}
- el.hidden=true;if(!blk&&calState().can&&S.calSeen!==dayKey()){S.calSeen=dayKey();save();calShow()}}
+ el.hidden=true;if(!blk&&calState().can&&S.calSeen!==dayKey()){S.calSeen=dayKey();save();calShow()}else if(!blk)setTimeout(evCalPop,600)}
 function tutPos(){const el=$('#tut');if(!el||S.tut>=TUT.length)return;if(TUT[S.tut].clear){const h=$('#tuthole');if(h){h.className='full';h.hidden=false;h.style.background='rgba(2,5,12,.15)'}el.className='top';return}else{const h=$('#tuthole');if(h)h.style.background=''}if(!tutEl||!document.body.contains(tutEl)){tutHole(null);el.className='mid';return}
  const r=tutEl.getBoundingClientRect();tutHole(r);el.className=r.top+r.height/2>innerHeight*.5?'top':''}
 const tutActive=()=>S&&S.pseudo&&S.tut<TUT.length&&$('#tut')&&!$('#tut').hidden;
@@ -2557,12 +2558,13 @@ document.addEventListener('click',e=>{
  else if(a==='selplot'){if(mv!==null){mvTo(+x);return}plot=+x;picker=null;render();return}
  else if(a==='freek'){S.freeK=x==='neo'?'neo':'std';save();render();return}
  else if(a==='pkvclose'){$('#pkv').hidden=true;return}
- else if(a==='calclose'){$('#cal').hidden=true;return}
+ else if(a==='calclose'){$('#cal').hidden=true;setTimeout(evCalPop,350);return}
  else if(a==='calclaim'){calClaim();return}
  else if(a==='tutnext'){S.tut++;tutKey='';tutMiss=0;tutSt=-1;if(S.tut>=TUT.length)S.tutR=0;save();tutTick();return}
  else if(a==='col3d'){S.col3d=c3on()?0:1;if(C3&&C3.fail&&S.col3d)C3=null;save();render();return}
  else if(a==='eva'){evAct(x,y);return}
- else if(a==='evclaim'){evClaim();return}
+ else if(a==='evclaim'){evClaim();const q=$('#evcp');if(q)q.remove();return}
+ else if(a==='evcpclose'){const q=$('#evcp');if(q)q.remove();return}
  else if(a==='annexcl'){annExcl();return}
  else if(a==='annpk'){annPack();return}
  else if(a==='mg'){mgOpen(x);return}
@@ -3260,6 +3262,18 @@ function batShow(o){const E=o.E,pe=pplName(E.ev)[0],img=SGNAME[E.ev]?`art/evt/sg
 const PKTOK={elite:10,nova:20,celeste:40,cos:25};
 function evTokAdd(n){const E=evActive();if(!E||!n||E.type==='marchand')return 0;const st=evState(E);st.tok=(st.tok||0)+n;return n}
 function evLvTok(c,l0){const E=evActive();if(!E||!c||c.ev!==E.ev)return 0;const d=lvlOf(c.id)-l0;return d>0?evTokAdd(20*d):0}
+
+/* ---------- calendrier d'événement à l'ouverture ---------- */
+function evCalPop(){const E=evActive();if(!E||E.type==='marchand'||$('#evcp'))return;const cl=$('#cal');if(cl&&!cl.hidden)return;
+ const s=evState(E),d=evDay(E);if(s.days.includes(d)||S.evcpSeen===dayKey())return;S.evcpSeen=dayKey();save();
+ const an=E.type==='anniv',ND=an?31:evLenD(E),pe=an?'Anniversaire':pplName(E.ev)[0],col=an?'#ffd36a':pplName(E.ev)[1],rw=an?ANNCAL(d,E)[1]:EVCAL(d,ND)[1],lg=an?null:evLeg(E);
+ const cells=Array.from({length:ND},(_,k)=>{const dd=k+1,r=an?ANNCAL(dd,E):EVCAL(dd,ND),got=s.days.includes(dd),big=an?['a1','abig','apk','epi'].includes(r[0]):['big1','c2','r2','big'].includes(r[0]);
+  return `<div class="${got?'got':''}${dd===d?' td':''}${big?' bg':''}"><b>${dd}</b><i>${an?ANNICO[r[0]]:{big1:'★',c2:'♦',r2:'♦',big:'✦',pk:'▣',frag:'◈',tk:'⏩',tok:'●'}[r[0]]}</i></div>`}).join('');
+ const el=document.createElement('div');el.id='evcp';el.setAttribute('role','dialog');el.setAttribute('aria-label','Calendrier de l’événement');el.style.setProperty('--ec',col);
+ el.innerHTML=`<div class="evcpb"><div class="calh"><small>CALENDRIER DE L’ÉVÉNEMENT · ${pe.toUpperCase()}</small><b>Jour ${d} / ${ND}</b></div><div class="evcal">${cells}</div>
+ ${lg?`<p class="mut">Légendaire ${lg.n} : <b>${Math.min(EVLEG,s.days.length)} / ${EVLEG}</b> jours de connexion.</p>`:''}
+ <div class="calrw"><span>Aujourd’hui</span><b>${rw}</b></div><button class="btn big" data-act="evclaim">Récupérer le jour ${d}</button><button class="btn ghost" data-act="evcpclose">Plus tard</button></div>`;
+ document.body.appendChild(el)}
 /* ---------- déplacer un bâtiment ---------- */
 function mvTo(i){const col=colOf(sel),from=mv;if(from===null||!col[from]){mv=null;render();return}
  if(i===from){mv=null;render();return}
