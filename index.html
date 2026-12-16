@@ -667,6 +667,9 @@ nav button span.nl{font-size:9.5px;letter-spacing:.04em;white-space:nowrap}nav .
 .cc{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center}.cc .ccf{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.cc .cci{position:relative;width:54%;height:54%;object-fit:contain;margin-top:6%}.cc b{position:absolute;left:12%;top:10%;font-family:var(--disp);font-size:9.5px;color:#fff;text-shadow:0 0 3px #000,0 0 2px #000;z-index:1}.cc.s1 b{opacity:.7}.cc.s2{animation:ccp 1.6s ease-in-out infinite}@keyframes ccp{50%{filter:brightness(1.25)}}
 .cff{position:absolute;left:16%;right:16%;bottom:7%;height:9.5%;display:flex;align-items:center;justify-content:center}.cff .btn.big{min-height:0;height:78%;width:100%;padding:0 10px;font-size:12px}.cff .cfdone{font-size:11px;color:#cfe0f5;text-shadow:0 1px 3px #000;text-align:center}
 @media (prefers-reduced-motion:reduce){.cc.s2{animation:none}}
+#devlb .zlh{opacity:.8}#devlb.zl>img,#viewer.zl #vinfo{animation:swl .28s ease-out}#devlb.zr>img,#viewer.zr #vinfo{animation:swr .28s ease-out}@keyframes swl{from{transform:translateX(40px);opacity:.3}}@keyframes swr{from{transform:translateX(-40px);opacity:.3}}
+#vnav{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));z-index:5;display:flex;align-items:center;gap:10px;padding:4px 8px;background:rgba(6,12,26,.85);border:1px solid var(--rc,#46e1ff)}#vnav button{all:unset;cursor:pointer;width:34px;height:30px;display:grid;place-items:center;font-size:22px;color:#fff}#vnav span{font-family:var(--disp);font-size:12px;color:#cfe0f5;min-width:48px;text-align:center}
+@media (prefers-reduced-motion:reduce){#devlb.zl>img,#devlb.zr>img,#viewer.zl #vinfo,#viewer.zr #vinfo{animation:none}}
 .v3soon{margin-top:14px;padding:12px;background:rgba(16,28,52,.7);border:1px solid rgba(255,211,106,.3)}.v3soon h3{margin:0 0 8px;font-family:var(--disp);font-size:11px;letter-spacing:.16em;color:#ffd36a}.v3soon .sn{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(120,170,230,.15)}.v3soon .sn:first-of-type{border-top:0}.v3soon img{width:38px;height:52px;object-fit:contain;flex:none}.v3soon span{flex:1;min-width:0;display:flex;flex-direction:column}.v3soon b{font-family:var(--disp);font-size:13px;color:#eaf3ff}.v3soon small{color:#9fb3cc;font-size:11px}.v3soon em{font-style:normal;font-family:var(--disp);font-weight:700;color:#ffd36a;font-size:12.5px;white-space:nowrap}
 #news{position:fixed;inset:0;z-index:300;background:rgba(3,6,14,.78);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-left,0px))}#news .nwb{max-width:420px;width:100%;max-height:85vh;overflow:auto;padding:20px;background:linear-gradient(160deg,#101d38,#0a1226);border:1px solid rgba(70,225,255,.4);box-shadow:0 0 40px rgba(70,225,255,.18)}#news small{font-family:var(--disp);letter-spacing:.18em;color:#46e1ff;font-size:10.5px}#news h2{margin:4px 0 12px;font-family:var(--disp);color:#fff;font-size:22px}#news ul{margin:0 0 16px;padding-left:18px;display:flex;flex-direction:column;gap:9px;color:#cfe0f5;font-size:13px;line-height:1.45}#news b{color:#fff}#news .btn{width:100%}
 .v3chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
@@ -1217,7 +1220,7 @@ const CHARS=[
  {id:'iruka',art:'art/iruka-card.webp',wave:2,n:'Iruka',job:'Oracle des marées',g:'f',k:'a',rar:'l',type:'prod',val:70,bio:'Elle sait quand la mer de méthane va gronder, des mois à l’avance.'},
  {id:'darius',art:'art/darius-card.webp',wave:2,n:'Darius Kane',job:'Seigneur des Mines',g:'m',k:'h',rar:'u',type:'prod',val:105,bio:'Il possède la moitié des mines du système. L’autre moitié lui doit de l’argent.'},
  {id:'nyela',art:'art/nyela-card.webp',wave:2,n:'Nyela',job:'L’Étoile Errante',g:'f',k:'a',rar:'u',type:'army',val:78,bio:'Elle a traversé la galaxie seule, et chaque flotte qui l’a croisée l’a regretté.'},
- {id:'seraphine',art:'art/seraphine-card.webp',n:'Séraphine',job:'Sentinelle séraphique',g:'f',k:'a',rar:'e',type:'army',val:30,hidden:true,bio:'Personne ne sait d’où elle vient : elle n’apparaît qu’aux commandants qui ne l’attendent pas.'},
+ {id:'seraphine',art:'art/seraphine-card.webp',n:'Séraphine',job:'Sentinelle séraphique',g:'f',k:'a',rar:'l',type:'army',val:55,hidden:true,bio:'Personne ne sait d’où elle vient : elle n’apparaît qu’aux commandants qui ne l’attendent pas.'},
  {id:'neo-omega',art:'art/neo-omega-card.webp',n:"Omégaïa",job:"La Mère des Essaims",g:'f',k:'a',rar:'x',type:'prod',val:155,set:'neo',bio:"Chaque étoile qu'elle survole finit par lui appartenir."},
  {id:'neo-vexa',art:'art/neo-vexa-card.webp',n:"Vexa Noctis",job:"L’Impératrice Pirate",g:'f',k:'h',rar:'u',type:'army',val:80,set:'neo',bio:"Elle a volé trois flottes. Et le cœur de leurs amiraux."},
  {id:'neo-gorgo',art:'art/neo-gorgo-card.webp',n:"Gorgothrax",job:"Le Dévoreur de Lunes",g:'m',k:'a',rar:'u',type:'prod',val:110,set:'neo',bio:"Il avale des lunes entières et recrache du minerai pur."},
@@ -2211,6 +2214,7 @@ const trapKey=()=>{const P=setPool(CSETS[0]).filter(c=>!c.wave),have=P.filter(c=
 const TALCAT=[['dmg','Dégâts'],['res','Ressources'],['dur','Missions rapides'],['loss','Moins de pertes']];
 const talV=(c,k)=>{const T=TAL[c.id];if(!T)return 0;const o=T[2];return k==='dmg'?(o.dmg||1)-1+((o.first||1)-1)*.3:k==='res'?Math.max(o.res||1,o.gold||1,o.sh||1)-1:k==='dur'?(o.dur?1-o.dur:0):k==='loss'?(o.loss!==undefined?1-o.loss:0):0};
 const TAL={
+ seraphine:['Arsenal total','+80 % de dégâts contre les gardiens',{dmg:1.8}],
  ragna:['Ligne de feu','+50 % de dégâts contre les gardiens',{dmg:1.5}],
  omnis:['Calcul parfait','missions plus courtes de 40 %',{dur:.6}],
  iruka:['Prédiction des marées','+60 % de ressources rapportées par les missions',{res:1.6}],
@@ -2443,7 +2447,9 @@ function packShow(kind,got){
 function pkOpen(){const ov=$('#ov');if(!ov.classList.contains('s-idle'))return;ov.className='pk s-charge';
  pkLater(1600,()=>{ov.className='pk s-burst'});pkLater(2100,()=>{ov.className='pk s-cards'})}
 const zImg=id=>{const c=CH[id]||ALLC().find(x=>x.id===id);return c&&c.art?`<button class="shz" data-act="czoom:${id}" aria-label="Agrandir ${c.n}" style="--rc:var(--${c.rar})"><img src="${tArt(c)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${cArt(c)}'"></button>`:''};
-function cardZoom(c){let L=$('#devlb');if(!L){L=document.createElement('div');L.id='devlb';L.onclick=()=>L.hidden=true;document.body.appendChild(L)}L.innerHTML=c.art?`<img src="${fullOf(c)}" onerror="this.onerror=null;this.src='${c.art}'" alt="" style="border-color:var(--${c.rar})"><b>${c.n}</b><small>${RAR[c.rar]}${c.job?' · '+c.job:''} · toucher pour fermer</small>`:`<div style="width:min(80vw,360px)">${card(c,true,true)}</div><small>toucher pour fermer</small>`;L.hidden=false}
+let ZL=[],ZI=0;
+function cardZoom(c,list){if(list){ZL=list;ZI=Math.max(0,list.findIndex(x=>x.id===c.id))}else{ZL=[c];ZI=0}let L=$('#devlb');if(!L){L=document.createElement('div');L.id='devlb';L.onclick=()=>{if(swDone)return;L.hidden=true};document.body.appendChild(L)}L.innerHTML=c.art?`<img src="${fullOf(c)}" onerror="this.onerror=null;this.src='${c.art}'" alt="" style="border-color:var(--${c.rar})"><b>${c.n}</b><small>${RAR[c.rar]}${c.job?' · '+c.job:''}</small><small class="zlh">${ZL.length>1?`‹ ${ZI+1} / ${ZL.length} › glisser pour la suivante · `:''}toucher pour fermer</small>`:`<div style="width:min(80vw,360px)">${card(c,true,true)}</div><small class="zlh">${ZL.length>1?`‹ ${ZI+1} / ${ZL.length} › glisser pour la suivante · `:''}toucher pour fermer</small>`;L.hidden=false}
+function zoomStep(d){if(ZL.length<2)return;ZI=(ZI+d+ZL.length)%ZL.length;cardZoom(ZL[ZI],ZL);const L=$('#devlb');L.classList.remove('zl','zr');void L.offsetWidth;L.classList.add(d>0?'zl':'zr')}
 function pkFlip(i){if(!PK||PK.done[i])return;const sl=document.querySelectorAll('.pk-slot')[i];if(!sl)return;PK.done[i]=true;sl.classList.add('on');if(PK.done.every(Boolean)){const b=document.querySelector('[data-act="pkall"]');if(b)b.hidden=true}
  if('lux'.includes(PK.got[i].c.rar)){PK.legQ=PK.legQ||[];PK.legQ.push(PK.got[i].c);if($('.pk-leg').hidden&&!PK.legWait){PK.legWait=1;pkLater(350,()=>{PK.legWait=0;pkNextLeg()})}}}
 function pkNextLeg(){if(!PK||!PK.legQ||!PK.legQ.length)return;pkLegend(PK.legQ.shift())}
@@ -2490,20 +2496,20 @@ document.addEventListener('click',e=>{
  else if(a==='ovclose'){pkStop();PK=null;$('#ov').hidden=true;$('#ov').className=''}
  else if(a==='goreq'){goReq(x);save();return}
  else if(a==='pkopen'){pkOpen();return}
- else if(a==='pkflip'){if(PK&&PK.done[+x]){const g=PK.got[+x];if(g&&g.c)cardZoom(g.c);return}pkFlip(+x);return}
+ else if(a==='pkflip'){if(PK&&PK.done[+x]){const g=PK.got[+x];if(g&&g.c)cardZoom(g.c,PK.got.filter((q,i)=>PK.done[i]&&q.c).map(q=>q.c));return}pkFlip(+x);return}
  else if(a==='pkskip'){if(!PK)return;pkStop();PK.legQ=[];PK.legWait=0;const ov=$('#ov'),L=$('.pk-leg');L.hidden=true;L.className='pk-leg';L.innerHTML='';ov.className='pk s-cards skip';PK.done=PK.done.map(()=>true);document.querySelectorAll('.pk-slot').forEach(e=>e.classList.add('on'));const b=document.querySelector('[data-act="pkall"]');if(b)b.hidden=true;const k=document.querySelector('.pk-skip');if(k)k.hidden=true;return}
  else if(a==='pkall'){if(PK)PK.done.forEach((d,i)=>{if(!d)pkLater(i*260,()=>pkFlip(i))});return}
  else if(a==='pklegclose'){$('.pk-leg').hidden=true;$('.pk-leg').className='pk-leg';$('#ov').classList.remove('leg');$('.pk-leg').innerHTML='';if(PK&&PK.legQ&&PK.legQ.length)pkLater(250,pkNextLeg);return}
  else if(a==='vclose'){closeViewer();return}
  else if(a==='v3d'){show3D(x);return}
  else if(a==='stat'){const st=stOf(x),v=st[y];if(S.crew[x]&&STAT[y]&&v<10&&v<2*lvlOf(x)){const[co,g]=stCost(y,v);if(afford(co,g)){pay(co,g);st[y]++;{const c=CH[x],E=evActive();if(c&&E&&c.ev===E.ev){const tk=evTokAdd(10);if(tk)toast(`+${tk} jetons de l’événement`)}}save();if(CH[x].art)$('#holo').innerHTML=card(CH[x],true,true);$('#vinfo').innerHTML=vInfo(x)}}live();return}
- else if(a==='char'){if(S.crew[x])openViewer(x);else toast('Personnage à recruter dans un pack');return}
+ else if(a==='char'){if(S.crew[x]){VL=[...new Set([...document.querySelectorAll('[data-act^="char:"]')].map(e=>e.dataset.act.slice(5)))].filter(i=>S.crew[i]);openViewer(x)}else toast('Personnage à recruter dans un pack');return}
  else if(a==='b3d'){view3d(x);return}
  else if(a==='gfull'){const d=document.createElement('div');d.className='fullimg';d.setAttribute('role','dialog');d.setAttribute('aria-label',GARD[x][0]);d.innerHTML=`<img src="art/gardiens/${x}.webp" alt="${GARD[x][0]}"><button data-act="fullclose" aria-label="Fermer">×</button>`;d.addEventListener('click',()=>d.remove());document.body.appendChild(d);return}
  else if(a==='full'){const c=CH[x],d=document.createElement('div');d.className='fullimg';d.setAttribute('role','dialog');d.setAttribute('aria-label',c.n);d.innerHTML=`<img src="${fullOf(c)}" onerror="this.onerror=null;this.src='${c.art}'" alt="${c.n}"><button data-act="fullclose" aria-label="Fermer">×</button>`;d.addEventListener('click',()=>d.remove());document.body.appendChild(d);return}
  else if(a==='fullclose'){return}
  else if(a==='crewf'){crewF=x;render();return}
- else if(a==='czoom'){const c=CH[x]||ALLC().find(y=>y.id===x);if(c)cardZoom(c);return}
+ else if(a==='czoom'){const c=CH[x]||ALLC().find(y=>y.id===x);if(c){const box=el.closest('#pkv,.evpk,.panel,section,.page')||document,ids=[...new Set([...box.querySelectorAll('[data-act^="czoom:"]')].map(e=>e.dataset.act.slice(6)))],L=ids.map(i=>CH[i]||ALLC().find(y=>y.id===i)).filter(Boolean);cardZoom(c,L.length?L:null)}return}
  else if(a==='crewt'){crewT=crewT===x?'':x;render();return}
  else if(a==='crewwo'){crewWO=!crewWO;render();return}
  else if(a==='crewworld'){crewW=x||'';crewWO=false;render();return}
@@ -3163,12 +3169,14 @@ function vInfo(id){const c=CH[id],n=S.crew[id]||0,L=lvlOf(id),at=whereOf(id),st=
   <div class="v3cost">${can?`<span class="mut">Prochain point :</span><div class="needs">${costHTML(co,g)}</div>`:`<span class="mut">${v>=10?'Maximum atteint':`Monte le personnage au niveau ${L+1} pour dépasser ${cap}`}</span>`}</div>`}
  h+=`</div><div class="v3aff">${at?`Affectation : <b>${at}</b>`:'Non affecté · choisis un poste depuis une colonie ou le vaisseau.'}</div>`;
  return h+(c.model?`<button class="btn big ghost" data-act="v3d:${id}">Figurine 3D / portrait</button>`:'')}
+let VL=[];
+function viewStep(d){const V=$('#viewer');if(V.hidden||VL.length<2)return;const cur=VL.indexOf(V.dataset.id);const id=VL[(Math.max(0,cur)+d+VL.length)%VL.length];openViewer(id);V.classList.remove('zl','zr');void V.offsetWidth;V.classList.add(d>0?'zl':'zr')}
 function openViewer(id){
- const c=CH[id],art=true;
+ const c=CH[id],art=true;$('#viewer').dataset.id=id;
  vArt=art;$('#cv').hidden=art;const ho=$('#holo');ho.hidden=true;$('#viewer').classList.toggle('m3d',!art);
  if(!art){if(vCur)scene2.remove(vCur);vCur=chars[id];scene2.add(vCur);plat.visible=true;platRing.material.color.set(RCOL[c.rar]);rim.color.set(RCOL[c.rar])}
  const V=$('#viewer');V.style.setProperty('--rc',`var(--${c.rar})`);$('#vinfo').innerHTML=vInfo(id);
- V.hidden=false;V.scrollTop=0;vOpen=true;vRot=-.5;if(!art)sizeViewer()}
+ V.hidden=false;V.scrollTop=0;vOpen=true;vRot=-.5;if(!art)sizeViewer();{let nv=$('#vnav');if(!nv){nv=document.createElement('div');nv.id='vnav';nv.innerHTML='<button data-vstep="-1" aria-label="Précédent">‹</button><span></span><button data-vstep="1" aria-label="Suivant">›</button>';V.appendChild(nv);nv.onclick=e=>{const b=e.target.closest('[data-vstep]');if(b){e.stopPropagation();viewStep(+b.dataset.vstep)}}}nv.hidden=VL.length<2;nv.querySelector('span').textContent=VL.length>1?`${VL.indexOf(id)+1} / ${VL.length}`:''}}
 function show3D(id){
  const c=CH[id];
  if(!vArt){vArt=true;$('#cv').hidden=true;$('#viewer').classList.remove('m3d');$('#viewer').scrollTop=0;return}
@@ -3284,6 +3292,13 @@ function evCalPop(){const E=evActive();if(!E||E.type==='marchand'||$('#evcp'))re
 const CALICO={gold:0,tk:1,tA:1,tB:1,tC:1,sh:2,pack:3,pk:3,apk:3,frag:4,tD:4,tok:5,c2:6,r2:6,epi:6,big1:7,a1:7,big:7,abig:7};
 function calGrid(key,L,cols){return `<div class="cfgr" style="grid-template-columns:repeat(${cols},1fr)">${L.map(o=>{const st=o.got?1:o.td?2:o.big?3:0;return `<div class="cc s${st}" title="${o.t||''}"><img class="ccf" src="art/cal/case-${key}-${st}.webp" alt="">${o.got?'':`<img class="cci" src="art/cal/ico-${CALICO[o.r]??2}.webp" alt="">`}<b>${o.d}</b></div>`}).join('')}</div>`}
 function calFrame(key,sub,title,grid,foot){return `<div class="calfr" style="background-image:url(art/cal/bg-${key}.webp)"><div class="cft"><small>${sub}</small><b>${title}</b></div><div class="cfg">${grid}</div><div class="cff">${foot}</div></div>`}
+
+/* ---------- glisser pour changer de carte ---------- */
+let swS=null,swDone=false;
+document.addEventListener('touchstart',e=>{const t=e.target.closest('#viewer,#devlb');if(!t||e.touches.length>1){swS=null;return}swS={x:e.touches[0].clientX,y:e.touches[0].clientY,el:t.id}},{passive:true});
+document.addEventListener('touchend',e=>{if(!swS)return;const tt=e.changedTouches[0],dx=tt.clientX-swS.x,dy=tt.clientY-swS.y,id=swS.el;swS=null;
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4){swDone=true;setTimeout(()=>swDone=false,350);const d=dx<0?1:-1;if(id==='devlb')zoomStep(d);else viewStep(d)}},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;const d=e.key==='ArrowRight'?1:-1,L=$('#devlb');if(L&&!L.hidden)zoomStep(d);else viewStep(d)});
 /* ---------- déplacer un bâtiment ---------- */
 function mvTo(i){const col=colOf(sel),from=mv;if(from===null||!col[from]){mv=null;render();return}
  if(i===from){mv=null;render();return}
