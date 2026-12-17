@@ -1891,7 +1891,7 @@ const evMult=E=>{const own=evChars(E).filter(c=>S.crew[c.id]).length,lg=evLeg(E)
 function evState(E){S.evs=S.evs||{};const k=evKey(E);let s=S.evs[k];
  if(!s){s=S.evs[k]={days:[],tok:0,gift:0,leg:0,shop:{},p:{}};if(E.type!=='marchand'&&E.type!=='anniv'){s.gift=1;const g=[...evPick(E,'c',1),...evPick(E,'r',1)];g.forEach(c=>evGive(c.id));if(g.length)setTimeout(()=>toast(`Événement ${evName(E)} : ${g.map(c=>c.n).join(' et ')} rejoignent ton équipage, offerts !`),300)}S.evRel=S.evRel||[];if(!S.evRel.includes(E.ev)){S.evRel.push(E.ev)}relEv(E.ev);
   const p0=Math.max(300,power());
-  if(E.type==='boss')s.p={hp:Math.round(p0*55),dmg:0,ch:3,chT:now(),ms:[]};
+  if(E.type==='boss')s.p={hp:Math.round(p0*330),dmg:0,ch:3,chT:now(),ms:[]};
   if(E.type==='invasion')s.p={p0:Math.round(p0*.5),won:0,lost:0};
   if(E.type==='course'){const val=Object.keys(S.res).reduce((a,r)=>a+(RES[r]?(S.res[r]||0)*rv(r):0),0);s.p={pts:0,tiers:[],base:Math.max(2000,Math.round(val*.3))}}
   if(E.type==='faille')s.p={room:0,p0:Math.round(p0*.45),wait:0,log:[]};
@@ -1917,13 +1917,13 @@ function evBuy(k){const E=evActive();if(!E)return;if(E.type==='anniv'){annBuy(E,
  if(k==='pack'){save();openPack('ev:'+E.ev,1);return}if(k==='frag')S.frag[E.ev]=(S.frag[E.ev]||0)+10;else if(k==='tk')S.tk.h1++;else if(k==='sh')S.shards+=25;else if(k.startsWith('ch_'))evGive(k.slice(3));
  save();toast('Achat effectué');render()}
 /* modes de jeu */
-const BOSSMS=[[.25,'25 %','200 jetons + Pack de l’événement'],[.5,'50 %','300 jetons + 60 éclats'],[.75,'75 %','400 jetons + 2 accélérateurs de 8 h'],[1,'100 %','600 jetons + Pack Céleste']];
+const BOSSMS=[[.1,'10 %','100 jetons + 30 éclats',{tok:100,sh:30}],[.2,'20 %','150 jetons + 2 accélérateurs de 1 h',{tok:150,h1:2}],[.3,'30 %','200 jetons + Pack de l’événement',{tok:200,pk:'ev'}],[.4,'40 %','250 jetons + 60 éclats',{tok:250,sh:60}],[.5,'50 %','300 jetons + 2 accélérateurs de 8 h',{tok:300,h8:2}],[.6,'60 %','350 jetons + Pack Nova',{tok:350,pk:'nova'}],[.7,'70 %','400 jetons + 100 éclats',{tok:400,sh:100}],[.8,'80 %','450 jetons + Pack de l’événement',{tok:450,pk:'ev'}],[.9,'90 %','500 jetons + 3 accélérateurs de 8 h',{tok:500,h8:3}],[1,'100 %','800 jetons + Pack Céleste',{tok:800,pk:'celeste'}]];
 function bossCharge(s){const p=s.p,per=8*36e5;while(p.ch<3&&now()-p.chT>=per){p.ch++;p.chT+=per}if(p.ch>=3)p.chT=now()}
 function evAct(a,x){const E=evActive();if(!E)return;const s=evState(E),p=s.p,m=evMult(E);shopInit();
  if(a==='boss'){bossCharge(s);if(p.ch<1||p.dmg>=p.hp)return;p.ch--;if(p.ch===2)p.chT=now();const P0=power(),rf=.8+Math.random()*.4,d=Math.max(1,Math.round(P0*rf*m)),before=p.dmg;p.dmg=Math.min(p.hp,p.dmg+d);const tk=Math.max(10,Math.round(d/p.hp*2500));s.tok+=tk;
   const parts=powParts(),ls=Math.round((S.army.soldat||0)*(.03+Math.random()*.04)),ld=Math.round((S.army.drone||0)*(.01+Math.random()*.03));S.army.soldat=Math.max(0,(S.army.soldat||0)-ls);S.army.drone=Math.max(0,(S.army.drone||0)-ld);
   const ms=[],after=[];BOSSMS.forEach((q,i)=>{if(p.dmg>=p.hp*q[0]&&!p.ms.includes(i)){p.ms.push(i);ms.push(`Palier ${q[1]} atteint : ${evMsTxt(E,q[2])}`);
-   if(i===0){s.tok+=200;after.push(()=>openPack('ev:'+E.ev,1))}if(i===1){s.tok+=300;S.shards+=60}if(i===2){s.tok+=400;S.tk.h8+=2}if(i===3){s.tok+=600;after.push(()=>openPack('celeste',1))}}});
+   const r=q[3]||{};s.tok+=r.tok||0;if(r.sh)S.shards+=r.sh;if(r.h1)S.tk.h1+=r.h1;if(r.h8)S.tk.h8+=r.h8;if(r.pk){const k=r.pk==='ev'?'ev:'+E.ev:r.pk;after.push(()=>openPack(k,1))}}});
   save();render();batShow({E,P0,rf,m,d,before,hp:p.hp,tk,ls,ld,parts,ms,after});return}
  if(a==='wave'){const due=Math.min(evLenD(E),evDay(E))-p.won;if(due<1)return;const n=p.won+1,req=Math.round(p.p0*Math.pow(1.12,n-1)),pw=power()*m;
   if(pw>=req){p.won=n;p.last='win';const tk=40+n*6+(n%5===0?150:0);s.tok+=tk;save();toast(`Vague ${n} repoussée ! +${tk} jetons${n%5===0?' (vague majeure)':''}`)}
@@ -2504,7 +2504,7 @@ document.addEventListener('click',e=>{
  else if(a==='pklegclose'){$('.pk-leg').hidden=true;$('.pk-leg').className='pk-leg';$('#ov').classList.remove('leg');$('.pk-leg').innerHTML='';if(PK&&PK.legQ&&PK.legQ.length)pkLater(250,pkNextLeg);return}
  else if(a==='vclose'){closeViewer();return}
  else if(a==='v3d'){show3D(x);return}
- else if(a==='stat'){const st=stOf(x),v=st[y];if(S.crew[x]&&STAT[y]&&v<10&&v<2*lvlOf(x)){const[co,g]=stCost(y,v);if(afford(co,g)){pay(co,g);st[y]++;{const c=CH[x],E=evActive();if(c&&E&&c.ev===E.ev){const tk=evTokAdd(10);if(tk)toast(`+${tk} jetons de l’événement`)}}save();if(CH[x].art)$('#holo').innerHTML=card(CH[x],true,true);$('#vinfo').innerHTML=vInfo(x)}}live();return}
+ else if(a==='stat'){const st=stOf(x),v=st[y];if(S.crew[x]&&STAT[y]&&v<10&&v<2*lvlOf(x)){const[co,g]=stCost(y,v);if(afford(co,g)){pay(co,g);st[y]++;{const c=CH[x],E=evActive();if(c&&E&&c.ev===E.ev){const tk=evTokAdd(1);if(tk)toast(`+${tk} jeton de l’événement`)}}save();if(CH[x].art)$('#holo').innerHTML=card(CH[x],true,true);$('#vinfo').innerHTML=vInfo(x)}}live();return}
  else if(a==='char'){if(S.crew[x]){VL=[...new Set([...document.querySelectorAll('[data-act^="char:"]')].map(e=>e.dataset.act.slice(5)))].filter(i=>S.crew[i]);openViewer(x)}else toast('Personnage à recruter dans un pack');return}
  else if(a==='b3d'){view3d(x);return}
  else if(a==='gfull'){const d=document.createElement('div');d.className='fullimg';d.setAttribute('role','dialog');d.setAttribute('aria-label',GARD[x][0]);d.innerHTML=`<img src="art/gardiens/${x}.webp" alt="${GARD[x][0]}"><button data-act="fullclose" aria-label="Fermer">×</button>`;d.addEventListener('click',()=>d.remove());document.body.appendChild(d);return}
