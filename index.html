@@ -2020,8 +2020,8 @@ const ANNSHOP=[['pack','Pack Anniversaire · 8 cartes',400,99],['h8','Accéléra
 function annBuy(E,k){const s=evState(E),it=ANNSHOP.find(x=>x[0]===k);if(!it)return 0;const n=s.shop[k]||0;if(n>=it[3]||s.tok<it[2])return 1;s.tok-=it[2];s.shop[k]=n+1;shopInit();
  if(k==='pack'){save();openPack('ev:anniv',1);return 1}if(k==='h8')S.tk.h8++;else if(k==='h1x3')S.tk.h1+=3;else S.shards+=50;save();toast('Achat effectué');render();return 1}
 /* mini-jeux */
-const MG={astro:{n:'Course des astéroïdes',d:'Glisse ton doigt pour piloter le vaisseau. Ramasse les étincelles dorées, évite les rochers. 3 chocs et c’est fini.',g:'Étincelles (vers Célébria)',ic:'✦'},
- meteo:{n:'Défense de la colonie',d:'Touche les météores avant qu’ils s’écrasent sur ta colonie. Elle encaisse 5 impacts.',g:'Or + accélérateurs',ic:'☄'},
+const MG={astro:{n:'Course des astéroïdes',d:'Glisse ton doigt pour piloter le vaisseau. Ramasse les étincelles dorées, évite les rochers. Pas de limite de temps : 3 chocs et c’est fini.',g:'Étincelles (vers Célébria)',ic:'✦'},
+ meteo:{n:'Défense de la colonie',d:'Touche les météores avant qu’ils s’écrasent sur ta colonie. Pas de limite de temps : la partie s’arrête quand le dôme a encaissé 5 impacts.',g:'Or + accélérateurs',ic:'☄'},
  cristaux:{n:'Cristaux d’anniversaire',d:'Touche un cristal puis un voisin pour les échanger. Aligne-en 3 ou plus de la même couleur. 60 secondes.',g:'Éclats + fragments anniversaire',ic:'◆'}};
 const MGPLAYS=3;
 const mgName=(E,g)=>E&&E.type!=='anniv'&&g==='cristaux'?'Cristaux '+pplName(E.ev)[0]:MG[g].n;
@@ -2036,7 +2036,7 @@ function mgOpen(g){const E=evActive();if(!E||E.type==='marchand'||!MG[g]||mgLeft
  const W=Math.min(innerWidth-24,420),H=Math.min(innerHeight-150,660);
  el.innerHTML=`<div class="mgb" role="dialog" aria-modal="true" aria-label="${mgName(E,g)}"><div class="mgh"><b>${mgName(E,g)}</b><span id="mghud"></span><button class="btn ghost" data-act="mgquit" aria-label="Quitter">✕</button></div><canvas id="mgc" width="${W*2}" height="${H*2}" style="width:${W}px;height:${H}px"></canvas><div id="mgend" hidden></div></div>`;el.hidden=false;
  const cv=$('#mgc'),cx=cv.getContext('2d');cx.scale(2,2);
- MGS={g,E,W,H,cx,cv,t0:performance.now(),T:g==='cristaux'?60:45,score:0,lives:g==='meteo'?5:3,obj:[],px:W/2,run:1,last:performance.now(),spawn:0};
+ MGS={g,E,W,H,cx,cv,t0:performance.now(),T:g==='cristaux'?60:Infinity,score:0,lives:g==='meteo'?5:3,obj:[],px:W/2,run:1,last:performance.now(),spawn:0};
  const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
  cv.onpointermove=e=>{if(MGS&&MGS.g==='astro')MGS.px=pos(e)[0]};
  cv.onpointerdown=e=>{if(!MGS||!MGS.run)return;const [x,y]=pos(e);if(MGS.g==='astro')MGS.px=x;else if(MGS.g==='meteo')mgTapMeteo(x,y);else mgTapGem(x,y)};
@@ -2049,7 +2049,7 @@ function mgLoop(ts){const M=MGS;if(!M||!M.run)return;const dt=Math.min(.05,(ts-M
  {let im=MGBG[M.g];if(!im){im=MGBG[M.g]=new Image();im.src='art/evt/mg-'+M.g+'.webp'}if(im.complete&&im.naturalWidth){const r=Math.max(W/im.naturalWidth,H/im.naturalHeight),iw=im.naturalWidth*r,ih=im.naturalHeight*r;cx.globalAlpha=M.g==='astro'?.45:.75;cx.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih);cx.globalAlpha=1}}
  if(!M.stars)M.stars=Array.from({length:60},()=>[Math.random()*W,Math.random()*H,Math.random()*1.5+.3]);cx.fillStyle='rgba(255,255,255,.7)';M.stars.forEach(s=>{s[1]=(s[1]+s[2]*20*dt)%H;cx.fillRect(s[0],s[1],s[2],s[2])});
  if(M.g==='astro')mgAstro(dt,el);else if(M.g==='meteo')mgMeteo(dt,el);else mgGems(dt);
- const hud=$('#mghud');if(hud)hud.textContent=`${Math.ceil(left)} s · ${M.g==='astro'?'✦ '+M.score+' · ♥ '+M.lives:M.g==='meteo'?'☄ '+M.score+' · dôme '+M.lives+'/5':'score '+M.score}`;
+ const hud=$('#mghud');if(hud)hud.textContent=`${M.g==='cristaux'?Math.ceil(left)+' s':Math.floor(el/60)+':'+String(Math.floor(el%60)).padStart(2,'0')} · ${M.g==='astro'?'✦ '+M.score+' · ♥ '+M.lives:M.g==='meteo'?'☄ '+M.score+' · dôme '+M.lives+'/5':'score '+M.score}`;
  if(left<=0||M.lives<=0)return mgEnd(0);requestAnimationFrame(mgLoop)}
 function star(cx,x,y,r,c){cx.save();cx.translate(x,y);cx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.45:r;cx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}cx.closePath();cx.fillStyle=c;cx.shadowColor=c;cx.shadowBlur=12;cx.fill();cx.restore()}
 function mgAstro(dt,el){const M=MGS,{cx,W,H}=M,sp=120+el*6;M.spawn-=dt;
@@ -2062,12 +2062,12 @@ function mgAstro(dt,el){const M=MGS,{cx,W,H}=M,sp=120+el*6;M.spawn-=dt;
  cx.save();cx.translate(sx,sy);cx.fillStyle=M.flash>0?'#ff6b6b':'#e8f4ff';cx.shadowColor='#46e1ff';cx.shadowBlur=14;cx.beginPath();cx.moveTo(0,-18);cx.lineTo(14,14);cx.lineTo(0,8);cx.lineTo(-14,14);cx.closePath();cx.fill();cx.fillStyle='#46e1ff';cx.fillRect(-4,12,8,6+Math.random()*8);cx.restore();M.flash=(M.flash||0)-dt}
 function mgMeteo(dt,el){const M=MGS,{cx,W,H}=M;M.spawn-=dt;
  if(M.spawn<=0){M.spawn=Math.max(.35,1.1-el*.018);M.obj.push({x:30+Math.random()*(W-60),y:-20,r:14+Math.random()*8,t:Math.floor(Math.random()*3),v:70+el*4+Math.random()*50,dx:(Math.random()-.5)*30})}
- const gy=H-60;if(spOk('dome')){const dw=Math.min(W*.9,360),dh=dw*MSP.dome.naturalHeight/MSP.dome.naturalWidth;spDraw(cx,'dome',W/2,H-4,dw,1);M.gyI=H-4-dh*.62}else{cx.fillStyle='#2a1f3d';cx.fillRect(0,gy+30,W,H-gy);cx.fillStyle='rgba(70,225,255,.18)';cx.strokeStyle='#46e1ff';cx.lineWidth=2;cx.beginPath();cx.ellipse(W/2,gy+30,W*.42,52,0,Math.PI,0);cx.fill();cx.stroke()}
+ const gy=H-60;if(spOk('dome')){const dw=Math.min(W*.9,360),dh=dw*MSP.dome.naturalHeight/MSP.dome.naturalWidth;spDraw(cx,'dome',W/2,H-4,dw,1);M.gyI=H-4-dh*.8}else{cx.fillStyle='#2a1f3d';cx.fillRect(0,gy+30,W,H-gy);cx.fillStyle='rgba(70,225,255,.18)';cx.strokeStyle='#46e1ff';cx.lineWidth=2;cx.beginPath();cx.ellipse(W/2,gy+30,W*.42,52,0,Math.PI,0);cx.fill();cx.stroke()}
  for(let i=0;i<5;i++){cx.fillStyle=i<M.lives?'#ffd36e':'#3a3050';cx.fillRect(W/2-70+i*30,10,20,6)}
- M.obj.forEach(o=>{o.y+=o.v*dt;o.x+=o.dx*dt;if(spOk('met'+o.t)){spDraw(cx,'met'+o.t,o.x,o.y+o.r,o.r*2.6,1,-o.dx*.004);const iy=M.gyI||gy;if(o.y>iy){o.dead=1;M.lives--;(M.fx=M.fx||[]).push({x:o.x,y:iy,t:.5,b:1})}return}const g=cx.createLinearGradient(o.x,o.y-50,o.x,o.y);g.addColorStop(0,'rgba(255,120,40,0)');g.addColorStop(1,'rgba(255,170,60,.8)');cx.fillStyle=g;cx.fillRect(o.x-o.r*.6,o.y-50,o.r*1.2,50);cx.fillStyle='#ff8a3d';cx.shadowColor='#ff8a3d';cx.shadowBlur=14;cx.beginPath();cx.arc(o.x,o.y,o.r,0,7);cx.fill();cx.shadowBlur=0;if(o.y>gy){o.dead=1;M.lives--}});
+ M.obj.forEach(o=>{o.y+=o.v*dt;o.x+=o.dx*dt;if(spOk('met'+o.t)){const mw=o.r*(o.t===1?3:2.7);spDraw(cx,'met'+o.t,o.x,o.y+mw*.5,mw,1,-o.dx*.004);const iy=M.gyI||gy;if(o.y>iy){o.dead=1;M.lives--;(M.fx=M.fx||[]).push({x:o.x,y:iy,t:.5,b:1})}return}const g=cx.createLinearGradient(o.x,o.y-50,o.x,o.y);g.addColorStop(0,'rgba(255,120,40,0)');g.addColorStop(1,'rgba(255,170,60,.8)');cx.fillStyle=g;cx.fillRect(o.x-o.r*.6,o.y-50,o.r*1.2,50);cx.fillStyle='#ff8a3d';cx.shadowColor='#ff8a3d';cx.shadowBlur=14;cx.beginPath();cx.arc(o.x,o.y,o.r,0,7);cx.fill();cx.shadowBlur=0;if(o.y>gy){o.dead=1;M.lives--}});
  (M.fx||[]).forEach(f=>{f.t-=dt;const sk=f.b?'boom':'hit';if(spOk(sk)){cx.save();cx.globalAlpha=Math.max(0,f.t*2);spDraw(cx,sk,f.x,f.y,(f.b?70:50)+(0.5-f.t)*90);cx.restore();return}cx.strokeStyle=`rgba(255,211,110,${Math.max(0,f.t*2)})`;cx.lineWidth=3;cx.beginPath();cx.arc(f.x,f.y,(0.5-f.t)*80,0,7);cx.stroke()});M.fx=(M.fx||[]).filter(f=>f.t>0);
  M.obj=M.obj.filter(o=>!o.dead)}
-function mgTapMeteo(x,y){const M=MGS;let best=null,bd=1e9;M.obj.forEach(o=>{const d=Math.hypot(o.x-x,o.y-y);if(d<o.r+22&&d<bd){bd=d;best=o}});if(best){best.dead=1;M.score++;(M.fx=M.fx||[]).push({x:best.x,y:best.y,t:.5})}}
+function mgTapMeteo(x,y){const M=MGS;let best=null,bd=1e9;M.obj.forEach(o=>{const d=Math.hypot(o.x-x,(o.y-y)*.8);if(d<o.r*1.6+26&&d<bd){bd=d;best=o}});if(best){best.dead=1;M.score++;(M.fx=M.fx||[]).push({x:best.x,y:best.y,t:.5})}}
 const MSP={};['ship','rock0','rock1','rock2','spark','shield','met0','met1','met2','dome','boom','hit','gem0','gem1','gem2','gem3','gem4'].forEach(k=>{const i=new Image();i.src='art/mg/'+k+'.webp';MSP[k]=i});
 const spOk=k=>MSP[k]&&MSP[k].complete&&MSP[k].naturalWidth>0;
 function spDraw(cx,k,x,y,w,ay,rot){const i=MSP[k],h=w*i.naturalHeight/i.naturalWidth;cx.save();cx.translate(x,y);if(rot)cx.rotate(rot);cx.drawImage(i,-w/2,-h*(ay??.5),w,h);cx.restore()}
@@ -2075,13 +2075,30 @@ const GEMC=['#ff5fa2','#46e1ff','#ffd36e','#8fe08a','#b98cff'],GC=6,GR=7;
 function mgGemInit(){const M=MGS;M.cs=Math.floor(Math.min(M.W/GC,(M.H-20)/GR));M.ox=(M.W-M.cs*GC)/2;M.oy=(M.H-M.cs*GR)/2;M.gr=[];for(let r=0;r<GR;r++){M.gr[r]=[];for(let c=0;c<GC;c++){let v;do v=Math.floor(Math.random()*5);while((c>1&&M.gr[r][c-1]===v&&M.gr[r][c-2]===v)||(r>1&&M.gr[r-1][c]===v&&M.gr[r-2][c]===v));M.gr[r][c]=v}}M.sel=null;M.combo=0}
 function mgFind(){const M=MGS,k=new Set();for(let r=0;r<GR;r++)for(let c=0;c<GC;c++){const v=M.gr[r][c];if(v<0)continue;if(c<GC-2&&M.gr[r][c+1]===v&&M.gr[r][c+2]===v){let e=c;while(e<GC&&M.gr[r][e]===v){k.add(r*GC+e);e++}}if(r<GR-2&&M.gr[r+1][c]===v&&M.gr[r+2][c]===v){let e=r;while(e<GR&&M.gr[e][c]===v){k.add(e*GC+c);e++}}}return k}
 function mgResolve(){const M=MGS;let k=mgFind(),combo=0;while(k.size){combo++;M.score+=k.size*10*combo;k.forEach(i=>{M.gr[Math.floor(i/GC)][i%GC]=-1});for(let c=0;c<GC;c++){let w=GR-1;for(let r=GR-1;r>=0;r--)if(M.gr[r][c]>=0){M.gr[w][c]=M.gr[r][c];if(w!==r)M.gr[r][c]=-1;w--}for(let r=w;r>=0;r--)M.gr[r][c]=Math.floor(Math.random()*5)}k=mgFind()}if(combo)M.pop=.25;return combo}
-function mgTapGem(x,y){const M=MGS,c=Math.floor((x-M.ox)/M.cs),r=Math.floor((y-M.oy)/M.cs);if(c<0||c>=GC||r<0||r>=GR)return;
+function mgTapGem(x,y){const M=MGS;if(M.anim)return;const c=Math.floor((x-M.ox)/M.cs),r=Math.floor((y-M.oy)/M.cs);if(c<0||c>=GC||r<0||r>=GR)return;
  if(!M.sel){M.sel=[r,c];return}const [r0,c0]=M.sel;M.sel=null;if(Math.abs(r0-r)+Math.abs(c0-c)!==1){M.sel=[r,c];return}
- const sw=()=>{const t=M.gr[r0][c0];M.gr[r0][c0]=M.gr[r][c];M.gr[r][c]=t};sw();if(!mgResolve())sw()}
-function mgGems(dt){const M=MGS,{cx,cs,ox,oy}=M;M.pop=Math.max(0,(M.pop||0)-dt);
- for(let r=0;r<GR;r++)for(let c=0;c<GC;c++){const v=M.gr[r][c],x=ox+c*cs+cs/2,y=oy+r*cs+cs/2,sz=cs*.36*(1+M.pop*.4);cx.fillStyle='rgba(255,255,255,.04)';cx.fillRect(ox+c*cs+1,oy+r*cs+1,cs-2,cs-2);if(v<0)continue;
-  if(spOk('gem'+v)){spDraw(cx,'gem'+v,x,y,cs*.84*(1+M.pop*.25))}else{cx.save();cx.translate(x,y);cx.fillStyle=GEMC[v];cx.shadowColor=GEMC[v];cx.shadowBlur=10;cx.beginPath();cx.moveTo(0,-sz);cx.lineTo(sz,0);cx.lineTo(0,sz);cx.lineTo(-sz,0);cx.closePath();cx.fill();cx.fillStyle='rgba(255,255,255,.45)';cx.beginPath();cx.moveTo(0,-sz);cx.lineTo(sz*.45,-sz*.1);cx.lineTo(0,0);cx.lineTo(-sz*.45,-sz*.1);cx.closePath();cx.fill();cx.restore()}
-  if(M.sel&&M.sel[0]===r&&M.sel[1]===c){cx.strokeStyle='#fff';cx.lineWidth=2;cx.strokeRect(ox+c*cs+3,oy+r*cs+3,cs-6,cs-6)}}}
+ M.anim={k:'swap',a:[r0,c0],b:[r,c],t:0}}
+const gSwap=(a,b)=>{const M=MGS,t=M.gr[a[0]][a[1]];M.gr[a[0]][a[1]]=M.gr[b[0]][b[1]];M.gr[b[0]][b[1]]=t};
+function gPop(k){const M=MGS;M.anim={k:'pop',set:k,t:0};M.score+=k.size*10*M.combo;M.pop=.25;k.forEach(i=>{const r=Math.floor(i/GC),c=i%GC;(M.fx=M.fx||[]).push({x:M.ox+c*M.cs+M.cs/2,y:M.oy+r*M.cs+M.cs/2,t:.45})})}
+function gFall(){const M=MGS,f=Array.from({length:GR},()=>Array(GC).fill(0));for(let c=0;c<GC;c++){let w=GR-1;for(let r=GR-1;r>=0;r--)if(M.gr[r][c]>=0){if(w!==r){M.gr[w][c]=M.gr[r][c];M.gr[r][c]=-1;f[w][c]=w-r}w--}const n=w+1;for(let r=w;r>=0;r--){M.gr[r][c]=Math.floor(Math.random()*5);f[r][c]=n}}M.anim={k:'fall',f,t:0}}
+function gStep(dt){const M=MGS,A=M.anim;if(!A)return;A.t+=dt/(A.k==='swap'?.16:A.k==='pop'?.3:.26);if(A.t<1)return;
+ if(A.k==='swap'){gSwap(A.a,A.b);if(A.back){M.anim=null;return}const k=mgFind();if(k.size){M.combo=1;gPop(k)}else M.anim={k:'swap',a:A.b,b:A.a,t:0,back:1};return}
+ if(A.k==='pop'){A.set.forEach(i=>{M.gr[Math.floor(i/GC)][i%GC]=-1});gFall();return}
+ if(A.k==='fall'){const k=mgFind();if(k.size){M.combo++;gPop(k)}else M.anim=null}}
+const ease=t=>1-Math.pow(1-Math.min(1,t),3);
+function gDraw(v,x,y,sz,al){const M=MGS,cx=M.cx;if(al!==undefined){cx.save();cx.globalAlpha=Math.max(0,al)}if(spOk('gem'+v))spDraw(cx,'gem'+v,x,y,sz);else{const q=sz*.43;cx.save();cx.translate(x,y);cx.fillStyle=GEMC[v];cx.shadowColor=GEMC[v];cx.shadowBlur=10;cx.beginPath();cx.moveTo(0,-q);cx.lineTo(q,0);cx.lineTo(0,q);cx.lineTo(-q,0);cx.closePath();cx.fill();cx.restore()}if(al!==undefined)cx.restore()}
+function mgGems(dt){const M=MGS,{cx,cs,ox,oy}=M;M.pop=Math.max(0,(M.pop||0)-dt);gStep(dt);const A=M.anim,base=cs*.84,late=[];
+ for(let r=0;r<GR;r++)for(let c=0;c<GC;c++){cx.fillStyle='rgba(255,255,255,.04)';cx.fillRect(ox+c*cs+1,oy+r*cs+1,cs-2,cs-2)}
+ cx.save();cx.beginPath();cx.rect(ox,oy,cs*GC,cs*GR);cx.clip();
+ for(let r=0;r<GR;r++)for(let c=0;c<GC;c++){const v=M.gr[r][c];if(v<0)continue;let x=ox+c*cs+cs/2,y=oy+r*cs+cs/2;
+  if(A&&A.k==='swap'){const e=ease(A.t),isA=A.a[0]===r&&A.a[1]===c,isB=A.b[0]===r&&A.b[1]===c;if(isA||isB){const o=isA?A.b:A.a;late.push([v,x+(o[1]-c)*cs*e,y+(o[0]-r)*cs*e,base*(1+.12*Math.sin(e*Math.PI))]);continue}}
+  if(A&&A.k==='pop'&&A.set.has(r*GC+c)){const t=A.t;gDraw(v,x,y,base*(1+t*.6),1-t);cx.save();cx.globalAlpha=Math.max(0,.9-t);cx.fillStyle='#fff';cx.beginPath();cx.arc(x,y,cs*.18*(1+t*2),0,7);cx.fill();cx.restore();continue}
+  if(A&&A.k==='fall'&&A.f[r][c])y-=A.f[r][c]*cs*(1-ease(A.t));
+  gDraw(v,x,y,base);
+  if(M.sel&&M.sel[0]===r&&M.sel[1]===c){cx.strokeStyle='#fff';cx.lineWidth=2;cx.strokeRect(ox+c*cs+3,oy+r*cs+3,cs-6,cs-6)}}
+ late.forEach(g=>gDraw(...g));cx.restore();
+ (M.fx||[]).forEach(f=>{f.t-=dt;if(spOk('hit')){cx.save();cx.globalAlpha=Math.max(0,f.t*2);spDraw(cx,'hit',f.x,f.y,cs*(.6+(.45-f.t)*2.2));cx.restore()}});M.fx=(M.fx||[]).filter(f=>f.t>0);
+ if(M.combo>1&&A&&A.k==='pop'){cx.save();cx.globalAlpha=1-A.t;cx.fillStyle='#ffe27a';cx.font='bold 22px system-ui';cx.textAlign='center';cx.fillText('COMBO ×'+M.combo,M.W/2,oy-6);cx.restore()}}
 function mgEnd(quit){const M=MGS;if(!M||!M.run)return;M.run=0;const E=M.E,s=evState(E);let msg;evDq('mg');
  if(E.type!=='anniv'){s.mgb=s.mgb||{};const tk=Math.min(80,M.g==='astro'?M.score:M.g==='meteo'?M.score*2:Math.floor(M.score/25));s.tok+=tk;let ex='';if(M.g==='meteo'){const gold=M.score*Math.max(25,Math.round(18*Math.pow(1.35,S.unlocked)));S.gold+=gold;ex=` · +${fmt(gold)} or`}if(M.g==='cristaux'){const sh=Math.min(20,Math.floor(M.score/120));S.shards+=sh;if(sh)ex=` · +${sh} éclats`}
   s.mgb[M.g]=Math.max(s.mgb[M.g]||0,M.score);save();const e=$('#mgend');if(e){e.hidden=false;e.innerHTML=`<b>${quit?'Partie abandonnée':'Partie terminée'}</b><span>Score : ${M.score} · record : ${s.mgb[M.g]}</span><span>+${tk} jetons${ex}</span><button class="btn big" data-act="mgquit">Fermer</button>`}return}
