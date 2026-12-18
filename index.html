@@ -677,6 +677,15 @@ nav button span.nl{font-size:9.5px;letter-spacing:.04em;white-space:nowrap}nav .
 .bdgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}.bdgg.one{grid-template-columns:120px}.bdg{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:8px 4px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}.bdg b{font-size:12px}.bdg small{font-size:10px;opacity:.7}.bdgi{width:64px;height:64px;border-radius:50%;overflow:hidden;filter:grayscale(1) brightness(.5);border:2px solid rgba(255,255,255,.15)}.bdgi img{width:100%;height:100%;object-fit:cover}.bdg.ok .bdgi{filter:none;border-color:var(--pc);box-shadow:0 0 12px var(--pc)}.bdgr{position:absolute;left:0;right:0;top:77%;text-align:center;font-style:normal;font-size:7px;font-weight:800;letter-spacing:.12em;color:#fff;text-shadow:0 1px 2px #000}.bdgi{position:relative}.bdg.mt .bdgi{overflow:visible;border-radius:0;width:76px;height:76px;border:none;box-shadow:none;filter:drop-shadow(0 0 10px var(--pc))}.bdg.mt .bdgi img{object-fit:contain}.bdg.mt{border-color:var(--pc);background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 22%,transparent),rgba(0,0,0,.2))}.bdg.mt small{color:#ffd76a;opacity:1;font-weight:700}
 .bban{position:relative;margin:8px 0;min-height:64px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pc) 40%,#000),transparent)}.bban:has(img){background:none;min-height:0}.bban img{display:block;width:100%;height:auto}.bban span{position:absolute;inset:0;justify-content:center;display:flex;flex-direction:column;align-items:center;text-shadow:0 2px 6px #000,0 0 14px #000}.bban small{font-size:10px;letter-spacing:.14em;color:#ffe9a8}.bban b{font-family:var(--disp);font-size:20px;letter-spacing:.06em;color:#fff}
 .evof.rf small{color:#8fe6ff}
+
+/* minuteurs : un seul style pour tous les décomptes */
+[data-end]{display:inline-flex;align-items:center;gap:4px;padding:1px 7px 1px 5px;border-radius:4px;background:rgba(255,170,40,.16);border:1px solid rgba(255,182,72,.55);color:#ffd27a!important;font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.02em;white-space:nowrap;line-height:1.35;box-shadow:0 0 8px rgba(255,160,40,.18)}
+[data-end]::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(currentColor,currentColor) 50% 15%/1.5px 40% no-repeat;animation:tmrsp 2s steps(8) infinite}
+@keyframes tmrsp{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){[data-end]::before{animation:none}}
+.btn [data-end]{background:rgba(0,0,0,.35)}
+details.lockd{margin-top:10px;border-top:1px solid rgba(255,255,255,.08)}details.lockd>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:10px 2px;font-family:var(--disp);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut,#9fb2cc)}details.lockd>summary::-webkit-details-marker{display:none}details.lockd>summary i{font-style:normal;transition:transform .2s}details.lockd[open]>summary i{transform:rotate(90deg)}
+.pinov{position:fixed;inset:0;z-index:90;background:rgba(2,4,10,.82);display:flex;align-items:center;justify-content:center;padding:16px}.pinb{width:min(300px,100%);background:#0b1424;border:1px solid #46e1ff;box-shadow:0 0 30px rgba(70,225,255,.25);padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px}.pinb>b{font-family:var(--disp);letter-spacing:.1em;text-transform:uppercase;color:#bff3ff}.pind{display:flex;gap:12px}.pind i{width:14px;height:14px;border-radius:50%;border:2px solid #46e1ff}.pind i.on{background:#46e1ff}.pind.err i{border-color:#ff5c7a;animation:pinsh .3s}@keyframes pinsh{50%{transform:translateX(4px)}}.pinb small{color:#9fb2cc}.pink{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.pink button{min-height:52px;font-size:20px;font-weight:700;background:rgba(70,225,255,.08);border:1px solid rgba(70,225,255,.35);color:#e8f7ff;cursor:pointer}.pink button:active{background:rgba(70,225,255,.3)}
+@media (orientation:landscape) and (max-height:500px){body::after{content:"Tourne ton téléphone : Cosmos Colonies se joue en mode portrait.";position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#04060d;color:#bff3ff;font:700 16px/1.5 system-ui,sans-serif;letter-spacing:.04em}}
 .v3soon{margin-top:14px;padding:12px;background:rgba(16,28,52,.7);border:1px solid rgba(255,211,106,.3)}.v3soon h3{margin:0 0 8px;font-family:var(--disp);font-size:11px;letter-spacing:.16em;color:#ffd36a}.v3soon .sn{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(120,170,230,.15)}.v3soon .sn:first-of-type{border-top:0}.v3soon img{width:38px;height:52px;object-fit:contain;flex:none}.v3soon span{flex:1;min-width:0;display:flex;flex-direction:column}.v3soon b{font-family:var(--disp);font-size:13px;color:#eaf3ff}.v3soon small{color:#9fb3cc;font-size:11px}.v3soon em{font-style:normal;font-family:var(--disp);font-weight:700;color:#ffd36a;font-size:12.5px;white-space:nowrap}
 #news{position:fixed;inset:0;z-index:300;background:rgba(3,6,14,.78);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-left,0px))}#news .nwb{max-width:420px;width:100%;max-height:85vh;overflow:auto;padding:20px;background:linear-gradient(160deg,#101d38,#0a1226);border:1px solid rgba(70,225,255,.4);box-shadow:0 0 40px rgba(70,225,255,.18)}#news small{font-family:var(--disp);letter-spacing:.18em;color:#46e1ff;font-size:10.5px}#news h2{margin:4px 0 12px;font-family:var(--disp);color:#fff;font-size:22px}#news ul{margin:0 0 16px;padding-left:18px;display:flex;flex-direction:column;gap:9px;color:#cfe0f5;font-size:13px;line-height:1.45}#news b{color:#fff}#news .btn{width:100%}
 .v3chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
@@ -1565,7 +1574,7 @@ function fmt(n){n=Math.floor(n);if(n<1e4)return n.toLocaleString('fr-FR');if(n<1
 function fh(ms){const s=Math.max(0,Math.ceil(ms/1e3)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return h?`${h} h ${String(m).padStart(2,'0')}`:m?`${m} min ${String(r).padStart(2,'0')}`:`${s} s`}
 
 /* ---------- interface ---------- */
-let shipSel='terre',labB='tech',labSel=null,crewW='',crewWO=false,crewF='all',crewT='',packTab='packs',partSel=null;
+let shipSel='terre',labB='tech',labSel=null,crewW='',crewWO=false,crewF='all',crewT='',crewOwn=false,packTab='packs',partSel=null;
 let view='col',sel='terre',plot=0,lockSel=null,picker=null,resetArm=false,toastT=0,hl=null,demo=-1,mv=null;
 
 /* personnages d’événements pas encore lancés : visibles seulement dans la page de développement */
@@ -1677,7 +1686,7 @@ function plotPanel(b){
    rows[lock?1:0].push(`<div class="row${lock?' locked':''}${hl===t?' hl':''}">${batHtml(b.id,t,'bimg')}<div class="rmain"><b>${bName(b,t)}</b><span class="mut">${bEffect(t,1)} · ${n} / ${d.max}</span></div><div class="rside">`+
     (n>=d.max?`<span class="mut">Maximum atteint</span>`:r.length?`<div class="req"><span class="mut">Il faut d’abord :</span>${r.map(q=>lnk(q.t,q.s)).join('')}</div>`
      :`<div class="needs">${costHTML(c)}${timeHTML(bTime(id,t,0))}</div><button class="btn" data-act="build:${t}" data-cost='${JSON.stringify(c)}'${full?' data-block':''}>Construire</button>`)+`</div></div>`)}
-  h+=rows[0].join('')+(rows[1].length?`<h3>À débloquer</h3>`+rows[1].join(''):'');
+  h+=rows[0].join('')+(rows[1].length?`<details class="lockd"><summary>À débloquer · ${rows[1].length} bâtiment${rows[1].length>1?'s':''}<i aria-hidden="true">›</i></summary>${rows[1].join('')}</details>`:'');
   return h+'</div>'}
  const cap=p.t==='qg'?MAXL:Math.min(MAXL,qgL(id));
  let h=`<div class="panel bsh"><div class="ph"><b class="bt">${batHtml(b.id,p.t,'bimg')}${bName(b,p.t)}${M3D[b.id+'-'+p.t]?`<button class="b3d" data-act="b3d:${b.id}-${p.t}" aria-label="Voir en 3D">3D</button>`:''}</b><span class="lvb">${p.l?`Niveau ${p.l} / ${MAXL}`:'En construction'}</span></div>`;
@@ -1709,8 +1718,7 @@ function vCol0(){
  <div class="scene"><canvas id="surf" aria-label="Colonie de ${b.name} : touche une parcelle pour construire"></canvas><i class="v3aur" aria-hidden="true"></i><button class="c3t" data-act="col3d" aria-label="Basculer la vue 2D ou 3D">${c3on()?'Vue 2D':'Vue 3D'}</button><div class="scap"><h2>${b.name}</h2><div class="kind">${b.kind}</div></div>
  <div class="v3g"><span class="cy">OUVRIERS <b>${busy}/${BUILDERS}</b></span><span class="rd">PUISSANCE <b>${fmt(power())}</b></span><span class="gr">PARCELLES <b>${used}/${NPLOT}</b></span>${mastered(sel)?'<span class="mx">♛ MONDE MAÎTRISÉ · TOUT AU MAX</span>':''}</div>
  <button class="v3col" data-act="collect" aria-label="Récolter la production de ${b.name}"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></span><small>RÉCOLTER</small></button></div>`;
- h+=plotPanel(b);
- h+=sitePanel(b);
+ {const pp=plot!=null?col[plot]:null;if(plot==null||!pp){h+=sitePanel(b)+plotPanel(b)}else{h+=plotPanel(b)+sitePanel(b)}}
  h+=`<div class="panel store mini"><div><b>Production en attente</b><div class="bar"><i data-pbar="${b.id}"></i></div><span class="mut" data-ptxt="${b.id}"></span></div><button class="btn" data-act="collect" data-pbtn="${b.id}">Récolter</button></div>`;
  h+=opsPanel(b);
  return h+crewSlots(b.id,'planet')}
@@ -1781,11 +1789,12 @@ function vCrew(){
  <div class="v3team"><span class="v3vt">AFFECTÉS</span>${asg.length?asg.map(c=>`<button class="v3tm" style="--rc:var(--${c.rar})" data-act="char:${c.id}" aria-label="${c.n}, ${whereOf(c.id)}"><span>${c.art?`<img src="${cArt(c)}" alt="">`:'<b>?</b>'}</span></button>`).join(''):'<span class="v3te">Affecte des personnages depuis une colonie ou le vaisseau : ils apparaîtront ici.</span>'}</div>
  ${collPanel()}${badgePanel()}
  <div class="v3chips" role="group" aria-label="Filtrer par rareté">${FL.map(([k,n,col])=>`<button aria-pressed="${k===crewF}" data-act="crewf:${k}" style="--cc:${col}"><i></i>${n}</button>`).join('')}</div>
+ <div class="v3chips"><button aria-pressed="${crewOwn}" data-act="crewown" style="--cc:#8dffb8"><i></i>Possédés uniquement</button></div>
  <div class="v3chips v3tal" role="group" aria-label="Trier par talent"><span class="v3tl">TALENT</span>${TALCAT.map(([k,n])=>`<button aria-pressed="${crewT===k}" data-act="crewt:${k}" style="--cc:#ffd36a"><i></i>${n}</button>`).join('')}</div>
  <div class="v3fav"><button class="v3favb${crewWO?' on':''}" data-act="crewwo" aria-expanded="${crewWO}"><span><small>MONDE DE PRÉDILECTION</small><b>${crewW?BY[crewW].name:'Tous les mondes'}</b></span>${crewW?`<i class="v3pdot" style="--pc:${BY[crewW].col}"></i>`:''}<em>${crewWO?'▲':'▼'}</em></button>
  ${crewWO?`<div class="v3wg" role="group" aria-label="Filtrer par monde de prédilection"><button aria-pressed="${!crewW}" data-act="crewworld:" style="--pc:#46e1ff"><i class="v3pdot"></i><b>Tous</b><small>${VIS.filter(c=>S.crew[c.id]).length}/${VIS.length}</small></button>${BODIES.map((b,i)=>`<button aria-pressed="${crewW===b.id}" data-act="crewworld:${b.id}" style="--pc:${b.col}" class="${i<S.unlocked?'':'lk'}"><i class="v3pdot"></i><b>${b.name}</b><small>${VIS.filter(c=>favOf(c)===b.id&&S.crew[c.id]).length}/${VIS.filter(c=>favOf(c)===b.id).length}</small></button>`).join('')}</div>`:''}</div>
  ${crewW?(()=>{const L=VIS.filter(c=>favOf(c)===crewW),o=L.filter(c=>S.crew[c.id]);return `<p class="mut">★ Personnages dont le monde de prédilection est <b>${BY[crewW].name}</b> : leur bonus est ×1,5 quand ils sont affectés sur ce monde. Tu en possèdes ${o.length} sur ${L.length}${o.length>=3?' : de quoi remplir les 3 postes d’équipage.':'.'}</p>`})():''}
- <div class="grid">${VIS.filter(F[crewF]||F.all).filter(c=>!crewW||favOf(c)===crewW).filter(c=>!crewT||talV(c,crewT)>0).sort((a,b)=>crewT?(S.crew[b.id]?1:0)-(S.crew[a.id]?1:0)||talV(b,crewT)-talV(a,crewT):crewW?(S.crew[b.id]?1:0)-(S.crew[a.id]?1:0)||RORD.indexOf(b.rar)-RORD.indexOf(a.rar):0).map(c=>card(c,!!S.crew[c.id])).join('')||'<p class="mut">Aucun personnage ne correspond à ces filtres.</p>'}</div>`}
+ <div class="grid">${VIS.filter(F[crewF]||F.all).filter(c=>!crewW||favOf(c)===crewW).filter(c=>!crewT||talV(c,crewT)>0).filter(c=>!crewOwn||S.crew[c.id]).sort((a,b)=>crewT?(S.crew[b.id]?1:0)-(S.crew[a.id]?1:0)||talV(b,crewT)-talV(a,crewT):(S.crew[b.id]?1:0)-(S.crew[a.id]?1:0)||RORD.indexOf(b.rar)-RORD.indexOf(a.rar)).map(c=>card(c,!!S.crew[c.id])).join('')||'<p class="mut">Aucun personnage ne correspond à ces filtres.</p>'}</div>`}
 function vPacks(){
  const od=k=>`<div class="odds">${RORD.split('').map((r,i)=>ODDS[k][i]?`<span style="color:var(--${r})">${RAR[r]} ${String(ODDS[k][i]).replace('.',',')} %</span>`:'').join('')}</div>`,
   P=PACKX.celeste,N=PACKX.nova,X=PACKX.nyx;
@@ -1804,10 +1813,10 @@ function vPacks(){
  return h}
 function vOpts(){
  let h=head('Stocks','Ressources et armée')+`<div class="panel"><div class="ph"><b>Commandant ${S.pseudo||'—'}</b><button class="btn ghost" data-act="psdedit">Changer de pseudo</button></div><p class="mut">Ta partie est enregistrée dans ce téléphone. Exporte-la de temps en temps pour pouvoir la retrouver ailleurs.</p><div class="svrow"><button class="btn" data-act="svexp">Exporter ma partie</button><button class="btn ghost" data-act="svin">Importer une partie</button><button class="btn ghost" data-act="tutreplay">Revoir le tutoriel</button></div></div>`+`<div class="panel"><div class="ph"><b class="bt"><img class="bimg" src="${RI('or-pile')}" alt="">Or</b><span class="lvb">${fmt(S.gold)}</span></div><p class="mut">Produit par les comptoirs commerciaux. Sert aux packs élite, aux pièces du vaisseau et à terminer un chantier tout de suite.</p></div>`+`<div class="panel"><div class="ph"><b>Armée</b><span class="lvb">Puissance ${fmt(power())}</span></div><p class="mut">${armyTxt()}</p><h4 class="th4">Troupes de base</h4><div class="tgrid">${troopCard('soldat')}${troopCard('drone')}</div></div>`;
- BODIES.forEach((b,i)=>{h+=`<h3>${b.name}</h3>`;
-  if(i>=S.unlocked){h+=`<p class="mut">Monde non atteint.</p>`;return}
+ BODIES.forEach((b,i)=>{if(i>=S.unlocked)return;h+=`<h3>${b.name}</h3>`;
   h+=`<div class="resline">${b.res.map(id=>`<div class="rchip"><b><img class="ric" src="${RI(id)}" alt="">${RES[id].n}</b><span class="stock" data-res="${id}"></span><span class="mut" data-rate="${id}"></span></div>`).join('')}</div><div class="tgrid">${troopCard('u_'+b.id,b.id)}</div>`});
- return h+`<h3>Outils du prototype</h3><p class="mut">Pour tester sans attendre. La partie est enregistrée dans ce navigateur uniquement.</p><div class="tools"><button class="btn" data-act="goto:dev">Page de développement</button><button class="btn ghost" data-act="goto:lab">Recherche</button><button class="btn ghost" data-act="ff">Avancer de 8 heures</button><button class="btn ghost" data-act="all">Débloquer toutes les cartes</button><button class="btn ghost" data-act="max10">Mes cartes au niveau 10</button><button class="btn ghost" data-act="shards">+100 éclats</button><button class="btn ghost" data-act="reset">${resetArm?'Confirmer : tout effacer':'Réinitialiser la partie'}</button></div>`}
+ if(S.unlocked<BODIES.length)h+=`<p class="mut">${BODIES.length-S.unlocked} mondes pas encore atteints : leurs ressources et troupes apparaîtront ici.</p>`;
+ return h+`<h3>Outils</h3><div class="tools"><button class="btn ghost" data-act="goto:lab">Recherche</button><button class="btn ghost" data-act="reset">${resetArm?'Confirmer : tout effacer':'Réinitialiser la partie'}</button><button class="btn ghost" data-act="goto:dev">${devOk()?'Page de développement':'🔒 Développeur'}</button></div>`+(devOk()?`<div class="tools"><button class="btn ghost" data-act="ff">Avancer de 8 heures</button><button class="btn ghost" data-act="all">Débloquer toutes les cartes</button><button class="btn ghost" data-act="max10">Mes cartes au niveau 10</button><button class="btn ghost" data-act="shards">+100 éclats</button></div>`:'')}
 /* ===== Page de développement (hors jeu) ===== */
 const DEVPK={cos:'cos',neo:'neo'},DEVSETS=()=>EVTS.concat([['cos','Panthéon cosmique (pack de mars)'],['neo','Pack Horizon']]),devIn=(c,id)=>id==='cos'||id==='neo'?c.set===id:c.ev===id;
 const EVTS=[['anniv','Anniversaire (1 an de Cosmos Colonies)'],['aerides','Aérides (Peuple du ciel)'],['voiles','Ordre des Voiles (Assassins)'],['malvorn','Malvorn (Démons de Morgath)'],['chronides','Chronides (Êtres du temps)'],['solarques','Solarques (Dynastie solaire)'],['nyx','Nyxara'],['solstice','Vharn (Solstice glacé)'],['eclipse','Éclipse noire'],['abysses','Thalassyns (Abysses)'],['forge','Forge stellaire'],['jardin','Jardin cosmique (Sylvanes)'],['machines','Axiomes (Âge des machines)'],['dragon','Drakhar (dragons)'],['prisme','Vaël (Nébuleuse prisme)'],['keth','Guerre des Keth']];
@@ -2410,9 +2419,13 @@ function vDev(){if(shipSel!==devShip)shipSel=devShip;const b=BY[devShip],evc=ALL
  ${gen.length?`<div class="devcards">${srt(gen).map(c=>`<div class="devc" data-act="devimg:${c.id}">${card(c,true,true)}<small>${RAR[c.rar]}</small></div>`).join('')}</div>`:'<p class="mut">Aucune illustration générée pour l’instant.</p>'}
  ${todo.length?`<h3 class="devtodo">Encore à générer · ${todo.length}</h3><ul class="devtl">${srt(todo).map(c=>`<li><b style="color:var(--${c.rar})">${RAR[c.rar]}</b> ${c.n}</li>`).join('')}</ul>`:'<p class="mut">Toutes les cartes de cet événement sont générées.</p>'}`})()}</div>`;
  return h}
+const devOk=()=>{try{return localStorage.getItem('cc-dev')==='6996'}catch(e){return false}};
+let pinV='';function pinShow(){let o=$('#pin');if(!o){o=document.createElement('div');o.id='pin';o.className='pinov';document.body.appendChild(o)}pinV='';pinDraw()}
+function pinDraw(err){const o=$('#pin');if(!o)return;o.innerHTML=`<div class="pinb" role="dialog" aria-modal="true" aria-label="Code développeur"><b>Accès développeur</b><span class="pind${err?' err':''}">${[0,1,2,3].map(i=>`<i class="${i<pinV.length?'on':''}"></i>`).join('')}</span><small>${err?'Code incorrect':'Entre le code à 4 chiffres'}</small><div class="pink">${[1,2,3,4,5,6,7,8,9,'x',0,'<'].map(k=>`<button data-pin="${k}" aria-label="${k==='<'?'Effacer':k==='x'?'Annuler':k}">${k==='<'?'⌫':k==='x'?'✕':k}</button>`).join('')}</div></div>`}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-pin]');if(!k)return;e.stopPropagation();const v=k.dataset.pin;if(v==='x'){$('#pin')?.remove();return}if(v==='<'){pinV=pinV.slice(0,-1);pinDraw();return}if(pinV.length<4)pinV+=v;if(pinV.length<4){pinDraw();return}if(pinV==='6996'){try{localStorage.setItem('cc-dev','6996')}catch(e){}$('#pin')?.remove();view='dev';render();$('#page').scrollTop=0}else{pinV='';pinDraw(1)}},true);
 const VIEWS={evt:vEvt,dev:vDev,col:vCol,ship:vShip,crew:vCrew,packs:vPacks,opts:vOpts,lab:vLab};
 function evIcon(){const E=evActive(),ok=E&&['jardin','anniv','voiles','aerides','malvorn','chronides','solarques','nyx','solstice','abysses','machines','dragon','prisme'].includes(E.ev),u=ok?`art/evt/ico/${E.ev}.webp`:'icon2-192.png';const i=$('#evico');if(i){i.hidden=!ok;if(ok&&i.getAttribute('src')!==u)i.src=u}let l=document.querySelector('link[rel="icon"]');if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l)}if(l.getAttribute('href')!==u)l.href=u}
-function render(){collCheck();shopInit();try{evIcon()}catch(e){}
+function render(){if(view==='dev'&&!devOk())view='opts';collCheck();shopInit();try{evIcon()}catch(e){}
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));{const nb=document.getElementById('navEvt');if(nb)nb.classList.toggle('live',!!evActive())}
  const pg=$('#page'),sys=view==='sys';
  if(shipCv&&shipCv.parentNode)shipCv.remove();
@@ -2530,7 +2543,7 @@ document.addEventListener('click',e=>{
   (z3?C3.scr:PLOTS).forEach((p,i)=>{const d=Math.pow(px-p[0],2)+Math.pow((py-p[1]+(z3?0:.06))*r.height/r.width,2);if(d<bd){bd=d;best=i}});
   if(best>=0){if(mv!==null){mvTo(best);return}plot=best;picker=null;hl=null;demo=-1;render()}return}
  const el=e.target.closest('[data-act]');if(!el)return;
- const[a,x,y]=el.dataset.act.split(':');CBC=null;tick();setTimeout(()=>{try{tutTick()}catch(e){}},0);
+ const[a,x,y]=el.dataset.act.split(':');CBC=null;if(!devOk()&&(['ff','all','max10','shards'].includes(a)||/^dev/.test(a)))return;tick();setTimeout(()=>{try{tutTick()}catch(e){}},0);
  const col=colOf(sel),p=col[plot],T=now();
  if(a==='close')lockSel=null;
  else if(a==='mvstart'){if(p&&p.t!=='qg'){mv=plot;demo=-1;render();$('#page').scrollTop=0}return}
@@ -2554,6 +2567,7 @@ document.addEventListener('click',e=>{
  else if(a==='czoom'){const c=CH[x]||ALLC().find(y=>y.id===x);if(c){const box=el.closest('#pkv,.evpk,.panel,section,.page')||document,ids=[...new Set([...box.querySelectorAll('[data-act^="czoom:"]')].map(e=>e.dataset.act.slice(6)))],L=ids.map(i=>CH[i]||ALLC().find(y=>y.id===i)).filter(Boolean);cardZoom(c,L.length?L:null)}return}
  else if(a==='crewt'){crewT=crewT===x?'':x;render();return}
  else if(a==='crewwo'){crewWO=!crewWO;render();return}
+ if(a==='crewown'){crewOwn=!crewOwn;render();return}
  else if(a==='crewworld'){crewW=x||'';crewWO=false;render();return}
  else if(a==='ptab'){packTab=x;render();return}
  else if(a==='psel'){partSel=x;render();return}
@@ -2584,7 +2598,7 @@ document.addEventListener('click',e=>{
  else if(a==='assign'&&picker){for(const w in S.slots)S.slots[w]=S.slots[w].map(v=>v===x?null:v);slotsOf(picker.w)[picker.i]=x;picker=null}
  else if(a==='unassign'&&picker){slotsOf(picker.w)[picker.i]=null;picker=null}
  else if(a==='pack'){openPack(x);return}
- else if(a==='goto'){view=x;lockSel=null;$('#page').scrollTop=0}
+ else if(a==='goto'){if(x==='dev'&&!devOk()){pinShow();return}view=x;lockSel=null;$('#page').scrollTop=0}
  else if(a==='max10'){CHARS.forEach(c=>{if(S.crew[c.id])S.crew[c.id]=Math.max(S.crew[c.id],LVN[9])});toast('Tes cartes sont au niveau 10')}
  else if(a==='shards'){S.shards+=100;toast('+100 éclats stellaires')}
  else if(a==='all'){CHARS.forEach(c=>{if(!S.crew[c.id])S.crew[c.id]=1});toast('Toutes les cartes sont débloquées')}
