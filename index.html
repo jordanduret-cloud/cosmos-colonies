@@ -1316,7 +1316,7 @@ const CH={};CHARS.forEach(c=>CH[c.id]=c);
 const RAR={c:'Commun',r:'Rare',e:'Épique',l:'Légendaire',u:'Légendaire ultra',x:'Céleste'},RORD='crelux';
 const EFFECT={prod:v=>`+${v} % de production sur la planète où il est affecté`,cost:v=>`−${v} % sur les coûts de la planète où il est affecté`,stock:v=>`+${v} h de stockage sur la planète où il est affecté`,build:v=>`−${v} % de temps de construction sur la planète où il est affecté`,gold:v=>`+${v} % d’or sur la planète où il est affecté`,ship:v=>`−${v} % sur les pièces du vaisseau`,army:v=>`+${v} % de puissance de l’armée`};
 const ODDS={cos:[34,30,20,11,4,1],'ev:anniv':[0,0,0,84,13,3],std:[69.4,23,6,1.2,.3,.1],neo:[69.4,23,6,1.2,.3,.1],elite:[33,44,17,4.5,1.2,.3],nova:[0,0,70,24,5,1],celeste:[0,0,0,78,20,2],nyx:[40,32,20,6.5,0,1.5]};
-const PACKX={cos:{n:'Pack Panthéon cosmique',cost:90,cards:5,d:'Les êtres célestes du Panthéon cosmique.'},nova:{n:'Pack Nova',cost:40,d:'Que des épiques ou mieux. Vraies chances de légendaires.'},nyx:{n:'Pack Nyxara',cost:80,cards:4,d:'Événement : uniquement des personnages de Nyxara. Seul pack où trouver ses légendaires et sa Céleste.'},celeste:{n:'Pack Céleste',cost:120,cards:5,d:'Que des légendaires ou mieux : seul pack avec 2 % de Céleste par carte.'}},PKN={cos:'Pack Panthéon cosmique',nyx:'Pack Nyxara',std:'Pack standard',neo:'Pack Horizon',elite:'Pack élite',nova:'Pack Nova',celeste:'Pack Céleste'};
+const PACKX={cos:{n:'Pack Panthéon cosmique',cost:160,cards:5,d:'Les êtres célestes du Panthéon cosmique.'},nova:{n:'Pack Nova',cost:75,d:'Que des épiques ou mieux. Vraies chances de légendaires.'},nyx:{n:'Pack Nyxara',cost:80,cards:4,d:'Événement : uniquement des personnages de Nyxara. Seul pack où trouver ses légendaires et sa Céleste.'},celeste:{n:'Pack Céleste',cost:250,cards:5,d:'Que des légendaires ou mieux : seul pack avec 2 % de Céleste par carte.'}},PKN={cos:'Pack Panthéon cosmique',nyx:'Pack Nyxara',std:'Pack standard',neo:'Pack Horizon',elite:'Pack élite',nova:'Pack Nova',celeste:'Pack Céleste'};
 const LVN=[1,2,3,5,7,10,14,19,25,32];
 const LOC={};BODIES.forEach((b,i)=>b.res.forEach((r,j)=>LOC[r]=[i,j]));
 /* un vaisseau par colonie : pour atteindre le monde i, le vaisseau de la colonie j doit être au niveau i − j */
@@ -1433,7 +1433,7 @@ const cmdBusy=()=>new Set(S.ops.map(o=>o.cmd).filter(Boolean));
 const cmdM=id=>{const ch=id&&CHARS.find(c=>c.id===id);if(!ch)return[1,1];const r=RORD.indexOf(ch.rar),l=lvlOf(id);return[1+r*.1+l*.02,Math.max(.4,1-r*.07-l*.015)]};
 let opCmd={};
 function oGen(w){const t=Math.floor(Math.random()*OPT.length),[h,f]=ODUR[Math.floor(Math.random()*ODUR.length)],i=bIdx(w);
- const o={t,h,pw:Math.ceil(oBase(w)*f*(.9+Math.random()*.2)),gold:Math.round(40*Math.pow(1.45,i)*h*(.9+Math.random()*.3)),res:Math.round(h*Math.max(...BY[w].res.map(r=>rate(r)),60*Math.pow(1.4,i))*.7),sh:Math.round(h*1.5)+(Math.random()<.25?2:0),pk:h>=4&&Math.random()<.2};if(Math.random()<.3){o.jb=MJOB[t][Math.floor(Math.random()*2)];o.gold*=2;o.res*=2;o.sh*=2}return o}
+ const o={t,h,pw:Math.ceil(oBase(w)*f*(.9+Math.random()*.2)),gold:Math.round(40*Math.pow(1.45,i)*h*(.9+Math.random()*.3)),res:Math.round(h*Math.max(...BY[w].res.map(r=>rate(r)),60*Math.pow(1.4,i))*.7),sh:Math.round(h*.7)+(Math.random()<.2?1:0),pk:h>=4&&Math.random()<.2};if(Math.random()<.3){o.jb=MJOB[t][Math.floor(Math.random()*2)];o.gold*=2;o.res*=2;o.sh*=2}return o}
 function oSlots(w){const e=S.exp[w]||(S.exp[w]={g:0,m:[]}),t=now();if(t-e.g>ORENEW){e.g=t;e.m=e.m.map((m,k)=>m&&m.run?m:oGen(w))}while(e.m.length<3)e.m.push(oGen(w));e.m=e.m.map(m=>m||oGen(w));return e.m}
 /* affinités : chaque type de mission favorise certaines troupes */
 const OAFF=[{drone:1.5,soldat:.8,spec:1,home:1},{soldat:1.4,drone:1,spec:1.1,home:1.1},{soldat:.8,drone:1,spec:1.2,home:1.6},{soldat:1.2,drone:1.2,spec:1,home:1},{soldat:1.1,drone:.8,spec:1.3,home:1.3},{drone:1.4,soldat:1,spec:1,home:1}];
@@ -1483,8 +1483,8 @@ function opResolve(o){const keep=(u,n)=>{S.army[u]=(S.army[u]||0)+n};let lost=0,
  else{const B=gBoss(o.w);const[gm,lm]=cmdM(o.cmd),wk=gWeak(o.w);
   const dmg=Math.round(Object.keys(o.send).reduce((a,u)=>a+o.send[u]*upw(u)*(u===wk?2.5:1),0)*gm*T.dmg*(B.hp>=gHP(o.w)?T.first:1)*(1+CB('gdmg')/100)*(o.ct?2:1));B.hp=Math.max(0,B.hp-dmg);
   const ls=gLoss(o.w,o.send,lm)*LX;for(const u in o.send){const l=Math.round(o.send[u]*ls);lost+=l;keep(u,o.send[u]-l)}
-  const shp=Math.max(1,Math.round(dmg/gHP(o.w)*30*SX));S.shards=(S.shards||0)+shp;
-  if(B.hp<=0&&!B.dead){B.dead=true;const i=bIdx(o.w),g=Math.round(4000*Math.pow(1.7,i)),rr=Math.round(12*Math.max(...BY[o.w].res.map(r=>rate(r)),60*Math.pow(1.4,i)));S.shards=(S.shards||0)+250;S.gold+=g;BY[o.w].res.forEach(x=>S.res[x]=(S.res[x]||0)+rr);S.packT=Math.max(S.packT-PKMAX*pkI(),now()-PKMAX*pkI());msg=`♛ ${GARD[o.w][0]} est vaincu ! +250 éclats, +${fmt(g)} or, +${fmt(rr)} de chaque ressource, packs gratuits rechargés et trophée : +15 % de production sur ${BY[o.w].name}`}
+  const shp=Math.max(1,Math.round(dmg/gHP(o.w)*15*SX));S.shards=(S.shards||0)+shp;
+  if(B.hp<=0&&!B.dead){B.dead=true;const i=bIdx(o.w),g=Math.round(4000*Math.pow(1.7,i)),rr=Math.round(12*Math.max(...BY[o.w].res.map(r=>rate(r)),60*Math.pow(1.4,i)));S.shards=(S.shards||0)+120;S.gold+=g;BY[o.w].res.forEach(x=>S.res[x]=(S.res[x]||0)+rr);S.packT=Math.max(S.packT-PKMAX*pkI(),now()-PKMAX*pkI());msg=`♛ ${GARD[o.w][0]} est vaincu ! +120 éclats, +${fmt(g)} or, +${fmt(rr)} de chaque ressource, packs gratuits rechargés et trophée : +15 % de production sur ${BY[o.w].name}`}
   else msg=`Assaut sur ${GARD[o.w][0]} : ${fmt(dmg)} dégâts (+${shp} éclats), il lui reste ${fmt(B.hp)} / ${fmt(gHP(o.w))}${lost?` · ${fmt(lost)} pertes`:''}`}
  (S.olog=S.olog||[]).unshift(msg);S.olog.length=Math.min(S.olog.length,4);return msg}
 const uSrc=u=>{const h=UNITS[u].home;return h&&TRP.has(h)?`src="art/troupes/${h}.webp"`:`src="art/misc/${h?'soldat':u}.webp"${h?` style="filter:hue-rotate(${UNITS[u].hue}deg) saturate(1.5) brightness(1.1)"`:''}`};
@@ -1505,7 +1505,7 @@ function opsPanel(b){if(S.unlocked<3)return `<div class="panel ops lockp"><b>�
  if(S.unlocked<4)h+=`<p class="lockp mut">🔒 Gardiens : se débloquent au 4ᵉ monde atteint.</p>`;else{
  const B=gBoss(w),hp=B.hp,dead=B.dead,run=S.ops.find(o=>o.k==='boss'&&o.w===w),wk=gWeak(w);
  h+=`<div class="gard${dead?' dead':''}" style="--gc:${b.col}">${GIMG.has(w)?`<button class="gimg" data-act="gfull:${w}" aria-label="Voir ${GARD[w][0]} en grand"><img src="art/gardiens/${w}.webp" alt="" loading="lazy"></button>`:`<div class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3 6 6 1-4.5 4.3 1 6.2L12 16.8 6.5 19.5l1-6.2L3 9l6-1z"/></svg></div>`}<div class="gt"><small>GARDIEN DE ${b.name.toUpperCase()}</small><b>${GARD[w][0]}</b><span>${GARD[w][1]}</span>
- ${dead?`<em>Vaincu · trophée : +15 % de production ici</em>`:`</div><div class="gfoot"><div class="hp"><i style="width:${Math.max(1,hp/gHP(w)*100)}%"></i></div><span class="mut">${fmt(hp)} / ${fmt(gHP(w))} PV · point faible : ${UNITS[wk].n.toLowerCase()} (dégâts ×2,5) · à chaque assaut : éclats selon les dégâts · victoire : 250 éclats, beaucoup d’or et de ressources, packs gratuits rechargés, trophée +15 % de production</span>
+ ${dead?`<em>Vaincu · trophée : +15 % de production ici</em>`:`</div><div class="gfoot"><div class="hp"><i style="width:${Math.max(1,hp/gHP(w)*100)}%"></i></div><span class="mut">${fmt(hp)} / ${fmt(gHP(w))} PV · point faible : ${UNITS[wk].n.toLowerCase()} (dégâts ×2,5) · à chaque assaut : éclats selon les dégâts · victoire : 120 éclats, beaucoup d’or et de ressources, packs gratuits rechargés, trophée +15 % de production</span>
  ${S.ctr>0&&!run?`<span class="ctok">Contrat de mercenaires prêt : prochain assaut ×2 (${S.ctr})</span>`:''}${run?`<button class="btn" disabled>Assaut en cours · <span data-end="${run.end}"></span></button>`:`<button class="btn" data-act="gprep:${w}" ${av<=0?'disabled':''}>Préparer un assaut</button><span class="mut">Plusieurs assauts nécessaires · durée 1 h · moins de pertes en envoyant son point faible</span>`}`}</div></div>`;
  }
  // expéditions
@@ -1533,9 +1533,9 @@ function tick(){const t=now();healCol();let from=Math.min(S.last,t);const ev=[];
  for(let i=0;i<S.unlocked;i++)for(const p of colOf(BODIES[i].id))if(p&&p.end&&p.end<=t)ev.push([p.end,()=>{p.l++;delete p.end;delete p.dur;if(p.t==='qg')S.shards+=p.l}]);
  for(const k in S.train){const j=S.train[k];if(j.end<=t)ev.push([j.end,()=>{S.army[j.u]=(S.army[j.u]||0)+j.n;delete S.train[k]}])}
  (S.ops||[]).forEach(o=>{if(o.end<=t)ev.push([o.end,()=>{S.ops=S.ops.filter(x=>x!==o);const r=opResolve(o),tk=evTokAdd(o.k==='boss'?40:15);evDq('exp');toast(r+(tk?` · +${tk} jetons de l’événement`:''))}])});
- for(const id in S.ships){const sh=S.ships[id],j=sh.job;if(j&&j.end<=t)ev.push([j.end,()=>{sh.parts[j.p]=(sh.parts[j.p]||0)+1;sh.job=null;S.shards+=3*sh.parts[j.p]}])}
+ for(const id in S.ships){const sh=S.ships[id],j=sh.job;if(j&&j.end<=t)ev.push([j.end,()=>{sh.parts[j.p]=(sh.parts[j.p]||0)+1;sh.job=null;S.shards+=2*sh.parts[j.p]}])}
  if(S.voy&&S.voy.end<=t){const v=S.voy;ev.push([v.end,()=>{S.voy=null;arrive(v.i)}])}
- if(S.lab.job&&S.lab.job.end<=t){const j=S.lab.job;ev.push([j.end,()=>{S.lab.lv[j.id]=(S.lab.lv[j.id]||0)+1;S.lab.job=null;RC=null;S.shards+=2}])}
+ if(S.lab.job&&S.lab.job.end<=t){const j=S.lab.job;ev.push([j.end,()=>{S.lab.lv[j.id]=(S.lab.lv[j.id]||0)+1;S.lab.job=null;RC=null;S.shards+=1}])}
  ev.sort((a,b)=>a[0]-b[0]);
  for(const e of ev){const at=Math.max(from,e[0]);accrue((at-from)/H);from=at;e[1]()}
  accrue((t-from)/H);S.last=t;return ev.length>0}
@@ -1712,7 +1712,7 @@ function plotPanel(b){
  return h}
 function mastPanel(id){const c=S.col[id]||[],p=c.filter(Boolean),ty=Object.keys(BT),have=ty.filter(t=>p.some(x=>x.t===t)).length,maxd=p.filter(x=>x.l>=MAXL&&!x.end).length,ok=mastered(id);
  if(ok)return `<div class="mastb on"><span class="mcr">♛</span><div><b>Monde maîtrisé</b><span>Production et or ×1,5 ici · +5 % sur tous les mondes par monde maîtrisé (${mastN()})</span></div></div>`;
- return `<details class="mastd"><summary><span class="mcr">♛</span><b>Maîtrise du monde</b><em>${maxd}/${p.length} au niv. ${MAXL}</em></summary><div class="mastb"><span class="mcr">♛</span><div><b>Maîtrise du monde</b><span>Centre de commandement et tous les bâtiments construits au niveau ${MAXL} : production ×1,5 ici, +5 % partout, 150 éclats et 5 000 or.</span><span class="mpr">Bâtiments au niveau ${MAXL} : ${maxd}/${p.length}${(k=>k>0&&k<=3)(p.filter(x=>x.l<MAXL||x.end).length)?` · reste : ${c.map((x,i)=>x&&(x.l<MAXL||x.end)?`<button class="mgo" data-act="goplot:${i}">${bName(BY[id],x.t)} niv. ${x.l}${x.end?' (en chantier)':''} →</button>`:'').filter(Boolean).join(' ')}`:''}</span></div></div></details>`}
+ return `<details class="mastd"><summary><span class="mcr">♛</span><b>Maîtrise du monde</b><em>${maxd}/${p.length} au niv. ${MAXL}</em></summary><div class="mastb"><span class="mcr">♛</span><div><b>Maîtrise du monde</b><span>Centre de commandement et tous les bâtiments construits au niveau ${MAXL} : production ×1,5 ici, +5 % partout, 75 éclats et 5 000 or.</span><span class="mpr">Bâtiments au niveau ${MAXL} : ${maxd}/${p.length}${(k=>k>0&&k<=3)(p.filter(x=>x.l<MAXL||x.end).length)?` · reste : ${c.map((x,i)=>x&&(x.l<MAXL||x.end)?`<button class="mgo" data-act="goplot:${i}">${bName(BY[id],x.t)} niv. ${x.l}${x.end?' (en chantier)':''} →</button>`:'').filter(Boolean).join(' ')}`:''}</span></div></div></details>`}
 function vCol(){return mvBanner()+vCol0()}
 function vCol0(){
  const b=BY[sel],col=colOf(sel),busy=col.filter(p=>p&&p.end).length,used=col.filter(Boolean).length;
@@ -1834,7 +1834,7 @@ const shopInit=()=>{S.tk=S.tk||{m15:0,h1:0,h8:0};S.frag=S.frag||{};S.ctr=S.ctr||
   for(let g=0;pick.length<4&&g<200;g++){const c=pool[Math.floor(rnd()*pool.length)];if(c&&!pick.includes(c))pick.push(c)}
   S.shop={day:k,offers:pick.map(c=>c.id),bought:[],buys:0}}
  if(!S.dq||S.dq.day!==k)S.dq={day:k,exp:0,boss:0,got:{}}};
-const OPRICE={c:30,r:60,e:120,l:300,u:450},FGAIN={c:1,r:2,e:4,l:8,u:12,x:20},FCOST={c:10,r:20,e:40,l:100,u:150,x:300};
+const OPRICE={c:30,r:60,e:120,l:300,u:450},FGAIN={c:1,r:2,e:4,l:8,u:12,x:20},FCOST={c:20,r:40,e:90,l:220,u:350,x:700};
 const TKS={m15:['15 min',15*60e3,150,'gold'],h1:['1 h',36e5,25,'shard'],h8:['8 h',8*36e5,150,'shard']},TKMAX=3;
 const tkBtns=act=>{shopInit();return Object.keys(TKS).filter(k=>S.tk[k]>0).map(k=>`<button class="btn ghost tkb" data-act="tk:${k}|${act.replace(':','|')}">⏩ ${TKS[k][0]} ×${S.tk[k]}</button>`).join('')};
 const rv=r=>{const i=BODIES.findIndex(b=>b.res.includes(r));return Math.pow(1.35,Math.max(0,i))};
@@ -1845,12 +1845,12 @@ function dqHit(k){shopInit();S.dq[k]++;DQ.forEach((q,i)=>{if(q[0]===k&&!S.dq.got
 const dqHTML=()=>{shopInit();return `<div class="dqbox"><b>Objectifs du jour</b>${DQ.filter(q=>q[0]!=='boss'||S.unlocked>=4).map((q,i)=>{const v=Math.min(q[1],S.dq[q[0]]),ok=S.dq.got[DQ.indexOf(q)];return `<div class="dqr${ok?' ok':''}"><span>${ok?'✓ ':''}${q[2]}</span><em>${v}/${q[1]} · ${q[3]}</em></div>`}).join('')}</div>`};
 /* calendrier de connexion */
 const IC={or:()=>`<img class="ico" src="${RI('or')}" alt="or">`,sh:'<img class="ico" src="art/misc/eclat.webp" alt="éclats">',tk:'<i class="ico tki" aria-label="accélérateur">⏩</i>',nova:'<img class="ico pk" src="art/misc/pack-nova.webp" alt="Pack Nova">'};
-const CALR=d=>d===28?['pack','Pack Nova offert']:d%7===0?['big','40 éclats + accélérateur 1 h']:[['gold','Or'],['tk','2 accélérateurs de 15 min'],['sh','10 éclats']][d%3];
+const CALR=d=>d===28?['pack','Pack Nova offert']:d%7===0?['big','20 éclats + accélérateur 1 h']:[['gold','Or'],['tk','2 accélérateurs de 15 min'],['sh','5 éclats']][d%3];
 const calGold=()=>200*Math.max(1,S.unlocked);
 function calState(){const t=new Date(now()),mk=t.getFullYear()+'-'+(t.getMonth()+1);S.login=S.login||{last:'',streak:0,month:mk,days:[],big:0};if(S.login.month!==mk){S.login.month=mk;S.login.days=[];S.login.big=0}return{t,d:t.getDate(),nd:new Date(t.getFullYear(),t.getMonth()+1,0).getDate(),can:S.login.last!==dayKey()}}
 function calClaim(){const c=calState();if(!c.can)return;const L=S.login,y=dayKey(now()-864e5);L.streak=L.last===y?L.streak+1:1;L.last=dayKey();L.days.push(c.d);
  const r=CALR(c.d);let m=r[1];shopInit();
- if(r[0]==='gold'){S.gold+=calGold();m=`${fmt(calGold())} or`}else if(r[0]==='tk')S.tk.m15+=2;else if(r[0]==='sh')S.shards+=10;else if(r[0]==='big'){S.shards+=40;S.tk.h1++}
+ if(r[0]==='gold'){S.gold+=calGold();m=`${fmt(calGold())} or`}else if(r[0]==='tk')S.tk.m15+=2;else if(r[0]==='sh')S.shards+=5;else if(r[0]==='big'){S.shards+=20;S.tk.h1++}
  let extra='';if(L.streak%7===0){S.shards+=50;extra+=' · série de 7 jours : +50 éclats'}
  if(L.days.length>=20&&!L.big){L.big=1;extra+=' · 20 jours ce mois-ci : Pack Céleste offert'}
  save();$('#cal').hidden=true;
@@ -1861,7 +1861,7 @@ function calShow(){const c=calState(),L=S.login;let el=$('#cal');if(!el){el=docu
  el.innerHTML=`<div class="calin">${calFrame('login','CALENDRIER DE CONNEXION',c.t.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}),cells,c.can?'<button class="btn big" data-act="calclaim">Récupérer</button>':'<span class="cfdone">Déjà récupéré · reviens demain</span>')}
   <p class="mut">Série actuelle : <b>${L.streak||0} jour${(L.streak||0)>1?'s':''}</b> · tous les 7 jours d’affilée : +50 éclats. Ce mois-ci : <b>${L.days.length}/20</b> jours pour un Pack Céleste offert.</p>
   ${dqHTML()}
-  <div class="calf">${c.can?`<div class="calrw"><span>Aujourd’hui</span><b>${{gold:IC.or()+fmt(calGold())+' or',tk:IC.tk+' 2 accélérateurs de 15 min',sh:IC.sh+' 10 éclats',big:IC.sh+' 40 éclats + '+IC.tk+' 1 h',pack:IC.nova+' Pack Nova'}[CALR(c.d)[0]]}</b></div>`:''}<button class="btn ghost" data-act="calclose">Fermer</button></div></div>`;
+  <div class="calf">${c.can?`<div class="calrw"><span>Aujourd’hui</span><b>${{gold:IC.or()+fmt(calGold())+' or',tk:IC.tk+' 2 accélérateurs de 15 min',sh:IC.sh+' 5 éclats',big:IC.sh+' 20 éclats + '+IC.tk+' 1 h',pack:IC.nova+' Pack Nova'}[CALR(c.d)[0]]}</b></div>`:''}<button class="btn ghost" data-act="calclose">Fermer</button></div></div>`;
  el.hidden=false}
 /* ===== ÉVÉNEMENTS (30 jours) : calendrier spécial, boutique, pack, et un mode de jeu ===== */
 /* Programme officiel : vide = aucun événement lancé. Ajouter par ex. {ev:'malvorn',type:'boss',start:'2027-01-04'} */
@@ -1931,9 +1931,9 @@ function evClaim(){const E=evActive();if(!E||E.type==='marchand')return;if(E.typ
 function evLegClaim(){const E=evActive();if(!E)return;const s=evState(E),lg=evLeg(E);if(s.leg||s.days.length<EVLEG||!lg)return;s.leg=1;evGive(lg.id);save();toast(`${lg.n} rejoint ton équipage !`);render()}
 /* boutique de l'événement (jetons) */
 const shKey=(E,it)=>it[4]==='j'?it[0]+'@'+evDay(E):it[4]==='s'?it[0]+'@w'+Math.ceil(evDay(E)/7):it[0];
-const EVSHOP=E=>[['pack','Pack '+pplName(E.ev)[0]+' · 4 cartes',150,99],['frag','10 fragments du peuple',60,99],['tk','Accélérateur de 1 h',40,2,'j'],['sh','25 éclats',50,2,'j'],['tk15','3 accélérateurs de 15 min',30,1,'j'],['h8','Accélérateur de 8 h',180,1,'s'],['sh2','100 éclats',180,1,'s'],['fragl','5 fragments du légendaire de l’événement',250,1,'s'],...evChars(E).filter(c=>c.rar==='e').map(c=>['ch_'+c.id,c.n+' (épique)',450,1])];
+const EVSHOP=E=>[['pack','Pack '+pplName(E.ev)[0]+' · 4 cartes',150,99],['frag','10 fragments du peuple',60,99],['tk','Accélérateur de 1 h',40,2,'j'],['sh','15 éclats',50,2,'j'],['tk15','3 accélérateurs de 15 min',30,1,'j'],['h8','Accélérateur de 8 h',180,1,'s'],['sh2','60 éclats',180,1,'s'],['fragl','5 fragments du légendaire de l’événement',250,1,'s'],...evChars(E).filter(c=>c.rar==='e').map(c=>['ch_'+c.id,c.n+' (épique)',450,1])];
 function evBuy(k){const E=evActive();if(!E)return;if(E.type==='anniv'){annBuy(E,k);return}const s=evState(E),it=EVSHOP(E).find(x=>x[0]===k);if(!it)return;const sk=shKey(E,it),n=s.shop[sk]||0;if(n>=it[3]||s.tok<it[2])return;s.tok-=it[2];s.shop[sk]=n+1;shopInit();
- if(k==='pack'){save();openPack('ev:'+E.ev,1);return}if(k==='frag')S.frag[E.ev]=(S.frag[E.ev]||0)+10;else if(k==='tk')S.tk.h1++;else if(k==='sh')S.shards+=25;else if(k==='tk15')S.tk.m15+=3;else if(k==='h8')S.tk.h8++;else if(k==='sh2')S.shards+=100;else if(k==='fragl')S.frag[E.ev]=(S.frag[E.ev]||0)+5;else if(k.startsWith('ch_'))evGive(k.slice(3));
+ if(k==='pack'){save();openPack('ev:'+E.ev,1);return}if(k==='frag')S.frag[E.ev]=(S.frag[E.ev]||0)+10;else if(k==='tk')S.tk.h1++;else if(k==='sh')S.shards+=15;else if(k==='tk15')S.tk.m15+=3;else if(k==='h8')S.tk.h8++;else if(k==='sh2')S.shards+=60;else if(k==='fragl')S.frag[E.ev]=(S.frag[E.ev]||0)+5;else if(k.startsWith('ch_'))evGive(k.slice(3));
  save();toast('Achat effectué');render()}
 
 const DQP=[['assaut','Jouer 2 fois au mode de l’événement',2],['pack','Ouvrir 2 packs',2],['exp','Terminer 3 missions',3],['build','Lancer 2 constructions ou améliorations',2],['stat','Améliorer 3 caractéristiques de personnages',3],['harv','Récolter 3 fois',3],['mg','Jouer 2 parties de mini-jeu',2],['cal','Récupérer le calendrier de l’événement',1]],DQR=[40,60,100];
@@ -1948,7 +1948,7 @@ function dqPanel(E){const q=dqSt(E),L=dqList(E,q.d),left=24*36e5-(now()-new Date
 const RECT=[[1,'Briseur de gardiens'],[3,'Fléau des gardiens'],[5,'Dévoreur de dieux']];
 const EVKEYS=['nyx','solstice','solarques','aerides','chronides','prisme','abysses','dragon','voiles','machines','malvorn','jardin'];
 const evPool=k=>CHARS.filter(c=>c.ev===k&&!c.hidden);
-function mastCheck(){S.mast=S.mast||{};EVKEYS.forEach(k=>{if(S.mast[k])return;const P=evPool(k);if(P.length&&P.every(c=>lvlOf(c.id)>=10)){S.mast[k]=1;S.shards=(S.shards||0)+300;save();setTimeout(()=>toast(`Badge de maître ${pplName(k)[0]} débloqué ! Bannière à ton nom · +300 éclats`),700)}})}
+function mastCheck(){S.mast=S.mast||{};EVKEYS.forEach(k=>{if(S.mast[k])return;const P=evPool(k);if(P.length&&P.every(c=>lvlOf(c.id)>=10)){S.mast[k]=1;S.shards=(S.shards||0)+150;save();setTimeout(()=>toast(`Badge de maître ${pplName(k)[0]} débloqué ! Bannière à ton nom · +150 éclats`),700)}})}
 function recPanel(){const r=S.rec||{},t=RECT.filter(x=>(r.form||0)>=x[0]);return `<div class="panel"><div class="ph"><b>Records personnels</b><span class="lvb">gardés d’un événement à l’autre</span></div><div class="recg"><span><small>PLUS GROS ASSAUT</small><b>${r.hit?fmt(r.hit):'—'}</b>${r.hitEv?`<em>${pplName(r.hitEv)[0]}</em>`:''}</span><span><small>MEILLEURE FORME VAINCUE</small><b>${r.form?(r.form===1?'Forme normale':'Enragée '+(r.form-1)):'—'}</b></span></div><p class="mut">Titres : ${RECT.map(x=>`<span class="ttl${(r.form||0)>=x[0]?'':' off'}">${x[1]}</span>`).join(' ')}<br><small>Débloqués en battant ${RECT.map(x=>x[0]===1?'le gardien':'la forme enragée '+(x[0]-1)).join(', ')}.</small></p></div>`}
 function bdgHTML(k,big){const ok=!!(S.coll&&S.coll[k]),mt=!!(S.mast&&S.mast[k]),P=evPool(k),own=P.filter(c=>S.crew[c.id]).length,l10=P.filter(c=>lvlOf(c.id)>=10).length,col=pplName(k)[1];
  return `<div class="bdg${ok?' ok':''}${mt?' mt':''}" style="--pc:${col}"><div class="bdgi"><img src="${mt?`art/badge/${k}.webp`:`art/evt/ico/${k}.webp`}" alt="" loading="lazy" onerror="this.onerror=null;this.src='art/evt/ico/${k}.webp'">${mt?'<em class="bdgr">MAÎTRE</em>':''}</div><b>${pplName(k)[0]}</b><small>${mt?'Maître':ok?'Collection complète':`${own} / ${P.length}`}</small>${!mt&&ok?`<small class="bdgl">niv. 10 : ${l10} / ${P.length}</small>`:''}</div>`}
@@ -1956,8 +1956,8 @@ function banHTML(k){return `<div class="bban" style="--pc:${pplName(k)[1]}"><img
 function badgePanel(){mastCheck();const K=EVKEYS.filter(k=>evPool(k).length),m=K.filter(k=>S.mast&&S.mast[k]),c=K.filter(k=>S.coll&&S.coll[k]).length;
  return `<details class="v3coll"><summary><span>Badges de peuple · ${c}/${K.length} complets · ${m.length} maîtres</span><i aria-hidden="true">›</i></summary><p class="mut">Badge de collection : possède tous les personnages d’un peuple. Badge de maître : tous au niveau 10, avec une bannière à ton nom.</p>${m.map(banHTML).join('')}<div class="bdgg">${K.map(k=>bdgHTML(k)).join('')}</div></details>`}
 /* modes de jeu */
-const BOSSMS=[[.1,'10 %','100 jetons + 30 éclats',{tok:100,sh:30}],[.2,'20 %','150 jetons + 2 accélérateurs de 1 h',{tok:150,h1:2}],[.3,'30 %','200 jetons + Pack de l’événement',{tok:200,pk:'ev'}],[.4,'40 %','250 jetons + 60 éclats',{tok:250,sh:60}],[.5,'50 %','300 jetons + 2 accélérateurs de 8 h',{tok:300,h8:2}],[.6,'60 %','350 jetons + Pack Nova',{tok:350,pk:'nova'}],[.7,'70 %','400 jetons + 100 éclats',{tok:400,sh:100}],[.8,'80 %','450 jetons + Pack de l’événement',{tok:450,pk:'ev'}],[.9,'90 %','500 jetons + 3 accélérateurs de 8 h',{tok:500,h8:3}],[1,'100 %','800 jetons + Pack Céleste',{tok:800,pk:'celeste'}]];
-const RAGEMS=f=>Array.from({length:10},(_,i)=>i<9?[(i+1)/10,(i+1)*10+' %',`${60+20*f} jetons + ${10+5*f} éclats`,{tok:60+20*f,sh:10+5*f}]:[1,'100 %',`${300*f} jetons + Pack de l’événement`,{tok:300*f,pk:'ev'}]);
+const BOSSMS=[[.1,'10 %','100 jetons + 15 éclats',{tok:100,sh:15}],[.2,'20 %','150 jetons + 2 accélérateurs de 1 h',{tok:150,h1:2}],[.3,'30 %','200 jetons + Pack de l’événement',{tok:200,pk:'ev'}],[.4,'40 %','250 jetons + 30 éclats',{tok:250,sh:30}],[.5,'50 %','300 jetons + 2 accélérateurs de 8 h',{tok:300,h8:2}],[.6,'60 %','350 jetons + Pack élite',{tok:350,pk:'elite'}],[.7,'70 %','400 jetons + 50 éclats',{tok:400,sh:50}],[.8,'80 %','450 jetons + Pack de l’événement',{tok:450,pk:'ev'}],[.9,'90 %','500 jetons + 3 accélérateurs de 8 h',{tok:500,h8:3}],[1,'100 %','800 jetons + Pack Nova',{tok:800,pk:'nova'}]];
+const RAGEMS=f=>Array.from({length:10},(_,i)=>i<9?[(i+1)/10,(i+1)*10+' %',`${60+20*f} jetons + ${5+2*f} éclats`,{tok:60+20*f,sh:5+2*f}]:[1,'100 %',`${300*f} jetons + Pack de l’événement`,{tok:300*f,pk:'ev'}]);
 const bossMS=p=>p.form?RAGEMS(p.form):BOSSMS;
 function bossCharge(s){const p=s.p,per=8*36e5;while(p.ch<3&&now()-p.chT>=per){p.ch++;p.chT+=per}if(p.ch>=3)p.chT=now()}
 function evAct(a,x){const E=evActive();if(!E)return;const s=evState(E),p=s.p,m=evMult(E);shopInit();
@@ -2102,11 +2102,11 @@ function mgGems(dt){const M=MGS,{cx,cs,ox,oy}=M;M.pop=Math.max(0,(M.pop||0)-dt);
  (M.fx||[]).forEach(f=>{f.t-=dt;if(spOk('hit')){cx.save();cx.globalAlpha=Math.max(0,f.t*2);spDraw(cx,'hit',f.x,f.y,cs*(.6+(.45-f.t)*2.2));cx.restore()}});M.fx=(M.fx||[]).filter(f=>f.t>0);
  if(M.combo>1&&A&&A.k==='pop'){cx.save();cx.globalAlpha=1-A.t;cx.fillStyle='#ffe27a';cx.font='bold 22px system-ui';cx.textAlign='center';cx.fillText('COMBO ×'+M.combo,M.W/2,oy-6);cx.restore()}}
 function mgEnd(quit){const M=MGS;if(!M||!M.run)return;M.run=0;const E=M.E,s=evState(E);let msg;evDq('mg');
- if(E.type!=='anniv'){s.mgb=s.mgb||{};const tk=Math.min(80,M.g==='astro'?M.score:M.g==='meteo'?M.score*2:Math.floor(M.score/25));s.tok+=tk;let ex='';if(M.g==='meteo'){const gold=M.score*Math.max(25,Math.round(18*Math.pow(1.35,S.unlocked)));S.gold+=gold;ex=` · +${fmt(gold)} or`}if(M.g==='cristaux'){const sh=Math.min(20,Math.floor(M.score/120));S.shards+=sh;if(sh)ex=` · +${sh} éclats`}
+ if(E.type!=='anniv'){s.mgb=s.mgb||{};const tk=Math.min(80,M.g==='astro'?M.score:M.g==='meteo'?M.score*2:Math.floor(M.score/25));s.tok+=tk;let ex='';if(M.g==='meteo'){const gold=M.score*Math.max(25,Math.round(18*Math.pow(1.35,S.unlocked)));S.gold+=gold;ex=` · +${fmt(gold)} or`}if(M.g==='cristaux'){const sh=Math.min(8,Math.floor(M.score/200));S.shards+=sh;if(sh)ex=` · +${sh} éclats`}
   s.mgb[M.g]=Math.max(s.mgb[M.g]||0,M.score);save();const e=$('#mgend');if(e){e.hidden=false;e.innerHTML=`<b>${quit?'Partie abandonnée':'Partie terminée'}</b><span>Score : ${M.score} · record : ${s.mgb[M.g]}</span><span>+${tk} jetons${ex}</span><button class="btn big" data-act="mgquit">Fermer</button>`}return}
  if(M.g==='astro'){s.p.spark+=M.score;msg=`+${M.score} étincelles (${Math.min(ANNSPARK,s.p.spark)} / ${ANNSPARK} pour Célébria)`}
  else if(M.g==='meteo'){const unit=Math.max(25,Math.round(18*Math.pow(1.35,S.unlocked))),gold=M.score*unit,tk=Math.min(3,Math.floor(M.score/12)),h8=M.score>=40?1:0;S.gold+=gold;S.tk.h1+=tk;S.tk.h8+=h8;msg=`+${fmt(gold)} or${tk?` · +${tk} accélérateur${tk>1?'s':''} de 1 h`:''}${h8?' · +1 accélérateur de 8 h':''}`}
- else {const sh=Math.min(40,Math.floor(M.score/60)),fr=Math.floor(M.score/200);S.shards+=sh;S.frag.anniv=(S.frag.anniv||0)+fr;msg=`+${sh} éclats${fr?` · +${fr} fragments anniversaire`:''}`}
+ else {const sh=Math.min(15,Math.floor(M.score/120)),fr=Math.floor(M.score/200);S.shards+=sh;S.frag.anniv=(S.frag.anniv||0)+fr;msg=`+${sh} éclats${fr?` · +${fr} fragments anniversaire`:''}`}
  s.p.best[M.g]=Math.max(s.p.best[M.g]||0,M.score);save();
  const e=$('#mgend');if(e){e.hidden=false;e.innerHTML=`<b>${quit?'Partie abandonnée':'Partie terminée'}</b><span>Score : ${M.score} · record : ${s.p.best[M.g]}</span><span>${msg}</span><button class="btn big" data-act="mgquit">Fermer</button>`}}
 function vAnniv(E){const s=evState(E),p=s.p,d=evDay(E),ex=annUniq().find(c=>c.id===ANNEXCL),pc=Math.min(1,p.spark/ANNSPARK);
@@ -2283,7 +2283,7 @@ function CB(k){const t=performance.now();if(!CBC||t-CBT>800){CBT=t;CBC={};const 
  CSETS.forEach(st=>{if(S.coll[st.id])add(st.k,st.v)});const pc=pplCount();for(const p in pc){const B=PBON[p];if(B)add(B[0],Math.min(2,pc[p])*B[1])}}
  return CBC[k]||0}
 const duoB=w=>{const q=slotsOf(w),a=q[0]&&CH[q[0]],b=q[1]&&CH[q[1]];return a&&b&&pplOf(a)===pplOf(b)?15:0};
-function collCheck(){mastCheck();S.coll=S.coll||{};CSETS.forEach(st=>{if(S.coll[st.id])return;const P=setPool(st);if(P.length&&P.every(c=>S.crew[c.id])){S.coll[st.id]=1;S.shards=(S.shards||0)+100;CBC=null;save();setTimeout(()=>toast(`Collection complète : ${st.n} ! ${cbTxt(st.k,st.v)} pour toujours${st.t?` · titre « ${st.t} »`:''} · +100 éclats`),500)}})}
+function collCheck(){mastCheck();S.coll=S.coll||{};CSETS.forEach(st=>{if(S.coll[st.id])return;const P=setPool(st);if(P.length&&P.every(c=>S.crew[c.id])){S.coll[st.id]=1;S.shards=(S.shards||0)+50;CBC=null;save();setTimeout(()=>toast(`Collection complète : ${st.n} ! ${cbTxt(st.k,st.v)} pour toujours${st.t?` · titre « ${st.t} »`:''} · +100 éclats`),500)}})}
 const trapKey=()=>{const P=setPool(CSETS[0]).filter(c=>!c.wave),have=P.filter(c=>S.crew[c.id]).length;return{have,need:P.length,ok:!!(S.coll&&S.coll.std)||have>=P.length}};
 /* talents uniques des commandants légendaires, ultra et célestes */
 const TALCAT=[['dmg','Dégâts'],['res','Ressources'],['dur','Missions rapides'],['loss','Moins de pertes']];
@@ -2460,7 +2460,7 @@ function render(){if(view==='dev'&&!devOk())view='opts';collCheck();shopInit();t
  if(view==='ship'||view==='dev')mountShip();
  if(view==='dev'){try{syncShip()}catch(e){}}
  {const T={sys:['CARTE STELLAIRE','SYSTÈME'],col:[S.pseudo?`CMDT ${S.pseudo.toUpperCase()} · COLONIE`:'CMDT · COLONIE',`COLONIE ${BY[sel].name.toUpperCase()}`],ship:[`CHANTIER ORBITAL · ${BY[shipSel].name.toUpperCase()}`,'ATELIER'],dev:['OUTILS','DÉVELOPPEMENT'],crew:['REGISTRE DE BORD','ÉQUIPAGE'],packs:['COMPTOIR','BOUTIQUE'],evt:['ÉVÉNEMENT EN COURS','ÉVÉNEMENT'],opts:['INVENTAIRE','STOCKS'],lab:['LABORATOIRE','RECHERCHE']}[view]||['COSMOS','COLONIES'];$('#hudK').textContent=T[0];$('#hudT').textContent=T[1]}
- S.mast=S.mast||{};for(let k=0;k<S.unlocked;k++){const b=BODIES[k];if(!S.mast[b.id]&&mastered(b.id)){S.mast[b.id]=1;S.shards+=150;S.gold+=5000;save();setTimeout(()=>toast(`${b.name} maîtrisée ! Production ×1,5 sur ce monde, +5 % partout · +150 éclats · +5 000 or`),300)}}
+ S.mast=S.mast||{};for(let k=0;k<S.unlocked;k++){const b=BODIES[k];if(!S.mast[b.id]&&mastered(b.id)){S.mast[b.id]=1;S.shards+=75;S.gold+=5000;save();setTimeout(()=>toast(`${b.name} maîtrisée ! Production ×1,5 sur ce monde, +5 % partout · +150 éclats · +5 000 or`),300)}}
  try{BODIES.forEach((b,k)=>{const o=byId[b.id];if(!o||!o.lab)return;const t=k<S.unlocked?mxTag(b.id):'',x=t?`${t} ${b.name}`:b.name;if(o.lab.textContent!==x)o.lab.textContent=x;o.lab.classList.toggle('mx',!!t)})}catch(e){}
  document.body.classList.toggle('railoff',!S.rail);
  $('#rail').innerHTML=BODIES.slice(0,S.unlocked).map(b=>{const R=b.res.filter(r=>(S.res[r]||0)>=1||b.id===sel);return R.length?`<div class="rg${b.id===sel?' cur':''}">${R.map(r=>`<button data-act="opts" aria-label="${RES[r].n} (${b.name})"><img src="${RI(r)}" alt=""><span data-res="${r}"></span></button>`).join('')}</div>`:''}).join('')+`<div class="rg ra">${['soldat','drone'].map(u=>`<button data-act="opts" aria-label="${UNITS[u].n||u}"><img src="art/misc/${u}.webp" alt=""><span data-army="${u}"></span><small>${u==='soldat'?'soldats':'drones'}</small></button>`).join('')+Object.keys(SPEC).filter(id=>S.army['u_'+id]).map(id=>{const u='u_'+id;return `<button data-act="opts" aria-label="${UNITS[u].n}">${uImg(u).replace('bimg','')}<span data-army="${u}"></span><small>${UNITS[u].sh}</small></button>`}).join('')}</div>`;
