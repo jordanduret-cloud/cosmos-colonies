@@ -2022,7 +2022,7 @@ function annBuy(E,k){const s=evState(E),it=ANNSHOP.find(x=>x[0]===k);if(!it)retu
  if(k==='pack'){save();openPack('ev:anniv',1);return 1}if(k==='h8')S.tk.h8++;else if(k==='h1x3')S.tk.h1+=3;else S.shards+=50;save();toast('Achat effectué');render();return 1}
 /* mini-jeux */
 const MG={astro:{n:'Course des astéroïdes',d:'Glisse ton doigt pour piloter le vaisseau. Ramasse les étincelles dorées, évite les rochers. Pas de limite de temps : 3 chocs et c’est fini.',g:'Étincelles (vers Célébria)',ic:'✦'},
- meteo:{n:'Défense de la colonie',d:'Touche les météores avant qu’ils s’écrasent sur ta colonie. Toutes les 20 secondes, un nouveau niveau : les météores tombent plus vite et plus nombreux. La partie s’arrête quand le dôme a encaissé 5 impacts.',g:'Or + accélérateurs',ic:'☄'},
+ meteo:{n:'Défense de la colonie',d:'Touche les météores avant qu’ils s’écrasent sur ta colonie. Toutes les 15 secondes, un nouveau niveau : les météores tombent plus vite et plus nombreux. La partie s’arrête quand le dôme a encaissé 5 impacts.',g:'Or + accélérateurs',ic:'☄'},
  cristaux:{n:'Cristaux d’anniversaire',d:'Touche un cristal puis un voisin pour les échanger. Aligne-en 3 ou plus de la même couleur. 60 secondes.',g:'Éclats + fragments anniversaire',ic:'◆'}};
 const MGPLAYS=3;
 const mgName=(E,g)=>E&&E.type!=='anniv'&&g==='cristaux'?'Cristaux '+pplName(E.ev)[0]:MG[g].n;
@@ -2061,8 +2061,8 @@ function mgAstro(dt,el){const M=MGS,{cx,W,H}=M,sp=120+el*6;M.spawn-=dt;
  M.obj=M.obj.filter(o=>!o.hit&&o.y<H+40);
  if(spOk('ship')){cx.save();if(M.flash>0)cx.globalAlpha=.4+.6*Math.abs(Math.sin(M.flash*40));spDraw(cx,'ship',sx,sy,46,.4);cx.restore();if(M.flash>0&&spOk('shield')){cx.save();cx.globalAlpha=Math.min(1,M.flash*3);spDraw(cx,'shield',sx,sy,70);cx.restore()}M.flash=(M.flash||0)-dt;return}
  cx.save();cx.translate(sx,sy);cx.fillStyle=M.flash>0?'#ff6b6b':'#e8f4ff';cx.shadowColor='#46e1ff';cx.shadowBlur=14;cx.beginPath();cx.moveTo(0,-18);cx.lineTo(14,14);cx.lineTo(0,8);cx.lineTo(-14,14);cx.closePath();cx.fill();cx.fillStyle='#46e1ff';cx.fillRect(-4,12,8,6+Math.random()*8);cx.restore();M.flash=(M.flash||0)-dt}
-function mgMeteo(dt,el){const M=MGS,{cx,W,H}=M;M.spawn-=dt;const lv=Math.floor(el/20)+1;if(lv!==M.lv){if(M.lv)M.lvT=1.6;M.lv=lv}
- if(M.spawn<=0){M.spawn=Math.max(.28,1.15*Math.pow(.84,lv-1));M.obj.push({x:30+Math.random()*(W-60),y:-20,r:14+Math.random()*8,t:Math.floor(Math.random()*3),v:(70+Math.random()*40)*(1+.2*(lv-1)),dx:(Math.random()-.5)*30})}
+function mgMeteo(dt,el){const M=MGS,{cx,W,H}=M;M.spawn-=dt;const lv=Math.floor(el/15)+1;if(lv!==M.lv){if(M.lv)M.lvT=1.6;M.lv=lv}
+ if(M.spawn<=0){M.spawn=Math.max(.22,1.05*Math.pow(.78,lv-1));const nb=1+(lv>=4?1:0)+(lv>=7?1:0)+(Math.random()<Math.min(.5,(lv-1)*.07)?1:0);for(let q=0;q<nb;q++)M.obj.push({x:30+Math.random()*(W-60),y:-20-q*40,r:14+Math.random()*8,t:Math.floor(Math.random()*3),v:(85+Math.random()*45)*(1+.35*(lv-1)),dx:(Math.random()-.5)*(30+lv*6)})}
  if(M.lvT>0){M.lvT-=dt;cx.save();cx.globalAlpha=Math.min(1,M.lvT);cx.fillStyle='#ffe27a';cx.shadowColor='#ff8a3d';cx.shadowBlur=16;cx.font='bold 30px system-ui';cx.textAlign='center';cx.fillText('NIVEAU '+M.lv,W/2,H*.38);cx.font='bold 14px system-ui';cx.fillText('Les météores accélèrent !',W/2,H*.38+24);cx.restore()}
  const gy=H-60;if(spOk('dome')){const dw=Math.min(W*.9,360),dh=dw*MSP.dome.naturalHeight/MSP.dome.naturalWidth;spDraw(cx,'dome',W/2,H-4,dw,1);M.gyI=H-4-dh*.8}else{cx.fillStyle='#2a1f3d';cx.fillRect(0,gy+30,W,H-gy);cx.fillStyle='rgba(70,225,255,.18)';cx.strokeStyle='#46e1ff';cx.lineWidth=2;cx.beginPath();cx.ellipse(W/2,gy+30,W*.42,52,0,Math.PI,0);cx.fill();cx.stroke()}
  for(let i=0;i<5;i++){cx.fillStyle=i<M.lives?'#ffd36e':'#3a3050';cx.fillRect(W/2-70+i*30,10,20,6)}
