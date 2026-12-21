@@ -1520,7 +1520,7 @@ function opsPanel(b){if(S.unlocked<3)return `<div class="panel ops lockp"><b>�
  h+=`</div><p class="mut">Les missions libres changent toutes les 6 h. Choisis toi-même les troupes et leur nombre : chaque mission favorise certains types (×1,2 à ×1,6), et plus tu dépasses la puissance requise, moins tu perds de troupes. Les troupes envoyées ne comptent plus dans ta puissance jusqu’à leur retour.</p>`;
  if(S.olog&&S.olog.length)h+=`<div class="olog">${S.olog.map(x=>`<p>${x}</p>`).join('')}</div>`;
  return h+`</div>`}
-const needPower=i=>Math.ceil((i<=1?25:40*Math.pow(1.9,i-1))*(1-R('need')/100));
+const NEEDT=[0,25,300,1500,6000,20000],needPower=i=>Math.ceil((i<NEEDT.length?NEEDT[Math.max(1,i)]:20000*Math.pow(1.6,i-5))*(1-R('need')/100));
 /* pour atteindre le monde i : vaisseau du monde précédent au niveau t, celui d’avant au niveau t+1 */
 const shipReq=i=>{const t=Math.min(PMAX-1,1+Math.floor((i-1)/4)),o=[{j:i-1,lv:t}];if(i>=2)o.push({j:i-2,lv:t+1});return o};
 const shipOk=i=>shipReq(i).every(q=>shipLvl(BODIES[q.j].id)>=q.lv);
