@@ -691,6 +691,7 @@ details.lockd{margin-top:10px;border-top:1px solid rgba(255,255,255,.08)}details
 .omr{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.omr .orw{display:inline-flex;align-items:center;gap:4px;padding:2px 7px 2px 3px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-weight:700;font-variant-numeric:tabular-nums}.omr .orw .ico{width:20px;height:20px;object-fit:contain}
 .btop{display:flex;flex-direction:column;gap:4px;margin:8px 0;padding:8px 10px;border:1px solid rgba(255,215,106,.35);background:rgba(255,215,106,.06)}.btop>b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#ffd76a}.btop span{display:grid;grid-template-columns:26px 1fr auto;align-items:center;font-variant-numeric:tabular-nums;font-weight:700}.btop span.r1{color:#ffe7a8;font-size:15px}.btop em{font-style:normal;text-align:center}.btop small{opacity:.6;font-weight:400;font-size:11px}
 .zgift{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:3;padding:6px 14px;background:linear-gradient(90deg,#b8862b,#ffd76a,#b8862b);color:#1a1000;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;box-shadow:0 0 18px rgba(255,215,106,.6);white-space:nowrap}
+.armt{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.armt span{display:flex;flex-direction:column;align-items:center;min-width:76px;padding:6px;background:rgba(255,255,255,.04);border:1px solid rgba(70,225,255,.25)}.armt img,.armt svg{width:34px;height:34px;object-fit:contain}.armt b{font-size:18px;font-variant-numeric:tabular-nums}.armt small{font-size:10px;opacity:.7;text-align:center}.armb{display:inline-block;margin:2px 4px 2px 0;padding:1px 6px;border:1px solid rgba(141,255,184,.4);color:#8dffb8;font-size:11px;font-weight:700}h3.armw{margin-top:16px}.btn.armlk{margin-top:6px;width:100%}
 .v3soon{margin-top:14px;padding:12px;background:rgba(16,28,52,.7);border:1px solid rgba(255,211,106,.3)}.v3soon h3{margin:0 0 8px;font-family:var(--disp);font-size:11px;letter-spacing:.16em;color:#ffd36a}.v3soon .sn{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(120,170,230,.15)}.v3soon .sn:first-of-type{border-top:0}.v3soon img{width:38px;height:52px;object-fit:contain;flex:none}.v3soon span{flex:1;min-width:0;display:flex;flex-direction:column}.v3soon b{font-family:var(--disp);font-size:13px;color:#eaf3ff}.v3soon small{color:#9fb3cc;font-size:11px}.v3soon em{font-style:normal;font-family:var(--disp);font-weight:700;color:#ffd36a;font-size:12.5px;white-space:nowrap}
 #news{position:fixed;inset:0;z-index:300;background:rgba(3,6,14,.78);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-left,0px))}#news .nwb{max-width:420px;width:100%;max-height:85vh;overflow:auto;padding:20px;background:linear-gradient(160deg,#101d38,#0a1226);border:1px solid rgba(70,225,255,.4);box-shadow:0 0 40px rgba(70,225,255,.18)}#news small{font-family:var(--disp);letter-spacing:.18em;color:#46e1ff;font-size:10.5px}#news h2{margin:4px 0 12px;font-family:var(--disp);color:#fff;font-size:22px}#news ul{margin:0 0 16px;padding-left:18px;display:flex;flex-direction:column;gap:9px;color:#cfe0f5;font-size:13px;line-height:1.45}#news b{color:#fff}#news .btn{width:100%}
 .v3chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
@@ -1328,7 +1329,7 @@ const RK={prodA:[2,' % de production de la 1re ressource de chaque monde','+'],p
  build:[1,' % de temps de construction','−'],bcost:[1,' % sur le coût des bâtiments','−'],gold:[3,' % d’or des comptoirs','+'],rush:[2,' % sur le coût pour terminer tout de suite','−'],pack:[1.5,' % d’attente du pack gratuit','−'],
  pcost:[1.2,' % sur le coût des pièces de vaisseau','−'],ptime:[1.5,' % de temps de fabrication des pièces','−'],need:[1,' % d’armée requise pour une expédition','−'],start:[10,' % de ressources de départ d’une nouvelle colonie','+'],
  crew:[1,' % sur les bonus de l’équipage','+'],stat:[1.5,' % sur le coût des caractéristiques','−'],
- spow:[3,' % de puissance des soldats','+'],scost:[2,' % sur le coût des soldats','−'],stime:[2,' % de temps d’entraînement des soldats','−'],lot:[5,' % de taille des lots d’entraînement','+'],
+ spow:[3,' % de puissance des soldats','+'],scost:[2,' % sur le coût des soldats','−'],stime:[2,' % de temps d’entraînement des soldats','−'],lot:[10,' % de taille des lots d’entraînement','+'],
  dpow:[3,' % de puissance des drones','+'],dcost:[2,' % sur le coût des drones','−'],dtime:[2,' % de temps de fabrication des drones','−'],cprod:[3,' % de production sur ce monde','+'],cstock:[.5,' h de stockage sur ce monde','+'],cbuild:[1.5,' % de temps de construction sur ce monde','−'],cgold:[4,' % d’or sur ce monde','+'],ccost:[1,' % sur le coût des bâtiments de ce monde','−'],rec:[5,' % de troupes spéciales par recrutement','+'],apow:[2,' % de puissance de toute l’armée','+'],cbt:[5,' % d’effet de la caractéristique Combat','+']};
 const LAB=[
  {id:'tech',n:'Technologies',c:'#3fe0ff',lines:[
@@ -1409,7 +1410,7 @@ const goldRate=id=>20*sumL(id,'comptoir')*(1+(bonus(id,'gold')+R('gold')+RL(id,'
 const mastered=id=>{const c=S.col[id];if(!c)return false;const p=c.filter(Boolean);return p.some(x=>x.t==='qg'&&x.l>=MAXL)&&p.every(x=>x.l>=MAXL&&!x.end)};
 const allMax=id=>{const p=(S.col[id]||[]).filter(Boolean);return p.length>0&&p.every(x=>x.l>=MAXL&&!x.end)},mxTag=id=>mastered(id)?'♛':'';
 const mastN=()=>BODIES.slice(0,S.unlocked).filter(b=>mastered(b.id)).length;
-const mastM=id=>(mastered(id)?1.5:1)*(1+.05*mastN())*(S.boss&&S.boss[id]&&S.boss[id].dead?1.15:1);
+const mastM=id=>(mastered(id)?1.5:1)*(1+.05*mastN())*(S.boss&&S.boss[id]&&(S.boss[id].dead||S.boss[id].wins)?1.15:1);
 const capH=id=>Math.round((8+4*sumL(id,'depot')+bonus(id,'stock')+R('stock')+RL(id,'cstock'))*10)/10;
 const shipOf=id=>S.ships[id]||(S.ships[id]={parts:{},job:null});
 const shipLvl=id=>Math.min(...Object.keys(SP).map(k=>shipOf(id).parts[k]||0));
@@ -1428,7 +1429,8 @@ const GIMG=new Set(['terre','lune','mars','proxima','charon','pluton','triton','
 const gWeak=id=>{const i=bIdx(id);return i?'u_'+BODIES[i-1].id:'drone'};
 /* gardiens : environ 10 assauts avec une bonne composition ; pertes réduites si on envoie son point faible */
 const gHP=id=>Math.round(5000*Math.pow(1.65,bIdx(id)));
-const gBoss=w=>{const B=S.boss[w]||(S.boss[w]={hp:gHP(w),mx:1});if(!B.mx){B.hp=B.dead?0:Math.max(1,Math.round(B.hp/(25*oBase(w))*gHP(w)));B.mx=1}return B};
+const GRW=2.5,gMax=w=>Math.round(gHP(w)*Math.pow(GRW,(S.boss[w]&&S.boss[w].wins)||0));
+const gBoss=w=>{const B=S.boss[w]||(S.boss[w]={hp:gHP(w),mx:1});if(!B.mx){B.hp=B.dead?0:Math.max(1,Math.round(B.hp/(25*oBase(w))*gHP(w)));B.mx=1}if(B.dead&&!B.wins){B.wins=1;B.back=now()+24*36e5}if(B.dead&&B.back&&now()>=B.back){B.dead=false;B.hp=gMax(w)}return B};
 const gWeakShare=(w,send)=>{const wk=gWeak(w);let t=0,k=0;for(const u in send){const v=send[u]*upw(u)*(u===wk?2.5:1);t+=v;if(u===wk)k+=v}return t?k/t:0};
 const gLoss=(w,send,lm)=>.16*(1-.7*gWeakShare(w,send))*lm;
 const cmdBusy=()=>new Set(S.ops.map(o=>o.cmd).filter(Boolean));
@@ -1445,8 +1447,8 @@ const lossOf=r=>Math.max(.02,Math.min(.3,.25-.22*(r-1)));
 let comp=null;
 const compEff=c=>Object.keys(c.sel).reduce((a,u)=>a+(c.sel[u]||0)*upw(u)*affOf(c,u),0);
 function compOpen(c){c.sel={};comp=c;compDraw()}
-function compFoot(){const c=comp,w=c.w,boss=c.kind==='boss',need=boss?0:c.m.pw,eff=compEff(c),r=need?eff/need:0,[gm0,lm0]=cmdM(opCmd[w]),T=tx(opCmd[w]),lm=lm0*T.loss*(1-CB('loss')/100),gm=gm0*(boss?T.dmg*(gBoss(w).hp>=gHP(w)?T.first:1)*(1+CB('gdmg')/100):1),tot=Object.values(c.sel).reduce((a,b)=>a+(b||0),0);
- return `<div class="cpb"><span>${fmt(tot)} troupe${tot>1?'s':''} · puissance effective <b>${fmt(Math.round(eff))}</b>${need?` / ${fmt(need)}`:''}</span>${need?`<span class="${r>=1?'ok':'ko'}">${r>=1?`Pertes estimées ~${Math.round(lossOf(r)*lm*100)} %`:'Puissance insuffisante'}</span>`:`<span>Dégâts ~${fmt(Math.round(eff*gm))} (${Math.round(eff*gm/gHP(w)*100)} % de ses PV) · pertes ~${Math.round(gLoss(w,c.sel,lm)*100)} %</span>`}</div>
+function compFoot(){const c=comp,w=c.w,boss=c.kind==='boss',need=boss?0:c.m.pw,eff=compEff(c),r=need?eff/need:0,[gm0,lm0]=cmdM(opCmd[w]),T=tx(opCmd[w]),lm=lm0*T.loss*(1-CB('loss')/100),gm=gm0*(boss?T.dmg*(gBoss(w).hp>=gMax(w)?T.first:1)*(1+CB('gdmg')/100):1),tot=Object.values(c.sel).reduce((a,b)=>a+(b||0),0);
+ return `<div class="cpb"><span>${fmt(tot)} troupe${tot>1?'s':''} · puissance effective <b>${fmt(Math.round(eff))}</b>${need?` / ${fmt(need)}`:''}</span>${need?`<span class="${r>=1?'ok':'ko'}">${r>=1?`Pertes estimées ~${Math.round(lossOf(r)*lm*100)} %`:'Puissance insuffisante'}</span>`:`<span>Dégâts ~${fmt(Math.round(eff*gm))} (${Math.round(eff*gm/gMax(w)*100)} % de ses PV) · pertes ~${Math.round(gLoss(w,c.sel,lm)*100)} %</span>`}</div>
  ${need?`<div class="hp cpbar"><i style="width:${Math.min(100,r/2*100)}%"></i><u style="left:50%"></u></div><p class="mut">Le trait marque la puissance requise. Plus tu dépasses, moins tu perds de troupes (environ 3 % à deux fois la puissance).</p>`:''}
  <div class="obtn"><button class="btn ghost" data-act="cauto">Composition conseillée</button><button class="btn" data-act="cgo" ${(need?r<1:eff<=0)?'disabled':''}>${boss?'Lancer l’assaut':'Lancer l’expédition'}</button></div>`}
 const cRem=u=>{const av=S.army[u]||0,n=comp.sel[u]||0;return `reste <b>${fmt(av-n)}</b> / ${fmt(av)}`};
@@ -1483,11 +1485,11 @@ function opResolve(o){const keep=(u,n)=>{S.army[u]=(S.army[u]||0)+n};let lost=0,
   const e=S.exp[o.w];if(e&&e.m[o.slot]&&e.m[o.slot].run)e.m[o.slot]=oGen(o.w);
   msg=`Mission réussie sur ${BY[o.w].name} (${OPT[m.t][0].toLowerCase()}) : +${fmt(g)} or, +${fmt(r)} de chaque ressource, +${shx} éclats${pk?', +1 pack gratuit':''}${lost?` · ${fmt(lost)} pertes`:''}`}
  else{const B=gBoss(o.w);const[gm,lm]=cmdM(o.cmd),wk=gWeak(o.w);
-  const dmg=Math.round(Object.keys(o.send).reduce((a,u)=>a+o.send[u]*upw(u)*(u===wk?2.5:1),0)*gm*T.dmg*(B.hp>=gHP(o.w)?T.first:1)*(1+CB('gdmg')/100)*(o.ct?2:1));B.hp=Math.max(0,B.hp-dmg);
+  const dmg=Math.round(Object.keys(o.send).reduce((a,u)=>a+o.send[u]*upw(u)*(u===wk?2.5:1),0)*gm*T.dmg*(B.hp>=gMax(o.w)?T.first:1)*(1+CB('gdmg')/100)*(o.ct?2:1));B.hp=Math.max(0,B.hp-dmg);
   const ls=gLoss(o.w,o.send,lm)*LX;for(const u in o.send){const l=Math.round(o.send[u]*ls);lost+=l;keep(u,o.send[u]-l)}
-  const shp=Math.max(1,Math.round(dmg/gHP(o.w)*15*SX));S.shards=(S.shards||0)+shp;
-  if(B.hp<=0&&!B.dead){B.dead=true;const i=bIdx(o.w),g=Math.round(4000*Math.pow(1.7,i)),rr=Math.round(12*Math.max(...BY[o.w].res.map(r=>rate(r)),60*Math.pow(1.4,i)));S.shards=(S.shards||0)+120;S.gold+=g;BY[o.w].res.forEach(x=>S.res[x]=(S.res[x]||0)+rr);S.packT=Math.max(S.packT-PKMAX*pkI(),now()-PKMAX*pkI());msg=`♛ ${GARD[o.w][0]} est vaincu ! +120 éclats, +${fmt(g)} or, +${fmt(rr)} de chaque ressource, packs gratuits rechargés et trophée : +15 % de production sur ${BY[o.w].name}`}
-  else msg=`Assaut sur ${GARD[o.w][0]} : ${fmt(dmg)} dégâts (+${shp} éclats), il lui reste ${fmt(B.hp)} / ${fmt(gHP(o.w))}${lost?` · ${fmt(lost)} pertes`:''}`}
+  const shp=Math.max(1,Math.round(dmg/gMax(o.w)*15*SX));S.shards=(S.shards||0)+shp;
+  if(B.hp<=0&&!B.dead){B.dead=true;const wn=B.wins||0;B.wins=wn+1;B.back=now()+24*36e5;const i=bIdx(o.w),gx=1+.6*wn,g=Math.round(4000*Math.pow(1.7,i)*gx),rr=Math.round(12*Math.max(...BY[o.w].res.map(r=>rate(r)),60*Math.pow(1.4,i))*gx);S.shards=(S.shards||0)+120+30*wn;S.gold+=g;BY[o.w].res.forEach(x=>S.res[x]=(S.res[x]||0)+rr);S.packT=Math.max(S.packT-PKMAX*pkI(),now()-PKMAX*pkI());msg=`♛ ${GARD[o.w][0]} est vaincu (rang ${wn+1}) ! +${120+30*wn} éclats, +${fmt(g)} or, +${fmt(rr)} de chaque ressource, packs gratuits rechargés et trophée : +15 % de production sur ${BY[o.w].name}. Il reviendra dans 24 h, ${String(GRW).replace('.',',')} fois plus fort.`}
+  else msg=`Assaut sur ${GARD[o.w][0]} : ${fmt(dmg)} dégâts (+${shp} éclats), il lui reste ${fmt(B.hp)} / ${fmt(gMax(o.w))}${lost?` · ${fmt(lost)} pertes`:''}`}
  (S.olog=S.olog||[]).unshift(msg);S.olog.length=Math.min(S.olog.length,4);return msg}
 const uSrc=u=>{const h=UNITS[u].home;return h&&TRP.has(h)?`src="art/troupes/${h}.webp"`:`src="art/misc/${h?'soldat':u}.webp"${h?` style="filter:hue-rotate(${UNITS[u].hue}deg) saturate(1.5) brightness(1.1)"`:''}`};
 const awayOf=u=>S.ops.reduce((a,o)=>a+((o.send||{})[u]||0),0);
@@ -1506,8 +1508,8 @@ function opsPanel(b){if(S.unlocked<3)return `<div class="panel ops lockp"><b>�
  h+=dqHTML();
  if(S.unlocked<4)h+=`<p class="lockp mut">🔒 Gardiens : se débloquent au 4ᵉ monde atteint.</p>`;else{
  const B=gBoss(w),hp=B.hp,dead=B.dead,run=S.ops.find(o=>o.k==='boss'&&o.w===w),wk=gWeak(w);
- h+=`<div class="gard${dead?' dead':''}" style="--gc:${b.col}">${GIMG.has(w)?`<button class="gimg" data-act="gfull:${w}" aria-label="Voir ${GARD[w][0]} en grand"><img src="art/gardiens/${w}.webp" alt="" loading="lazy"></button>`:`<div class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3 6 6 1-4.5 4.3 1 6.2L12 16.8 6.5 19.5l1-6.2L3 9l6-1z"/></svg></div>`}<div class="gt"><small>GARDIEN DE ${b.name.toUpperCase()}</small><b>${GARD[w][0]}</b><span>${GARD[w][1]}</span>
- ${dead?`<em>Vaincu · trophée : +15 % de production ici</em>`:`</div><div class="gfoot"><div class="hp"><i style="width:${Math.max(1,hp/gHP(w)*100)}%"></i></div><span class="mut">${fmt(hp)} / ${fmt(gHP(w))} PV · point faible : ${UNITS[wk].n.toLowerCase()} (dégâts ×2,5) · à chaque assaut : éclats selon les dégâts · victoire : 120 éclats, beaucoup d’or et de ressources, packs gratuits rechargés, trophée +15 % de production</span>
+ h+=`<div class="gard${dead?' dead':''}" style="--gc:${b.col}">${GIMG.has(w)?`<button class="gimg" data-act="gfull:${w}" aria-label="Voir ${GARD[w][0]} en grand"><img src="art/gardiens/${w}.webp" alt="" loading="lazy"></button>`:`<div class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3 6 6 1-4.5 4.3 1 6.2L12 16.8 6.5 19.5l1-6.2L3 9l6-1z"/></svg></div>`}<div class="gt"><small>GARDIEN DE ${b.name.toUpperCase()}${B.wins?` · RANG ${B.wins+(dead?0:1)}`:''}</small><b>${GARD[w][0]}</b><span>${GARD[w][1]}</span>
+ ${dead?`<em>Vaincu ×${B.wins||1} · trophée : +15 % de production ici</em><span class="mut">Il revient ${String(GRW).replace('.',',')} fois plus fort (${fmt(Math.round(gHP(w)*Math.pow(GRW,B.wins||1)))} PV) dans <span data-end="${B.back||now()}"></span>, avec une récompense plus grosse.</span>`:`</div><div class="gfoot"><div class="hp"><i style="width:${Math.max(1,hp/gMax(w)*100)}%"></i></div><span class="mut">${fmt(hp)} / ${fmt(gMax(w))} PV · point faible : ${UNITS[wk].n.toLowerCase()} (dégâts ×2,5) · à chaque assaut : éclats selon les dégâts · victoire : ${120+30*(B.wins||0)} éclats, beaucoup d’or et de ressources, packs gratuits rechargés, trophée +15 % de production</span>
  ${S.ctr>0&&!run?`<span class="ctok">Contrat de mercenaires prêt : prochain assaut ×2 (${S.ctr})</span>`:''}${run?`<button class="btn" disabled>Assaut en cours · <span data-end="${run.end}"></span></button>`:`<button class="btn" data-act="gprep:${w}" ${av<=0?'disabled':''}>Préparer un assaut</button><span class="mut">Plusieurs assauts nécessaires · durée 1 h · moins de pertes en envoyant son point faible</span>`}`}</div></div>`;
  }
  // expéditions
@@ -1522,7 +1524,7 @@ const needPower=i=>Math.ceil(20*Math.pow(1.65,i-1)*(1-R('need')/100));
 /* pour atteindre le monde i : vaisseau du monde précédent au niveau t, celui d’avant au niveau t+1 */
 const shipReq=i=>{const t=Math.min(PMAX-1,1+Math.floor((i-1)/4)),o=[{j:i-1,lv:t}];if(i>=2)o.push({j:i-2,lv:t+1});return o};
 const shipOk=i=>shipReq(i).every(q=>shipLvl(BODIES[q.j].id)>=q.lv);
-const lotOf=(u,l)=>Math.max(1,Math.round(UNITS[u].lot*l*(1+(R('lot')+(UNITS[u].home?RL(UNITS[u].home,'rec'):0))/100)));
+const lotOf=(u,l)=>{const bo=R('lot')+(UNITS[u].home?RL(UNITS[u].home,'rec'):0),b=UNITS[u].lot*l;return Math.max(1,bo>0?Math.ceil(b*(1+bo/100)-1e-9):Math.round(b))};
 function accrue(dt){if(dt<=0)return;
  for(let i=0;i<S.unlocked;i++){const b=BODIES[i],p=pendOf(b.id),h=capH(b.id);
   for(const r of b.res){const v=rate(r);if(v)p[r]=Math.min(v*h,(p[r]||0)+v*dt)}
@@ -1680,6 +1682,7 @@ function trainPanel(id,u,l){const U=UNITS[u],j=S.train[id+':'+u],n=lotOf(u,l),c=
  let h=`<div class="panel${U.home?' spec':''}"><div class="ph"><b class="bt">${uImg(u)}${U.home?U.n:'Entraînement'}</b><span class="lvb">Puissance de l’armée : ${fmt(power())}</span></div><p class="mut">${armyTxt()} · 1 ${U.one} = ${U.pw} de puissance</p>`;
  h+=j?`<p class="mut">${j.n} ${U.n.toLowerCase()} en formation</p>`+progHTML(j.end,j.dur,'tfin:'+u)
   :`<div class="needs">${costHTML(c,g)}${timeHTML(uTime(u,n))}</div><button class="btn big" data-act="train:${u}" data-cost='${JSON.stringify(c)}' data-gold="${g}">Entraîner ${n} ${U.n.toLowerCase()}</button>`;
+ if(view!=='army')h+=`<button class="btn ghost armlk" data-act="goto:army">Toutes les casernes · onglet Troupes</button>`;
  if(u==='soldat'&&!maxL(id,'usine'))h+=`<div class="req"><span class="mut">Les drones de combat se fabriquent dans un autre bâtiment :</span>${lnk('usine','Usine de drones')}</div>`;
  return h+'</div>'}
 function plotPanel(b){
@@ -2451,7 +2454,17 @@ const devOk=()=>{try{return localStorage.getItem('cc-dev')==='6996'}catch(e){ret
 let pinV='';function pinShow(){let o=$('#pin');if(!o){o=document.createElement('div');o.id='pin';o.className='pinov';document.body.appendChild(o)}pinV='';pinDraw()}
 function pinDraw(err){const o=$('#pin');if(!o)return;o.innerHTML=`<div class="pinb" role="dialog" aria-modal="true" aria-label="Code développeur"><b>Accès développeur</b><span class="pind${err?' err':''}">${[0,1,2,3].map(i=>`<i class="${i<pinV.length?'on':''}"></i>`).join('')}</span><small>${err?'Code incorrect':'Entre le code à 4 chiffres'}</small><div class="pink">${[1,2,3,4,5,6,7,8,9,'x',0,'<'].map(k=>`<button data-pin="${k}" aria-label="${k==='<'?'Effacer':k==='x'?'Annuler':k}">${k==='<'?'⌫':k==='x'?'✕':k}</button>`).join('')}</div></div>`}
 document.addEventListener('click',e=>{const k=e.target.closest('[data-pin]');if(!k)return;e.stopPropagation();const v=k.dataset.pin;if(v==='x'){$('#pin')?.remove();return}if(v==='<'){pinV=pinV.slice(0,-1);pinDraw();return}if(pinV.length<4)pinV+=v;if(pinV.length<4){pinDraw();return}if(pinV==='6996'){try{localStorage.setItem('cc-dev','6996')}catch(e){}$('#pin')?.remove();view='dev';render();$('#page').scrollTop=0}else{pinV='';pinDraw(1)}},true);
-const VIEWS={evt:vEvt,dev:vDev,col:vCol,ship:vShip,crew:vCrew,packs:vPacks,opts:vOpts,lab:vLab};
+
+function vArmy(){const lab=[['lot','Taille des lots'],['spow','Puissance des soldats'],['dpow','Puissance des drones'],['apow','Puissance de toute l’armée'],['scost','Coût des soldats'],['dcost','Coût des drones'],['stime','Temps d’entraînement'],['dtime','Temps de fabrication des drones']];
+ let h=`<div class="panel armh"><div class="ph"><b>Armée</b><span class="lvb">Puissance totale : ${fmt(power())}</span></div><div class="armt">${['soldat','drone'].map(u=>`<span><img src="art/misc/${u}.webp" alt=""><b>${fmt(S.army[u]||0)}</b><small>${UNITS[u].n}</small></span>`).join('')}${Object.keys(SPEC).filter(id=>S.army['u_'+id]).map(id=>`<span>${uImg('u_'+id).replace('bimg','')}<b>${fmt(S.army['u_'+id])}</b><small>${UNITS['u_'+id].n}</small></span>`).join('')}</div>
+ <p class="mut">Bonus du laboratoire : ${lab.map(([k,n])=>{const v=R(k);return v?`<span class="armb">${n} ${RK[k][2]==='-'||/coût|temps/i.test(n)?'−':'+'}${Math.round(v*10)/10} %</span>`:''}).join('')||'aucun pour l’instant'} <button class="btn ghost" data-act="goto:lab">Laboratoire</button></p></div>`;
+ BODIES.slice(0,S.unlocked).forEach(b=>{const id=b.id,cs=maxL(id,'caserne'),us=maxL(id,'usine'),U=UNITS['u_'+id],sp=U&&cs>=U.cl;
+  h+=`<h3 class="armw">${b.name}${cs?` · caserne niv. ${cs}`:''}${us?` · usine niv. ${us}`:''}</h3><div data-armsel="${id}">`;
+  if(!cs&&!us){h+=`<p class="mut">Pas encore de caserne ni d’usine ici. <button class="btn ghost" data-act="armgo:${id}">Aller à la colonie</button></p></div>`;return}
+  if(cs)h+=trainPanel(id,'soldat',cs);if(us)h+=trainPanel(id,'drone',us);if(sp)h+=trainPanel(id,'u_'+id,cs);else if(U&&cs)h+=`<p class="mut">${U.n} : caserne niveau ${U.cl} requise.</p>`;
+  h+='</div>'});
+ return h}
+const VIEWS={army:vArmy,evt:vEvt,dev:vDev,col:vCol,ship:vShip,crew:vCrew,packs:vPacks,opts:vOpts,lab:vLab};
 function evIcon(){const E=evActive(),ok=E&&['jardin','anniv','voiles','aerides','malvorn','chronides','solarques','nyx','solstice','abysses','machines','dragon','prisme'].includes(E.ev),u=ok?`art/evt/ico/${E.ev}.webp`:'icon2-192.png';const i=$('#evico');if(i){i.hidden=!ok;if(ok&&i.getAttribute('src')!==u)i.src=u}let l=document.querySelector('link[rel="icon"]');if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l)}if(l.getAttribute('href')!==u)l.href=u}
 function render(){if(view==='dev'&&!devOk())view='opts';collCheck();shopInit();try{evIcon()}catch(e){}
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));{const nb=document.getElementById('navEvt');if(nb)nb.classList.toggle('live',!!evActive())}
@@ -2463,11 +2476,11 @@ function render(){if(view==='dev'&&!devOk())view='opts';collCheck();shopInit();t
  if(view!=='dev'&&BODIES.findIndex(b=>b.id===shipSel)>=S.unlocked)shipSel='terre';
  if(view==='ship'||view==='dev')mountShip();
  if(view==='dev'){try{syncShip()}catch(e){}}
- {const T={sys:['CARTE STELLAIRE','SYSTÈME'],col:[S.pseudo?`CMDT ${S.pseudo.toUpperCase()} · COLONIE`:'CMDT · COLONIE',`COLONIE ${BY[sel].name.toUpperCase()}`],ship:[`CHANTIER ORBITAL · ${BY[shipSel].name.toUpperCase()}`,'ATELIER'],dev:['OUTILS','DÉVELOPPEMENT'],crew:['REGISTRE DE BORD','ÉQUIPAGE'],packs:['COMPTOIR','BOUTIQUE'],evt:['ÉVÉNEMENT EN COURS','ÉVÉNEMENT'],opts:['INVENTAIRE','STOCKS'],lab:['LABORATOIRE','RECHERCHE']}[view]||['COSMOS','COLONIES'];$('#hudK').textContent=T[0];$('#hudT').textContent=T[1]}
+ {const T={sys:['CARTE STELLAIRE','SYSTÈME'],col:[S.pseudo?`CMDT ${S.pseudo.toUpperCase()} · COLONIE`:'CMDT · COLONIE',`COLONIE ${BY[sel].name.toUpperCase()}`],ship:[`CHANTIER ORBITAL · ${BY[shipSel].name.toUpperCase()}`,'ATELIER'],dev:['OUTILS','DÉVELOPPEMENT'],crew:['REGISTRE DE BORD','ÉQUIPAGE'],packs:['COMPTOIR','BOUTIQUE'],evt:['ÉVÉNEMENT EN COURS','ÉVÉNEMENT'],opts:['INVENTAIRE','STOCKS'],lab:['LABORATOIRE','RECHERCHE'],army:['TROUPES','RECRUTEMENT']}[view]||['COSMOS','COLONIES'];$('#hudK').textContent=T[0];$('#hudT').textContent=T[1]}
  S.mast=S.mast||{};for(let k=0;k<S.unlocked;k++){const b=BODIES[k];if(!S.mast[b.id]&&mastered(b.id)){S.mast[b.id]=1;S.shards+=75;S.gold+=5000;save();setTimeout(()=>toast(`${b.name} maîtrisée ! Production ×1,5 sur ce monde, +5 % partout · +150 éclats · +5 000 or`),300)}}
  try{BODIES.forEach((b,k)=>{const o=byId[b.id];if(!o||!o.lab)return;const t=k<S.unlocked?mxTag(b.id):'',x=t?`${t} ${b.name}`:b.name;if(o.lab.textContent!==x)o.lab.textContent=x;o.lab.classList.toggle('mx',!!t)})}catch(e){}
  document.body.classList.toggle('railoff',!S.rail);
- $('#rail').innerHTML=BODIES.slice(0,S.unlocked).map(b=>{const R=b.res.filter(r=>(S.res[r]||0)>=1||b.id===sel);return R.length?`<div class="rg${b.id===sel?' cur':''}">${R.map(r=>`<button data-act="opts" aria-label="${RES[r].n} (${b.name})"><img src="${RI(r)}" alt=""><span data-res="${r}"></span></button>`).join('')}</div>`:''}).join('')+`<div class="rg ra">${['soldat','drone'].map(u=>`<button data-act="opts" aria-label="${UNITS[u].n||u}"><img src="art/misc/${u}.webp" alt=""><span data-army="${u}"></span><small>${u==='soldat'?'soldats':'drones'}</small></button>`).join('')+Object.keys(SPEC).filter(id=>S.army['u_'+id]).map(id=>{const u='u_'+id;return `<button data-act="opts" aria-label="${UNITS[u].n}">${uImg(u).replace('bimg','')}<span data-army="${u}"></span><small>${UNITS[u].sh}</small></button>`}).join('')}</div>`;
+ $('#rail').innerHTML=BODIES.slice(0,S.unlocked).map(b=>{const R=b.res.filter(r=>(S.res[r]||0)>=1||b.id===sel);return R.length?`<div class="rg${b.id===sel?' cur':''}">${R.map(r=>`<button data-act="opts" aria-label="${RES[r].n} (${b.name})"><img src="${RI(r)}" alt=""><span data-res="${r}"></span></button>`).join('')}</div>`:''}).join('')+`<div class="rg ra">${['soldat','drone'].map(u=>`<button data-act="goto:army" aria-label="${UNITS[u].n||u}"><img src="art/misc/${u}.webp" alt=""><span data-army="${u}"></span><small>${u==='soldat'?'soldats':'drones'}</small></button>`).join('')+Object.keys(SPEC).filter(id=>S.army['u_'+id]).map(id=>{const u='u_'+id;return `<button data-act="goto:army" aria-label="${UNITS[u].n}">${uImg(u).replace('bimg','')}<span data-army="${u}"></span><small>${UNITS[u].sh}</small></button>`}).join('')}</div>`;
  live()}
 function live(){
  const t=now(),all=s=>document.querySelectorAll(s);
@@ -2571,7 +2584,8 @@ document.addEventListener('click',e=>{
   (z3?C3.scr:PLOTS).forEach((p,i)=>{const d=Math.pow(px-p[0],2)+Math.pow((py-p[1]+(z3?0:.06))*r.height/r.width,2);if(d<bd){bd=d;best=i}});
   if(best>=0){if(mv!==null){mvTo(best);return}plot=best;picker=null;hl=null;demo=-1;render()}return}
  const el=e.target.closest('[data-act]');if(!el)return;
- const[a,x,y]=el.dataset.act.split(':');CBC=null;if(!devOk()&&(['ff','all','max10','shards'].includes(a)||/^dev/.test(a)))return;tick();setTimeout(()=>{try{tutTick()}catch(e){}},0);
+ {const as=el.closest('[data-armsel]');if(as&&view==='army'&&BY[as.dataset.armsel])sel=as.dataset.armsel}
+ const[a,x,y]=el.dataset.act.split(':');CBC=null;if(a==='armgo'){sel=x;plot=null;view='col';render();$('#page').scrollTop=0;return}if(!devOk()&&(['ff','all','max10','shards'].includes(a)||/^dev/.test(a)))return;tick();setTimeout(()=>{try{tutTick()}catch(e){}},0);
  const col=colOf(sel),p=col[plot],T=now();
  if(a==='close')lockSel=null;
  else if(a==='mvstart'){if(p&&p.t!=='qg'){mv=plot;demo=-1;render();$('#page').scrollTop=0}return}
