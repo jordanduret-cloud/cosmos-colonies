@@ -700,6 +700,7 @@ details.lockd{margin-top:10px;border-top:1px solid rgba(255,255,255,.08)}details
 .rdmg{font-size:34px;font-weight:900;color:#ffb37a;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(255,140,60,.6)}.rhp{height:10px;background:rgba(255,255,255,.08);margin:8px 0 4px;overflow:hidden}.rhp i{display:block;height:100%;width:var(--a);background:linear-gradient(90deg,#ff3b5c,#ff8a5c);animation:rhp 1s ease-out 1s forwards}@keyframes rhp{to{width:var(--b)}}.rkill{margin-top:6px;text-align:center;font-weight:900;letter-spacing:.16em;color:#ffd76a;text-shadow:0 0 16px #ffb648;animation:rk .6s 2s both}@keyframes rk{from{transform:scale(2);opacity:0}}
 .rgains{display:flex;flex-wrap:wrap;gap:8px}.rgn{display:flex;flex-direction:column;align-items:center;min-width:74px;padding:6px;background:rgba(255,215,106,.07);border:1px solid rgba(255,215,106,.35);opacity:0;transform:scale(.6);animation:rgn .35s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--g)}@keyframes rgn{to{opacity:1;transform:none}}.rgn .ico{width:30px;height:30px;object-fit:contain}.rgn b{color:#ffe7a8;font-variant-numeric:tabular-nums}.rgn small{font-size:9.5px;opacity:.7;text-align:center}
 @media (prefers-reduced-motion:reduce){.rst,.rgn,.rhp i,.rkill{animation:none;opacity:1;transform:none}.rhp i{width:var(--b)}}
+.wahp{margin:8px 0;padding:8px 10px;border:1px solid rgba(255,170,90,.45);background:rgba(255,140,60,.07);font-size:12px}.wahp b{color:#ffc58a}.wahp .bar{display:block;height:6px;margin:6px 0 2px;background:rgba(255,255,255,.08)}.wahp .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a3d,#ffd76a)}.wahp small{opacity:.7}
 .v3soon{margin-top:14px;padding:12px;background:rgba(16,28,52,.7);border:1px solid rgba(255,211,106,.3)}.v3soon h3{margin:0 0 8px;font-family:var(--disp);font-size:11px;letter-spacing:.16em;color:#ffd36a}.v3soon .sn{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(120,170,230,.15)}.v3soon .sn:first-of-type{border-top:0}.v3soon img{width:38px;height:52px;object-fit:contain;flex:none}.v3soon span{flex:1;min-width:0;display:flex;flex-direction:column}.v3soon b{font-family:var(--disp);font-size:13px;color:#eaf3ff}.v3soon small{color:#9fb3cc;font-size:11px}.v3soon em{font-style:normal;font-family:var(--disp);font-weight:700;color:#ffd36a;font-size:12.5px;white-space:nowrap}
 #news{position:fixed;inset:0;z-index:300;background:rgba(3,6,14,.78);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-left,0px))}#news .nwb{max-width:420px;width:100%;max-height:85vh;overflow:auto;padding:20px;background:linear-gradient(160deg,#101d38,#0a1226);border:1px solid rgba(70,225,255,.4);box-shadow:0 0 40px rgba(70,225,255,.18)}#news small{font-family:var(--disp);letter-spacing:.18em;color:#46e1ff;font-size:10.5px}#news h2{margin:4px 0 12px;font-family:var(--disp);color:#fff;font-size:22px}#news ul{margin:0 0 16px;padding-left:18px;display:flex;flex-direction:column;gap:9px;color:#cfe0f5;font-size:13px;line-height:1.45}#news b{color:#fff}#news .btn{width:100%}
 .v3chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
@@ -1312,7 +1313,12 @@ const CHARS=[
  {id:'cos-vesperion',art:'art/cos-vesperion-card.webp',n:"Vespérion",job:"L’Étoile du Soir",g:'m',k:'alien',rar:'e',type:'ship',val:24,set:'cos',bio:"Il apparaît chaque soir le premier. Il aime être regardé."},
  {id:'cos-scintille',art:'art/cos-scintille-card.webp',n:"Scintille",job:"La Princesse des Étoiles Filantes",g:'f',k:'alien',rar:'r',type:'ship',val:17,set:'cos',bio:"Elle surfe sur les étoiles filantes. Elle ne sait jamais où elle va atterrir."},
  {id:'cos-mira',art:'art/cos-mira-card.webp',n:"Mira",job:"L’Étoile Variable",g:'f',k:'alien',rar:'r',type:'stock',val:6,set:'cos',bio:"Elle brille, s'éteint, brille encore. Son cœur bat comme une étoile."},
- {id:'cos-orbis',art:'art/cos-orbis-card.webp',n:"Orbis",job:"La Reine aux Mille Lunes",g:'f',k:'alien',rar:'r',type:'prod',val:20,set:'cos',bio:"Ses lunes ne tournent pas autour d'une planète. Elles tournent autour d'elle."},
+ {id:'wah-wawhalyde',n:"Wawhalyde",job:"Le Grand Ingénieur-Forgeron",g:'m',k:'h',rar:'l',type:'army',val:58,set:'wawha',bio:"Il a bâti la première forge orbitale à mains nues. Puis il a bâti les mains."},
+{id:'wah-wawhaldur',n:"Wawhaldur",job:"Artificier des canons à plasma",g:'m',k:'h',rar:'e',type:'army',val:33,set:'wawha',bio:"Il dit que chaque canon a une voix. Les siens hurlent."},
+{id:'wah-halydrik',n:"Halydrik",job:"Ingénieur de siège",g:'m',k:'h',rar:'e',type:'army',val:31,set:'wawha',bio:"Il ne frappe jamais à une porte. Il la recalcule."},
+{id:'wah-wahlgrim',n:"Wahlgrim",job:"Mécano des exosquelettes",g:'m',k:'h',rar:'e',type:'army',val:30,set:'wawha',bio:"Il répare les armures de combat en pleine bataille, entre deux obus."},
+{id:'wah-lydewahl',n:"Lydewahl",job:"Architecte des tourelles",g:'m',k:'h',rar:'e',type:'army',val:32,set:'wawha',bio:"Ses tourelles se déploient avant que l’ennemi ait fini de viser."},
+{id:'cos-orbis',art:'art/cos-orbis-card.webp',n:"Orbis",job:"La Reine aux Mille Lunes",g:'f',k:'alien',rar:'r',type:'prod',val:20,set:'cos',bio:"Ses lunes ne tournent pas autour d'une planète. Elles tournent autour d'elle."},
  {id:'cos-cephea',art:'art/cos-cephea-card.webp',n:"Céphéa",job:"La Danseuse de la Nébuleuse",g:'f',k:'alien',rar:'r',type:'gold',val:20,set:'cos',bio:"Elle danse sur les nuages de gaz. Ils retiennent leur souffle pour la porter."},
  {id:'cos-halo',art:'art/cos-halo-card.webp',n:"Halo",job:"Le Gardien des Anneaux",g:'m',k:'alien',rar:'r',type:'army',val:18,set:'cos',bio:"Il garde les anneaux de sa planète. Personne ne passe sans son accord."},
  {id:'cos-astralys',art:'art/cos-astralys-card.webp',n:"Astralys",job:"La Nageuse du Vide",g:'f',k:'alien',rar:'r',type:'ship',val:17,set:'cos',bio:"Elle nage dans l'espace comme d'autres dans un lac."},
@@ -2298,12 +2304,13 @@ const CSETS=[
  {id:'machines',n:'Peuple Axiomes',f:c=>c.ev==='machines',k:'army',v:12,t:'Allié des Axiomes'},
  {id:'neo',n:'Recrues Horizon',f:c=>c.set==='neo',k:'gold',v:10,t:'Pionnier de l’Horizon'},
  {id:'cos',n:'Panthéon cosmique',f:c=>c.set==='cos',k:'prod',v:12,t:'Élu du Panthéon'},
+ {id:'wawha',n:'Ingénieurs Wawhalyde',f:c=>c.set==='wawha',k:'army',v:10,t:'Frère de la Forge'},
  {id:'rc',n:'Tous les communs',rar:'c',k:'prod',v:3},{id:'rr',n:'Tous les rares',rar:'r',k:'army',v:3},
  {id:'re',n:'Tous les épiques',rar:'e',k:'gold',v:5},{id:'rl',n:'Tous les légendaires',rar:'lu',k:'crew',v:5},{id:'rx',n:'Tous les célestes',rar:'x',k:'shard',v:10}];
 [...new Set(ALLC().map(c=>c.ev).filter(Boolean))].forEach(e=>{if(!CSETS.some(x=>x.id===e))CSETS.splice(5,0,{id:e,n:'Peuple '+pplName(e)[0],f:c=>c.ev===e,k:'prod',v:10,t:'Ami du peuple '+pplName(e)[0]});if(!PBON[e])PBON[e]=['prod',6]});
-const setPool=st=>CHARS.filter(c=>!c.hidden&&(st.rar?st.rar.includes(c.rar)&&!(c.set==='neo'&&!neoOn())&&!(c.set==='cos'&&!cosOn()):st.f(c)));
+const setPool=st=>CHARS.filter(c=>!c.hidden&&(st.rar?st.rar.includes(c.rar)&&!(c.set==='neo'&&!neoOn())&&!(c.set==='cos'&&!cosOn())&&!(c.set==='wawha'&&!S.wawha):st.f(c)));
 const MAXSH={c:2,r:4,e:8,l:15,u:25,x:40};
-const relOk=c=>!(c.set==='neo'&&!neoOut())&&!(c.set==='cos'&&!cosOn());
+const relOk=c=>!(c.set==='neo'&&!neoOut())&&!(c.set==='cos'&&!cosOn())&&!(c.set==='wawha'&&!S.wawha);
 const pcDone=c=>{const k=c.ev||c.set||'std';return !!(S.coll&&S.coll[k])},pcCol=c=>c.set==='neo'?'#46e1ff':c.set==='cos'?'#ffd36a':c.ev?pplName(c.ev)[1]:'#7fd0ff';
 const trioOf=w=>{const q=slotsOf(w).map(id=>id&&CH[id]);return q.length>=3&&q.every(Boolean)&&q.every(c=>pplOf(c)===pplOf(q[0]))?pplOf(q[0]):null};
 const pplCount=()=>{const o={};for(const w in S.slots){const p=trioOf(w);if(p)o[p]=(o[p]||0)+1}return o};
@@ -2312,14 +2319,15 @@ function CB(k){const t=performance.now();if(!CBC||t-CBT>800){CBT=t;CBC={};const 
  CSETS.forEach(st=>{if(S.coll[st.id])add(st.k,st.v)});const pc=pplCount();for(const p in pc){const B=PBON[p];if(B)add(B[0],Math.min(2,pc[p])*B[1])}}
  return CBC[k]||0}
 const duoB=w=>{const q=slotsOf(w),a=q[0]&&CH[q[0]],b=q[1]&&CH[q[1]];return a&&b&&pplOf(a)===pplOf(b)?15:0};
-function collCheck(){mastCheck();S.coll=S.coll||{};CSETS.forEach(st=>{if(S.coll[st.id])return;const P=setPool(st);if(P.length&&P.every(c=>S.crew[c.id])){S.coll[st.id]=1;S.shards=(S.shards||0)+50;CBC=null;save();setTimeout(()=>toast(`Collection complète : ${st.n} ! ${cbTxt(st.k,st.v)} pour toujours${st.t?` · titre « ${st.t} »`:''} · +100 éclats`),500)}})}
+const WAHP=25000;function wahCheck(){if(S.wawha||!S.crew)return;let pw=0;try{pw=power()}catch(e){return}if(pw<WAHP)return;S.wawha=1;const ids=CHARS.filter(c=>c.set==='wawha').map(c=>c.id);GIFTQ=[];ids.forEach(evGive);GIFTQ=null;save();toast('Ta puissance d’armée dépasse 25 000 : les ingénieurs Wawhalyde rejoignent ta flotte !');giftShow(ids,'Les ingénieurs Wawhalyde te rejoignent !')}
+function collCheck(){mastCheck();wahCheck();S.coll=S.coll||{};CSETS.forEach(st=>{if(S.coll[st.id])return;const P=setPool(st);if(P.length&&P.every(c=>S.crew[c.id])){S.coll[st.id]=1;S.shards=(S.shards||0)+50;CBC=null;save();setTimeout(()=>toast(`Collection complète : ${st.n} ! ${cbTxt(st.k,st.v)} pour toujours${st.t?` · titre « ${st.t} »`:''} · +100 éclats`),500)}})}
 const trapKey=()=>{const P=setPool(CSETS[0]).filter(c=>!c.wave),have=P.filter(c=>S.crew[c.id]).length;return{have,need:P.length,ok:!!(S.coll&&S.coll.std)||have>=P.length}};
 /* talents uniques des commandants légendaires, ultra et célestes */
 const TALCAT=[['dmg','Dégâts'],['res','Ressources'],['dur','Missions rapides'],['loss','Moins de pertes']];
 const talV=(c,k)=>{const T=TAL[c.id];if(!T)return 0;const o=T[2];return k==='dmg'?(o.dmg||1)-1+((o.first||1)-1)*.3:k==='res'?Math.max(o.res||1,o.gold||1,o.sh||1)-1:k==='dur'?(o.dur?1-o.dur:0):k==='loss'?(o.loss!==undefined?1-o.loss:0):0};
 const TAL={
  seraphine:['Arsenal total','+80 % de dégâts contre les gardiens',{dmg:1.8}],
- ragna:['Ligne de feu','+50 % de dégâts contre les gardiens',{dmg:1.5}],
+ ragna:['Ligne de feu','+50 % de dégâts contre les gardiens',{dmg:1.5}],'wah-wawhalyde':['Forge de guerre','+70 % de dégâts contre les gardiens et 30 % de pertes en moins',{dmg:1.7,loss:.7}],
  omnis:['Calcul parfait','missions plus courtes de 40 %',{dur:.6}],
  iruka:['Prédiction des marées','+60 % de ressources rapportées par les missions',{res:1.6}],
  darius:['Filon d’or','ressources des missions ×1,8',{res:1.8}],
@@ -2479,6 +2487,7 @@ document.addEventListener('click',e=>{const k=e.target.closest('[data-pin]');if(
 
 function vArmy(){const lab=[['lot','Taille des lots'],['spow','Puissance des soldats'],['dpow','Puissance des drones'],['apow','Puissance de toute l’armée'],['scost','Coût des soldats'],['dcost','Coût des drones'],['stime','Temps d’entraînement'],['dtime','Temps de fabrication des drones']];
  let h=`<div class="panel armh"><div class="ph"><b>Armée</b><span class="lvb">Puissance totale : ${fmt(power())}</span></div><div class="armt">${['soldat','drone'].map(u=>`<span><img src="art/misc/${u}.webp" alt=""><b>${fmt(S.army[u]||0)}</b><small>${UNITS[u].n}</small></span>`).join('')}${Object.keys(SPEC).filter(id=>S.army['u_'+id]).map(id=>`<span>${uImg('u_'+id).replace('bimg','')}<b>${fmt(S.army['u_'+id])}</b><small>${UNITS['u_'+id].n}</small></span>`).join('')}</div>
+ ${S.wawha?'':`<p class="wahp"><b>Ingénieurs Wawhalyde</b> · 5 personnages (4 épiques, 1 légendaire) rejoignent ta flotte à ${fmt(WAHP)} de puissance d’armée.<span class="bar"><i style="width:${Math.min(100,power()/WAHP*100)}%"></i></span><small>${fmt(power())} / ${fmt(WAHP)}</small></p>`}
  <p class="mut">Bonus du laboratoire : ${lab.map(([k,n])=>{const v=R(k);return v?`<span class="armb">${n} ${RK[k][2]==='-'||/coût|temps/i.test(n)?'−':'+'}${Math.round(v*10)/10} %</span>`:''}).join('')||'aucun pour l’instant'} <button class="btn ghost" data-act="goto:lab">Laboratoire</button></p></div>`;
  BODIES.slice(0,S.unlocked).forEach(b=>{const id=b.id,cs=maxL(id,'caserne'),us=maxL(id,'usine'),U=UNITS['u_'+id],sp=U&&cs>=U.cl;
   h+=`<h3 class="armw">${b.name}${cs?` · caserne niv. ${cs}`:''}${us?` · usine niv. ${us}`:''}</h3><div data-armsel="${id}">`;
