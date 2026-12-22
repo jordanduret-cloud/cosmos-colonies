@@ -1740,10 +1740,10 @@ function crewSlots(w,role){
 function trainPanel(id,u,l){const U=UNITS[u],j=S.train[id+':'+u],n=lotOf(u,l),c=uCost(id,u,n),g=uGold(u,n);
  let h=`<div class="panel${U.home?' spec':''}"><div class="ph"><b class="bt">${uImg(u)}${U.home?U.n:'Entraînement'}</b><span class="lvb">Puissance de l’armée : ${fmt(power())}</span></div><p class="mut">${armyTxt()} · 1 ${U.one} = ${U.pw} de puissance</p>`;
  const lb=R('lot')+(U.home?RL(U.home,'rec'):0),base=Math.round(U.lot*l),pb=R(u==='drone'?'dpow':'spow'),ab=bonus('ship','army')+R('apow')+CB('army'),gain=Math.floor(n*U.pw*(1+pb/100)*(1+ab/100)),cb=u==='drone'?R('dcost'):u==='soldat'?R('scost'):0,tb=R(u==='drone'?'dtime':'stime');
- const rec=`<div class="trc"><div class="trn"><small>CE LOT</small><b>${fmt(n)}</b><span>${U.n.toLowerCase()}</span></div><div class="trd">
-  <span>Base (niv. ${l}) <b>${fmt(base)}</b></span>
-  <span class="${lb?'on':''}">Bonus taille des lots <b>${lb?'+'+Math.round(lb)+' %':'—'}</b></span>
-  <span class="${pb||ab?'on':''}">Puissance gagnée <b>+${fmt(gain)}</b>${pb||ab?` <small>(${pb?'+'+Math.round(pb)+' % unité':''}${pb&&ab?', ':''}${ab?'+'+Math.round(ab)+' % armée':''})</small>`:''}</span>
+ const rec=`<div class="trc"><div class="trn"><small>TU RECRUTES</small><b>+${fmt(n)}</b><span>${U.n.toLowerCase()} en plus</span></div><div class="trd">
+  <span>Lot de base (niv. ${l}) <b>${fmt(base)} ${U.one}${base>1?'s':''}</b></span>
+  <span class="${lb?'on':''}">Bonus labo : unités en plus <b>${lb?'+'+fmt(n-base)+' ('+Math.round(lb)+' %)':'—'}</b></span>
+  <span class="on">Ces ${fmt(n)} unités ajoutent <b>+${fmt(gain)} de puissance</b>${pb||ab?` <small>chaque unité compte plus grâce aux bonus : ${pb?'+'+Math.round(pb)+' % par unité':''}${pb&&ab?', ':''}${ab?'+'+Math.round(ab)+' % sur toute l’armée':''}</small>`:''}</span>
   ${cb?`<span class="on">Coût réduit <b>−${Math.round(cb)} %</b></span>`:''}${tb?`<span class="on">Temps réduit <b>−${Math.round(tb)} %</b></span>`:''}</div></div>`;
  h+=j?`<p class="mut">${j.n} ${U.n.toLowerCase()} en formation</p>`+progHTML(j.end,j.dur,'tfin:'+u)
   :rec+`<div class="needs">${costHTML(c,g)}${timeHTML(uTime(u,n))}</div><button class="btn big" data-act="train:${u}" data-cost='${JSON.stringify(c)}' data-gold="${g}">Entraîner ${n} ${U.n.toLowerCase()}</button>`;
