@@ -2051,7 +2051,7 @@ function badgePanel(){mastCheck();const K=EVKEYS.filter(k=>evPool(k).length),m=K
  return `<details class="v3coll"><summary><span>Badges de peuple · ${c}/${K.length} complets · ${m.length} maîtres</span><i aria-hidden="true">›</i></summary><p class="mut">Badge de collection : possède tous les personnages d’un peuple. Badge de maître : tous au niveau 10, avec une bannière à ton nom.</p>${m.map(banHTML).join('')}<div class="bdgg">${K.map(k=>bdgHTML(k)).join('')}</div></details>`}
 /* modes de jeu */
 const BOSSMS=[[.1,'10 %','100 jetons + 15 éclats',{tok:100,sh:15}],[.2,'20 %','150 jetons + 2 accélérateurs de 1 h',{tok:150,h1:2}],[.3,'30 %','200 jetons + Pack de l’événement',{tok:200,pk:'ev'}],[.4,'40 %','250 jetons + 30 éclats',{tok:250,sh:30}],[.5,'50 %','300 jetons + 2 accélérateurs de 8 h',{tok:300,h8:2}],[.6,'60 %','350 jetons + Pack élite',{tok:350,pk:'elite'}],[.7,'70 %','400 jetons + 50 éclats',{tok:400,sh:50}],[.8,'80 %','450 jetons + Pack de l’événement',{tok:450,pk:'ev'}],[.9,'90 %','500 jetons + 3 accélérateurs de 8 h',{tok:500,h8:3}],[1,'100 %','800 jetons + Pack Nova',{tok:800,pk:'nova'}]];
-const RAGEI=new Set([]);
+const RAGEI=new Set(['nyx','solstice','solarques','aerides','chronides','prisme','abysses','dragon','voiles','machines','malvorn','jardin']);
 const RAGEMS=f=>Array.from({length:10},(_,i)=>i<9?[(i+1)/10,(i+1)*10+' %',`${60+20*f} jetons + ${5+2*f} éclats`,{tok:60+20*f,sh:5+2*f}]:[1,'100 %',`${300*f} jetons + Pack de l’événement`,{tok:300*f,pk:'ev'}]);
 const bossMS=p=>p.form?RAGEMS(p.form):BOSSMS;
 function bossCharge(s){const p=s.p,per=8*36e5;while(p.ch<3&&now()-p.chT>=per){p.ch++;p.chT+=per}if(p.ch>=3)p.chT=now()}
@@ -2061,7 +2061,7 @@ function evAct(a,x){const E=evActive();if(!E)return;const s=evState(E),p=s.p,m=e
   const parts=powParts(),ls=Math.round((S.army.soldat||0)*(.03+Math.random()*.04)),ld=Math.round((S.army.drone||0)*(.01+Math.random()*.03));S.army.soldat=Math.max(0,(S.army.soldat||0)-ls);S.army.drone=Math.max(0,(S.army.drone||0)-ld);
   const ms=[],after=[];S.rec=S.rec||{};if(d>(S.rec.hit||0)){S.rec.hit=d;S.rec.hitEv=E.ev}p.top=(p.top||[]).concat({d,t:now(),f:p.form||0}).sort((a,b)=>b.d-a.d).slice(0,5);if(p.dmg>=p.hp&&(p.form||0)+1>(S.rec.form||0))S.rec.form=(p.form||0)+1;evDq('assaut');bossMS(p).forEach((q,i)=>{if(p.dmg>=p.hp*q[0]&&!p.ms.includes(i)){p.ms.push(i);ms.push(`Palier ${q[1]} atteint : ${evMsTxt(E,q[2])}`);
    const r=q[3]||{};s.tok+=r.tok||0;if(r.sh)S.shards+=r.sh;if(r.h1)S.tk.h1+=r.h1;if(r.h8)S.tk.h8+=r.h8;if(r.pk){const k=r.pk==='ev'?'ev:'+E.ev:r.pk;after.push(()=>openPack(k,1))}}});
-  save();render();batShow({E,P0,rf,m,d,before,hp:p.hp,tk,ls,ld,parts,ms,after});return}
+  save();render();batShow({E,P0,rf,m,d,before,hp:p.hp,tk,ls,ld,parts,ms,after,form:p.form||0});return}
  if(a==='wave'||a==='room'||a==='give')evDq('assaut');
  if(a==='wave'){const due=Math.min(evLenD(E),evDay(E))-p.won;if(due<1)return;const n=p.won+1,req=Math.round(p.p0*Math.pow(1.12,n-1)),pw=power()*m;
   if(pw>=req){p.won=n;p.last='win';const tk=40+n*6+(n%5===0?150:0);s.tok+=tk;save();toast(`Vague ${n} repoussée ! +${tk} jetons${n%5===0?' (vague majeure)':''}`)}
@@ -3436,7 +3436,7 @@ function evPackRow(E,n,c,b,mx,s){const pe=pplName(E.ev)[0],col=pplName(E.ev)[1],
  return `<div class="evpk" style="--ec:${col}"><img class="evpki" src="${pkImg('ev:'+E.ev)}" alt="Pack ${pe}"><div class="evpkb"><b>${n}</b><small>4 cartes, uniquement des personnages ${pe} · ${L.filter(x=>S.crew[x.id]).length}/${L.length} possédés</small>
  <div class="evpkl">${L.map(x=>`<button class="evpkc${S.crew[x.id]?'':' no'}" data-act="czoom:${x.id}" style="--rc:var(--${x.rar})" aria-label="${x.n}">${x.art?`<img src="${tArt(x)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${cArt(x)}'">`:'?'}</button>`).join('')}</div>
  <div class="evpka"><button class="pkvb2" data-act="pkview:ev:${E.ev}">Chances et détails</button><button class="btn" data-act="evbuy:pack" ${b>=mx||s.tok<c?'disabled':''}>${c} <img class="evti" src="art/evt/jeton.webp" alt="jetons"></button></div></div></div>`}
-function batShow(o){const E=o.E,pe=pplName(E.ev)[0],img=SGNAME[E.ev]?`art/evt/sg-${E.ev}.webp`:pkImg('ev:'+E.ev),pb=o.before/o.hp,pa=Math.min(o.before+o.d,o.hp)/o.hp;
+function batShow(o){const E=o.E,pe=pplName(E.ev)[0],img=SGNAME[E.ev]?((o.form&&RAGEI.has(E.ev))?`art/evt/sgr-${E.ev}.webp`:`art/evt/sg-${E.ev}.webp`):pkImg('ev:'+E.ev),pb=o.before/o.hp,pa=Math.min(o.before+o.d,o.hp)/o.hp;
  let B=document.getElementById('bat');if(B)B.remove();B=document.createElement('div');B.id='bat';B.setAttribute('role','dialog');B.setAttribute('aria-label','Assaut');
  const hits=[.12,.18,.14,.22,.34],T=[];
  B.innerHTML=`<div class="btw"><div class="btb sc"><img src="art/evt/bat-armee.webp" alt="" data-boss="${img}"><span class="btn2">${SGNAME[E.ev]||'Super gardien'}</span><div class="bthp"><i style="width:${(100-pb*100).toFixed(2)}%"></i><em></em></div><div class="btfx"></div></div>
