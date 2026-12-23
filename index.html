@@ -1651,9 +1651,12 @@ function pendInfo(id){const b=BY[id],p=pendOf(id),h=capH(id),parts=[];let pct=0;
 function collect(id){const b=BY[id],p=pendOf(id);let n=0;
  for(const r of b.res){const v=Math.floor(p[r]||0);if(v){S.res[r]=(S.res[r]||0)+v;p[r]-=v;n+=v}}
  const c=Math.floor(p.cr||0);if(c){S.gold+=c;p.cr-=c;n+=c}return n}
+/* Les mondes lointains réclament aussi du fer et du silicium de la Terre */
+function earthAdd(id,c,base){if(id==='terre'||!base)return c;const i=Math.max(1,BODIES.findIndex(x=>x.id===id)),f=1+.12*i;c.fer=(c.fer||0)+Math.round(base*.6*f);c.silicium=(c.silicium||0)+Math.round(base*.4*f);return c}
 function bCost(id,t,L){const b=BY[id],d=BT[t],n=L?0:countT(id,t),m=costMult(id)*Math.pow(d.g,L)*Math.pow(1.5,n),c={};
  c[b.res[0]]=Math.round(d.base[0]*m);
  if(d.base[1]&&!(t==='ext1'&&!L&&!n)&&!(t==='qg'&&L<2)&&!(t==='ext0'&&L<2&&!countT(id,'ext1')))c[b.res[1]]=Math.round(d.base[1]*m);
+ earthAdd(id,c,(c[b.res[0]]||0));
  return c}
 const bTime=(id,t,L)=>Math.round(20*Math.pow(L+1,2.6)*BT[t].tf*Math.max(.3,1-(bonus(id,'build')+R('build')+RL(id,'cbuild'))/100))*1000;
 const bName=(b,t)=>BT[t].n||`Extracteur de ${RES[b.res[+t[3]]].n.toLowerCase()}`;
@@ -1662,7 +1665,7 @@ function reqs(id,t){const d=BT[t],o=[];if((d.qg||0)>qgL(id))o.push({t:'qg',s:`${
  for(const k in d.req||{})if(maxL(id,k)<d.req[k])o.push({t:k,s:`${bName(BY[id],k)} niv. ${d.req[k]}`});return o}
 const lnk=(t,s)=>`<button class="lnk" data-act="goreq:${t}">${s}<i>›</i></button>`;
 function pCost(id,k,L){const b=BY[id],m=Math.pow(1.6,L-1)*costMult('ship'),c={},d=SP[k];
- if(d.c[0])c[b.res[0]]=Math.round(d.c[0]*m);if(d.c[1])c[b.res[1]]=Math.round(d.c[1]*m);return c}
+ if(d.c[0])c[b.res[0]]=Math.round(d.c[0]*m);if(d.c[1])c[b.res[1]]=Math.round(d.c[1]*m);return earthAdd(id,c,c[b.res[0]]||c[b.res[1]]||0)}
 const pGold=L=>40*L;
 const pTime=(k,L)=>{const sj=Math.max(0,BODIES.findIndex(b=>b.id===shipSel));return Math.round(1800*Math.pow(L,1.5)*SP[k].tf*(1+.15*sj)*Math.max(.25,1-R('ptime')/100))*1000};
 const VOYT=24*36e5;
