@@ -1629,7 +1629,7 @@ const GARD={sable:['La Reine-Scarabée de Verre','Un scarabée colossal aux ély
 const bIdx=id=>BODIES.findIndex(b=>b.id===id),oBase=id=>15*Math.pow(1.65,wIdx(id));
 const upw=u=>UNITS[u].pw*(1+R(u==='drone'?'dpow':'spow')/100)*(1+(bonus('ship','army')+R('apow')+CB('army'))/100);
 const tPow=army=>Object.keys(army).reduce((a,u)=>a+(UNITS[u]?(army[u]||0)*upw(u):0),0);
-const GIMG=new Set(['terre','lune','mars','proxima','charon','pluton','triton','titania','eris','encelade','titan','callisto','ganymede','europe','io','ceres','vesta','mercure','venus','phobos','tr1b','tr1c','tr1d','tr1e','tr1f','tr1g','tr1h']);
+const GIMG=new Set(['saru','terre','lune','mars','proxima','charon','pluton','triton','titania','eris','encelade','titan','callisto','ganymede','europe','io','ceres','vesta','mercure','venus','phobos','tr1b','tr1c','tr1d','tr1e','tr1f','tr1g','tr1h']);
 const gWeak=id=>{const i=bIdx(id);return i?'u_'+BODIES[i-1].id:'drone'};
 /* gardiens : environ 10 assauts avec une bonne composition ; pertes réduites si on envoie son point faible */
 const gHP=id=>Math.round(5000*Math.pow(1.65,wIdx(id)));
