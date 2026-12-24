@@ -727,6 +727,18 @@ details.lockd{margin-top:10px;border-top:1px solid rgba(255,255,255,.08)}details
 .c3w{display:block;font-size:9.5px;font-weight:700;letter-spacing:.06em;color:#8fe6ff;text-transform:uppercase;margin:1px 0}.fwh{margin:6px 0;padding:6px 8px;border:1px solid rgba(255,215,106,.4);background:rgba(255,215,106,.07);font-size:12px}.fwh b{color:#ffd76a}.ch.fw{border-color:#ffd76a!important;box-shadow:0 0 12px rgba(255,215,106,.35) inset}
 .v3chips.ppl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.v3chips.ppl::-webkit-scrollbar{display:none}.v3chips.ppl button{flex:none;white-space:nowrap}.v3chips.ppl small{opacity:.7;font-size:.85em;margin-left:3px}
 .langb{display:flex;gap:8px;flex-wrap:wrap}.langb .btn{flex:1;min-width:90px}
+/* couleur du monde dans l'onglet Colonie */
+.wchips button{display:inline-flex;align-items:center;gap:6px;padding:0 12px 0 7px;border-color:rgba(var(--pr),.55)!important;background:rgba(var(--pr),.12)!important;color:#eef6ff}
+.wchips button .wico{width:22px;height:22px;flex:none;filter:drop-shadow(0 0 4px rgba(var(--pr),.7))}
+.wchips button.on{background:var(--pc)!important;border-color:var(--pc)!important;color:#06101a}
+.wchips button.on .wico{filter:drop-shadow(0 0 3px rgba(0,0,0,.6))}
+body.wcol #hudT{color:var(--wc);text-shadow:0 0 14px rgba(var(--wr),.6)}
+body.wcol #page .panel:not(.spec):not(.v3exp):not(.kzi),body.wcol #page .scene,body.wcol #page .row,body.wcol #page .slot{border-color:rgba(var(--wr),.42)}
+body.wcol #page .panel:not(.spec):not(.v3exp):not(.kzi){background:linear-gradient(160deg,rgba(var(--wr),.14),rgba(9,16,30,.94) 58%)}
+body.wcol #page .panel::before{background:var(--wc);box-shadow:0 0 10px var(--wc)}
+body.wcol #page .scene{box-shadow:0 0 26px rgba(var(--wr),.28)}
+body.wcol #page h2{color:#fff;text-shadow:0 0 16px rgba(var(--wr),.55)}
+body.wcol #page .cy{color:var(--wc);border-color:rgba(var(--wr),.6)}
 .v3soon{margin-top:14px;padding:12px;background:rgba(16,28,52,.7);border:1px solid rgba(255,211,106,.3)}.v3soon h3{margin:0 0 8px;font-family:var(--disp);font-size:11px;letter-spacing:.16em;color:#ffd36a}.v3soon .sn{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(120,170,230,.15)}.v3soon .sn:first-of-type{border-top:0}.v3soon img{width:38px;height:52px;object-fit:contain;flex:none}.v3soon span{flex:1;min-width:0;display:flex;flex-direction:column}.v3soon b{font-family:var(--disp);font-size:13px;color:#eaf3ff}.v3soon small{color:#9fb3cc;font-size:11px}.v3soon em{font-style:normal;font-family:var(--disp);font-weight:700;color:#ffd36a;font-size:12.5px;white-space:nowrap}
 #news{position:fixed;inset:0;z-index:300;background:rgba(3,6,14,.78);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-left,0px))}#news .nwb{max-width:420px;width:100%;max-height:85vh;overflow:auto;padding:20px;background:linear-gradient(160deg,#101d38,#0a1226);border:1px solid rgba(70,225,255,.4);box-shadow:0 0 40px rgba(70,225,255,.18)}#news small{font-family:var(--disp);letter-spacing:.18em;color:#46e1ff;font-size:10.5px}#news h2{margin:4px 0 12px;font-family:var(--disp);color:#fff;font-size:22px}#news ul{margin:0 0 16px;padding-left:18px;display:flex;flex-direction:column;gap:9px;color:#cfe0f5;font-size:13px;line-height:1.45}#news b{color:#fff}#news .btn{width:100%}
 .v3chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
@@ -752,14 +764,14 @@ details.lockd{margin-top:10px;border-top:1px solid rgba(255,255,255,.08)}details
 .v3cbot>span{font-size:12px;color:#d9e6ff}
 .btn.v3shb{height:48px;display:flex;align-items:center;justify-content:center;gap:8px;color:#120a2a;font-weight:800;letter-spacing:.12em;background:linear-gradient(135deg,#fff,#9ff6ff 45%,#c08cff);box-shadow:0 0 28px rgba(159,246,255,.6)}
 .btn.v3shb .shd{width:16px;height:18px}
-.v3free{display:flex;align-items:center;gap:10px;padding:8px 10px;background:linear-gradient(90deg,rgba(70,225,255,.16),rgba(8,14,28,.92));border:1px solid rgba(70,225,255,.5);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.v3free{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 10px;background:linear-gradient(90deg,rgba(70,225,255,.16),rgba(8,14,28,.92));border:1px solid rgba(70,225,255,.5);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .v3ring{--p:0%;width:56px;height:56px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#46e1ff 0 var(--p),rgba(255,255,255,.1) var(--p) 100%)}
 .v3ring>span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#06101f}
 .v3ring img{width:34px;filter:drop-shadow(0 0 8px rgba(70,225,255,.6))}
 .v3fm{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
 .v3fm b{font-family:var(--disp);font-weight:800;font-size:14px}
 .v3fm .pkc{justify-content:flex-start;flex-wrap:wrap;margin:0;font-size:11px}
-.btn.v3fb{height:44px;padding:0 12px;font-size:12px;white-space:nowrap}
+.btn.v3fb{height:40px;padding:0 12px;font-size:13px;white-space:nowrap}.v3free .v3fb{flex:1 1 100%;width:100%;margin:0;clip-path:none}
 .v3pk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .v3pk{position:relative;overflow:hidden;padding:8px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:1px solid;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
 .v3pk.el{background:linear-gradient(180deg,rgba(255,182,72,.2),rgba(10,14,28,.96));border-color:rgba(255,182,72,.6)}
@@ -1877,7 +1889,7 @@ function mastPanel(id){const c=S.col[id]||[],p=c.filter(Boolean),ty=Object.keys(
 function vCol(){return mvBanner()+vCol0()}
 function vCol0(){
  const b=BY[sel],col=colOf(sel),busy=col.filter(p=>p&&p.end).length,used=col.filter(Boolean).length;
- let h=`<div class="chips">${colB().map(v=>`<button class="${v.id===sel?'on':''}${mastered(v.id)?' mst':''}" data-act="planet:${v.id}">${mxTag(v.id)?mxTag(v.id)+' ':''}${v.name}</button>`).join('')}</div>
+ let h=`<div class="chips wchips">${colB().map(v=>`<button class="${v.id===sel?'on':''}${mastered(v.id)?' mst':''}" style="--pc:${wcol(v.id)};--pr:${wrgb(v.id)}" data-act="planet:${v.id}"><img class="wico" src="${pIco(v.id)}" alt="">${mxTag(v.id)?mxTag(v.id)+' ':''}${v.name}</button>`).join('')}</div>
  ${mastPanel(b.id)}${b.sp?`<div class="panel kzi"><b>🌿 Kōzan · monde caché</b><p class="mut">Kōzan, la Planète des Singes, est un monde secret caché derrière Neptune. Il n’apparaît sur aucune carte : son passage ne s’ouvre que lorsque la Terre est maîtrisée à 100 % (centre de commandement et tous ses bâtiments au niveau maximum). On n’y va donc pas en expédition, et Kōzan n’a pas de vaisseau.</p><p class="mut">Ses ressources, le bambou d’acier et le jade, ne viennent que d’ici. Maîtrise Kōzan à 100 % à son tour pour débloquer le Pack du Shogunat et recruter ses samouraïs singes.</p></div>`:''}<div class="v3rib">${b.res.map(id=>`<div class="v3rc"><img src="${RI(id)}" alt=""><div><b data-res="${id}"></b><span data-rate="${id}"></span></div><small>${RES[id].n}</small></div>`).join('')}</div>
  <div class="scene"><canvas id="surf" aria-label="Colonie de ${b.name} : touche une parcelle pour construire"></canvas><i class="v3aur" aria-hidden="true"></i><button class="c3t" data-act="col3d" aria-label="Basculer la vue 2D ou 3D">${c3on()?'Vue 2D':'Vue 3D'}</button><div class="scap"><h2>${b.name}</h2><div class="kind">${b.kind}</div></div>
  <div class="v3g"><span class="cy">OUVRIERS <b>${busy}/${BUILDERS}</b></span><span class="rd">PUISSANCE <b>${fmt(power())}</b></span><span class="gr">PARCELLES <b>${used}/${NPLOT}</b></span>${mastered(sel)?'<span class="mx">♛ MONDE MAÎTRISÉ · TOUT AU MAX</span>':''}</div>
@@ -2644,7 +2656,7 @@ function render(){if(view==='dev'&&!devOk())view='opts';collCheck();shopInit();t
  if(view!=='dev'&&!inCol(BODIES.findIndex(b=>b.id===shipSel)))shipSel='terre';
  if(view==='ship'||view==='dev')mountShip();
  if(view==='dev'){try{syncShip()}catch(e){}}
- {const T={sys:['CARTE STELLAIRE','SYSTÈME'],col:[S.pseudo?`CMDT ${S.pseudo.toUpperCase()} · COLONIE`:'CMDT · COLONIE',`COLONIE ${BY[sel].name.toUpperCase()}`],ship:[`CHANTIER ORBITAL · ${BY[shipSel].name.toUpperCase()}`,'ATELIER'],dev:['OUTILS','DÉVELOPPEMENT'],crew:['REGISTRE DE BORD','ÉQUIPAGE'],packs:['COMPTOIR','BOUTIQUE'],evt:['ÉVÉNEMENT EN COURS','ÉVÉNEMENT'],opts:['INVENTAIRE','STOCKS'],lab:['LABORATOIRE','RECHERCHE'],army:['TROUPES','RECRUTEMENT']}[view]||['COSMOS','COLONIES'];$('#hudK').textContent=T[0];$('#hudT').textContent=T[1]}
+ {const T={sys:['CARTE STELLAIRE','SYSTÈME'],col:[S.pseudo?`CMDT ${S.pseudo.toUpperCase()} · COLONIE`:'CMDT · COLONIE',`COLONIE ${BY[sel].name.toUpperCase()}`],ship:[`CHANTIER ORBITAL · ${BY[shipSel].name.toUpperCase()}`,'ATELIER'],dev:['OUTILS','DÉVELOPPEMENT'],crew:['REGISTRE DE BORD','ÉQUIPAGE'],packs:['COMPTOIR','BOUTIQUE'],evt:['ÉVÉNEMENT EN COURS','ÉVÉNEMENT'],opts:['INVENTAIRE','STOCKS'],lab:['LABORATOIRE','RECHERCHE'],army:['TROUPES','RECRUTEMENT']}[view]||['COSMOS','COLONIES'];$('#hudK').textContent=T[0];$('#hudT').textContent=T[1];const wc=view==='col';document.body.classList.toggle('wcol',wc);if(wc){document.body.style.setProperty('--wc',wcol(sel));document.body.style.setProperty('--wr',wrgb(sel))}}
  S.mast=S.mast||{};for(const k of colIdx()){const b=BODIES[k];if(!S.mast[b.id]&&mastered(b.id)){S.mast[b.id]=1;S.shards+=75;S.gold+=5000;save();setTimeout(()=>toast(`${b.name} maîtrisée ! Production ×1,5 sur ce monde, +5 % partout · +75 éclats · +5 000 or`),300);if(b.id==='saru')setTimeout(()=>toast('Kōzan est maîtrisée : le Pack du Shogunat est disponible dans la Boutique !'),4500)}}
  S.spw=S.spw||{};if(!S.spw.saru&&mastered('terre')){S.spw.saru=1;colOf('saru');S.res.bambou=(S.res.bambou||0)+1500;S.res.jade=(S.res.jade||0)+1000;S.gold+=1000;save();setTimeout(()=>{toast('Un passage s’ouvre derrière Neptune… La Planète des Singes, Kōzan, rejoint tes colonies !');try{kzShow()}catch(e){}},1200);try{syncLocks()}catch(e){}}
  try{BODIES.forEach((b,k)=>{const o=byId[b.id];if(!o||!o.lab)return;const t=inCol(k)?mxTag(b.id):'',x=t?`${t} ${b.name}`:b.name;if(o.lab.textContent!==x)o.lab.textContent=x;o.lab.classList.toggle('mx',!!t)})}catch(e){}
@@ -3293,6 +3305,18 @@ void main(){float id=part(vP);float b=0.0;for(int i=0;i<6;i++){if(abs(float(i)-i
 /* paliers visuels du vaisseau : chaque niveau ajoute des effets (réacteurs, circuits, anneaux, bouclier et escorte, aura dorée) */
 const SHC={saru:0xff5a4a,terre:0x5fd9ff,lune:0xdfe6ff,mars:0xff7a4a,phobos:0xb08a6a,venus:0xffd27a,mercure:0xffe0a0,ceres:0xe6c27a,vesta:0x9aa8ff,io:0xffd24a,europe:0x7fe8ff,ganymede:0x9fd0ff,callisto:0xb0a8ff,titan:0xffb547,encelade:0xe8faff,titania:0x9fe6f0,triton:0x8fb0ff,pluton:0xffc8a0,charon:0xc89aff,eris:0xffffff,proxima:0xc08cff,tr1b:0xff6a3a,tr1c:0xffb08a,tr1d:0xffc890,tr1e:0x7fe0a0,tr1f:0x7fb0ff,tr1g:0xdff4ff,tr1h:0xb4a0ff};
 const PCOL={};BODIES.forEach(b=>PCOL[b.id]=b.col);
+/* couleur typique et icône de chaque monde */
+const WCOL={terre:'#3fb6ff',lune:'#c9d4ea',mars:'#ff6a3a',phobos:'#d0925a',venus:'#ffbe3a',mercure:'#ff9a4a',ceres:'#d8c79a',vesta:'#a68cff',io:'#e4ef3a',europe:'#6fe3ff',ganymede:'#4a92ff',callisto:'#8f7cff',titan:'#ffa02a',encelade:'#c4f6ff',titania:'#d58cff',triton:'#ff8fc4',pluton:'#ffb38a',charon:'#8fa2d8',eris:'#e8eeff',proxima:'#ff4a7a',tr1b:'#ff5a1a',tr1c:'#e8b07a',tr1d:'#ffc070',tr1e:'#5fe08a',tr1f:'#4a8cff',tr1g:'#9fe8ff',tr1h:'#b08cff',saru:'#7fd04a'};const wcol=id=>WCOL[id]||'#46e1ff',wrgb=id=>{const h=wcol(id).slice(1);return [0,2,4].map(k=>parseInt(h.substr(k,2),16)).join(',')};
+const PICO={};function pIco(id){if(PICO[id])return PICO[id];const b=BY[id];if(!b)return '';try{
+ const T=document.createElement('canvas');T.width=128;T.height=64;const x=T.getContext('2d');let sd=7;for(const ch of id)sd=(sd*31+ch.charCodeAt(0))>>>0;const rnd=()=>(sd=(sd*1664525+1013904223)>>>0)/4294967296;
+ x.fillStyle=b.col;x.fillRect(0,0,128,64);
+ if(b.bands)for(let y=0;y<64;y+=2+rnd()*4){x.globalAlpha=.25+rnd()*.4;x.fillStyle=rnd()<.6?b.col2:'#000';x.fillRect(0,y,128,1+rnd()*3)}
+ else for(let i=0;i<130;i++){x.globalAlpha=.1+rnd()*.35;x.fillStyle=rnd()<.65?b.col2:rnd()<.5?'#000':'#fff';const w=2+rnd()*12;x.beginPath();x.ellipse(rnd()*128,rnd()*64,w,w*(.3+rnd()*.5),rnd()*3,0,7);x.fill()}
+ x.globalAlpha=1;if(b.caps){x.fillStyle='#fff';x.fillRect(0,0,128,4);x.fillRect(0,60,128,4)}
+ const src=x.getImageData(0,0,128,64).data,N=64,C=document.createElement('canvas');C.width=C.height=N;const y=C.getContext('2d'),im=y.createImageData(N,N),d=im.data,R=N/2-3;
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const dx=(i+.5-N/2)/R,dy=(j+.5-N/2)/R,r2=dx*dx+dy*dy;if(r2>1)continue;const dz=Math.sqrt(1-r2),lon=Math.atan2(dx,dz)+.6,lat=Math.asin(dy),u=((lon/(2*Math.PI)+.5)%1+1)%1,v=lat/Math.PI+.5,si=(Math.min(63,Math.floor(v*64))*128+Math.min(127,Math.floor(u*128)))*4,L=Math.max(.16,(-dx*.55-dy*.55+dz*.75)*1.05+.1),k=(j*N+i)*4;for(let c=0;c<3;c++)d[k+c]=Math.min(255,src[si+c]*L);d[k+3]=r2>.93?Math.round(255*(1-r2)/.07):255}
+ y.putImageData(im,0,0);y.globalCompositeOperation='lighter';const g=y.createRadialGradient(N/2,N/2,R*.78,N/2,N/2,R*1.08);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(${wrgb(id)},.75)`);y.fillStyle=g;y.beginPath();y.arc(N/2,N/2,R+2,0,7);y.fill();
+ return PICO[id]=C.toDataURL()}catch(e){return ''}}
 const VTIER=['Hologramme','Coque assemblée','Réacteurs allumés et feux de position','Circuits d’énergie lumineux','Anneaux de propulsion et traînées de plasma','Bouclier d’énergie et drones d’escorte','Aura stellaire et finitions dorées'];
 let shipFx=null;
 function glowTex(){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
