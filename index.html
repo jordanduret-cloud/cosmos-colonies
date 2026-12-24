@@ -884,7 +884,7 @@ body.wcol #page .cy{color:var(--wc);border-color:rgba(var(--wr),.6)}
 .v3rc span{font-family:var(--mono);font-size:9.5px;color:#7ff0b0}
 .v3rc small{position:absolute;right:8px;top:5px;font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:#8fa6c8;text-transform:uppercase}
 .v3aur{position:absolute;left:-60px;right:-60px;top:8px;height:80px;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(127,240,176,.2),rgba(70,225,255,.14) 40%,transparent 70%);animation:v3aur 9s ease-in-out infinite}
-.v3g{position:absolute;left:10px;top:70px;display:flex;flex-direction:column;gap:5px;pointer-events:none}
+.v3g{position:static;display:flex;flex-wrap:wrap;gap:5px;margin-top:-2px}.v3g span{flex:1 1 auto;justify-content:center}
 .v3g span{display:flex;gap:6px;padding:4px 9px 4px 7px;font-family:var(--mono);font-size:10px;color:#cfe6ff;border-left:2px solid}
 .v3g .cy{border-color:#46e1ff;background:linear-gradient(90deg,rgba(70,225,255,.22),rgba(6,14,28,.82))}.v3g .cy b{color:#46e1ff}
 .v3g .rd{border-color:#ff6b7d;background:linear-gradient(90deg,rgba(255,107,125,.22),rgba(6,14,28,.82))}.v3g .rd b{color:#ff9aa6}
@@ -1958,8 +1958,7 @@ function vCol0(){
  let h=`<div class="chips wchips">${colB().map(v=>`<button class="${v.id===sel?'on':''}${mastered(v.id)?' mst':''}" style="--pc:${wcol(v.id)};--pr:${wrgb(v.id)}" data-act="planet:${v.id}"><img class="wico" src="${pIco(v.id)}" alt="">${mxTag(v.id)?mxTag(v.id)+' ':''}${v.name}</button>`).join('')}</div>
  ${mastPanel(b.id)}<div class="v3rib">${b.res.map(id=>`<div class="v3rc"><img src="${RI(id)}" alt=""><div><b data-res="${id}"></b><span data-rate="${id}"></span></div><small>${RES[id].n}</small></div>`).join('')}</div>
  <div class="scene"><canvas id="surf" aria-label="Colonie de ${b.name} : touche une parcelle pour construire"></canvas><i class="v3aur" aria-hidden="true"></i><button class="c3t" data-act="col3d" aria-label="Basculer la vue 2D ou 3D">${c3on()?'Vue 2D':'Vue 3D'}</button><div class="scap"><h2>${b.name}</h2><div class="kind">${b.kind}</div></div>
- <div class="v3g"><span class="cy">OUVRIERS <b>${busy}/${BUILDERS}</b></span><span class="rd">PUISSANCE <b>${fmt(power())}</b></span><span class="gr">PARCELLES <b>${used}/${NPLOT}</b></span>${mastered(sel)?'<span class="mx">♛ MONDE MAÎTRISÉ · TOUT AU MAX</span>':''}</div>
- <button class="v3col" data-act="collect" aria-label="Récolter la production de ${b.name}"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></span><small>RÉCOLTER</small></button></div>`;
+ <button class="v3col" data-act="collect" aria-label="Récolter la production de ${b.name}"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></span><small>RÉCOLTER</small></button></div><div class="v3g"><span class="cy">OUVRIERS <b>${busy}/${BUILDERS}</b></span><span class="rd">PUISSANCE <b>${fmt(power())}</b></span><span class="gr">PARCELLES <b>${used}/${NPLOT}</b></span>${mastered(sel)?'<span class="mx">♛ MONDE MAÎTRISÉ · TOUT AU MAX</span>':''}</div>`;
  {const pp=plot!=null?col[plot]:null;if(plot==null||!pp){h+=sitePanel(b)+plotPanel(b)}else{h+=plotPanel(b)+sitePanel(b)}}
  h+=`${b.sp&&b.id!=='saru'?hwInfo(b):''}${b.id==='saru'?`<div class="panel kzi"><b>🌿 Kōzan · monde caché</b><p class="mut">Kōzan, la Planète des Singes, est un monde secret caché derrière Neptune. Il n’apparaît sur aucune carte : son passage ne s’ouvre que lorsque la Terre est maîtrisée à 100 % (centre de commandement et tous ses bâtiments au niveau maximum). On n’y va donc pas en expédition, et Kōzan n’a pas de vaisseau.</p><p class="mut">Ses ressources, le bambou d’acier et le jade, ne viennent que d’ici. Maîtrise Kōzan à 100 % à son tour pour débloquer le Pack du Shogunat et recruter ses samouraïs singes.</p></div>`:''}${b.sp?mxPanel(b.id):''}`;
  h+=`<div class="panel store mini"><div><b>Production en attente</b><div class="bar"><i data-pbar="${b.id}"></i></div><span class="mut" data-ptxt="${b.id}"></span></div><button class="btn" data-act="collect" data-pbtn="${b.id}">Récolter</button></div>`;
@@ -3219,7 +3218,7 @@ function c3m3(key){const C=C3;if(C.m3[key]!==undefined)return C.m3[key];C.m3[key
 function c3obj(q,i,b){/* objet affiché sur la parcelle : modèle 3D si disponible, sinon illustration debout */
  const C=C3,big=i===QG;
  if(!q)return null;
- if(q.l){const mk=b.id+'-'+q.t;if(M3D[mk]){const m=c3m3(mk);if(m){const o=new THREE.Mesh(m.G,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.75,metalness:.08}));const s=(big?3.6:2.7)/Math.max(m.w,m.h*.8);o.scale.setScalar(s);o.position.y=.1;o.userData.spin=1;return o}}
+ if(q.l){const mk=b.id+'-'+q.t;if(M3D[mk]){const m=c3m3(mk);if(m){const o=new THREE.Mesh(m.G,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.75,metalness:.08,flatShading:M3F(mk)}));const s=(big?3.6:2.7)/Math.max(m.w,m.h*.8);o.scale.setScalar(s);o.position.y=.1;o.userData.spin=1;return o}}
   let u,crop=null;if(BSET.has(b.id)&&BORD.includes(q.t)){u=`art/bat/atlas-${b.id}.webp`;const h=BH[b.id][BORD.indexOf(q.t)];crop={x:BORD.indexOf(q.t),sy:(256-h)>>1,sh:h}}else u=batImg(b.id,q.t);
   const base=c3tex(u);if(!base.cc.ok)return 'wait';let t=base;
   if(crop){t=base.clone();t.cc={own:1};t.needsUpdate=true;t.repeat.set(1/9,crop.sh/256);t.offset.set(crop.x/9,1-(crop.sy+crop.sh)/256)}
@@ -3367,7 +3366,7 @@ const SHIPK=['coque','moteur','reacteur','soute','bouclier','nav'];
 let shipMat=null,shipModel=null,shipName='',shipBusy='';const mflames=[];
 const PSET=new Set(['lune','mars','triton','titania','ganymede','encelade','titan','europe','io','vesta','ceres','mercure','venus','proxima','eris','charon','pluton','callisto','phobos','tr1b','tr1c','tr1d','tr1e','tr1f','tr1g','tr1h']),partImg=k=>PSET.has(shipSel)?`art/ship/${shipSel}/${k}.webp`:`art/ship/${k}.webp`;
 const PORD=['coque','moteur','reacteur','soute','bouclier','nav'],partHtml=k=>PSET.has(shipSel)?`<i class="patl" style="background-image:url(art/ship/atlas-${shipSel}.webp);background-position:${PORD.indexOf(k)*20}% 50%"></i>`:`<img src="art/ship/${k}.webp" alt="">`;
-const M3D={'lune-qg':'models/bat/lune-qg.json'},M3C={};
+const M3D={'lune-qg':'models/bat/lune-qg.json'},M3C={};['qg','ext0','ext1','depot','comptoir','caserne','labo','chantier','usine'].forEach(t=>M3D['terre-'+t]=`models/bat/terre-${t}.json`);const M3F=k=>/^terre-/.test(k);
 function view3d(k){const d=document.createElement('div');d.className='fullimg v3d';d.setAttribute('role','dialog');d.setAttribute('aria-label','Bâtiment en 3D');d.innerHTML=`<canvas></canvas><p>Chargement…</p><button data-act="fullclose" aria-label="Fermer">×</button>`;document.body.appendChild(d);
  const cv=d.querySelector('canvas'),tip=d.querySelector('p'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputEncoding=THREE.sRGBEncoding;
  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);sc.add(new THREE.HemisphereLight(0xdfe8ff,0x2a2018,.9));const L=new THREE.DirectionalLight(0xffffff,1.1);L.position.set(3,5,4);sc.add(L);
