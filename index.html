@@ -1625,7 +1625,10 @@ const shipOf=id=>S.ships[id]||(S.ships[id]={parts:{},job:null});
 const shipLvl=id=>Math.min(...Object.keys(SP).map(k=>shipOf(id).parts[k]||0));
 const labLvl=()=>colB().reduce((m,b)=>Math.max(m,maxL(b.id,'labo')),0);
 const labSum=()=>colB().reduce((m,b)=>m+sumL(b.id,'labo'),0);
-const power=()=>Math.floor((Object.keys(UNITS).reduce((a,u)=>a+(S.army[u]||0)*UNITS[u].pw*(1+R(u==='drone'?'dpow':'spow')/100),0)+CHARS.reduce((a,c)=>a+(S.crew[c.id]?3*stOf(c.id).c:0),0)*(1+R('cbt')/100))*(1+(bonus('ship','army')+R('apow')+CB('army'))/100));
+const powerOf=A=>Math.floor((Object.keys(UNITS).reduce((a,u)=>a+(A[u]||0)*UNITS[u].pw*(1+R(u==='drone'?'dpow':'spow')/100),0)+CHARS.reduce((a,c)=>a+(S.crew[c.id]?3*stOf(c.id).c:0),0)*(1+R('cbt')/100))*(1+(bonus('ship','army')+R('apow')+CB('army'))/100));
+const power=()=>powerOf(S.army);
+/* puissance affichée en haut : les troupes parties en mission comptent jusqu’au résultat */
+const powerTot=()=>{const A={...S.army};for(const o of S.ops||[])for(const u in o.send||{})A[u]=(A[u]||0)+o.send[u];return powerOf(A)};
 const armyTxt=()=>`${fmt(S.army.soldat)} soldat${S.army.soldat>1?'s':''} · ${fmt(S.army.drone)} drone${S.army.drone>1?'s':''} de combat`+Object.keys(SPEC).map(id=>{const u='u_'+id,n=S.army[u]||0;return n?` · ${fmt(n)} ${UNITS[u].n.toLowerCase()}`:''}).join('');
 /* ===== Opérations militaires : expéditions et gardiens ===== */
 const OPT=[['Épave à fouiller','#7fd0ff'],['Avant-poste pirate','#ff7a5a'],['Anomalie à étudier','#c49bff'],['Convoi à escorter','#ffd27a'],['Nid de créatures','#8fe08a'],['Signal de détresse','#ff9ad5']];
@@ -2791,7 +2794,7 @@ function render(){if(view==='dev'&&!devOk())view='opts';collCheck();shopInit();t
  live()}
 function live(){
  const t=now(),all=s=>document.querySelectorAll(s);
- $('#cred').textContent=fmt(S.gold);all('[data-army]').forEach(e=>e.textContent=fmt(S.army[e.dataset.army]||0));$('#pw').textContent=fmt(power());
+ $('#cred').textContent=fmt(S.gold);all('[data-army]').forEach(e=>e.textContent=fmt(S.army[e.dataset.army]||0));$('#pw').textContent=fmt(powerTot());
  $('#navPacks').classList.toggle('dot',pkN(t)>0);
  let any=0,mx=0;for(const i of colIdx()){const p=pendInfo(BODIES[i].id);if(p.txt)any=1;mx=Math.max(mx,p.pct)}
  const ca=$('#collectAll');ca.hidden=!(view==='sys'&&any&&!lockSel);ca.textContent=`Tout récolter · stockage ${Math.round(mx*100)} %`;
