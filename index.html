@@ -1771,7 +1771,7 @@ function opsPanel(b){if(S.unlocked<3)return `<div class="panel ops lockp"><b>�
  if(S.reps&&S.reps.length)h+=`<div class="replist"><b>Rapports de mission</b>${S.reps.slice(0,5).map((r,i)=>`<button class="repi${r.seen?'':' new'}" data-act="rep:${i}"><span>${r.k==='boss'?(r.kill?'♛ Victoire':'⚔ Assaut'):'🛰 Mission'} · ${BY[r.w]?BY[r.w].name:r.w}${r.k==='boss'?` · ${fmt(r.dmg||0)} dégâts`:''}</span><small>${new Date(r.t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${r.seen?'':' · nouveau'}</small></button>`).join('')}</div>`;
  else if(S.olog&&S.olog.length)h+=`<div class="olog">${S.olog.map(x=>`<p>${x}</p>`).join('')}</div>`;
  return h+`</div>`}
-const NEEDT=[0,25,400,3000,15000,60000],needPower=i=>Math.ceil((i<NEEDT.length?NEEDT[Math.max(1,i)]:60000*Math.pow(1.75,i-5))*(1-R('need')/100));
+const NEEDT=[0,25,400,3000,15000,80000],needPower=i=>Math.ceil((i<NEEDT.length?NEEDT[Math.max(1,i)]:400000*Math.pow(1.75,i-6))*(1-R('need')/100));
 /* pour atteindre le monde i : vaisseau du monde précédent au niveau t, celui d’avant au niveau t+1 */
 const shipReq=i=>{const t=Math.min(PMAX-1,1+Math.floor((i-1)/4)),o=[{j:i-1,lv:t}];if(i>=2)o.push({j:i-2,lv:t+1});return o};
 const shipOk=i=>shipReq(i).every(q=>shipLvl(BODIES[q.j].id)>=q.lv);
