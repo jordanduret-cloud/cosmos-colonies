@@ -991,7 +991,9 @@ body.wcol #page .cy{color:var(--wc);border-color:rgba(var(--wr),.6)}
 .pk-cards.n5>.pk-slot{grid-column:span 2}
 .pk-cards.n5>.pk-slot:nth-child(4){grid-column:2/span 2}
 .pk-cards.n5 .pk-slot .tag{font-size:10px}
-#ov.pk .pk-cards.nmany{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;top:calc(env(safe-area-inset-top,0px) + 120px);bottom:calc(env(safe-area-inset-bottom,0px) + 140px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-content:start;padding:4px 2px 20px;touch-action:pan-y;z-index:3}
+#ov.pk .pk-cards.nmany{display:none}
+#ov.pk.s-cards .pk-cards.nmany{display:grid}
+#ov.pk .pk-cards.nmany{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;top:calc(env(safe-area-inset-top,0px) + 120px);bottom:calc(env(safe-area-inset-bottom,0px) + 140px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-content:start;padding:4px 2px 20px;touch-action:pan-y;z-index:3}
 .pk-cards.nmany .pk-slot .tag{font-size:10px}
 .v3team::-webkit-scrollbar{display:none}
 
