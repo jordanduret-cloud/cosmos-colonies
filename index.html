@@ -991,6 +991,8 @@ body.wcol #page .cy{color:var(--wc);border-color:rgba(var(--wr),.6)}
 .pk-cards.n5>.pk-slot{grid-column:span 2}
 .pk-cards.n5>.pk-slot:nth-child(4){grid-column:2/span 2}
 .pk-cards.n5 .pk-slot .tag{font-size:10px}
+#ov.pk .pk-cards.nmany{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;top:calc(env(safe-area-inset-top,0px) + 120px);bottom:calc(env(safe-area-inset-bottom,0px) + 140px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-content:start;padding:4px 2px 20px;touch-action:pan-y;z-index:3}
+.pk-cards.nmany .pk-slot .tag{font-size:10px}
 .v3team::-webkit-scrollbar{display:none}
 
 .pk-front .cmax,.lg-front .cmax{display:block;height:100%}
@@ -2883,7 +2885,7 @@ function packShow(kind,got){
   <button class="pk-pack" data-act="pkopen" aria-label="Ouvrir le pack"><img src="${pkImg(kind)}" alt=""></button>
   <div class="pk-streaks">${Array.from({length:12},(_,i)=>`<i style="--a:${i*30+8}deg;--d:${(i%5)*.09}s"><b></b></i>`).join('')}</div>
   <p class="pk-hint">Touche le pack pour l’ouvrir</p>
-  <div class="pk-cards${got.length>3?' n5':''}">${got.map((g,i)=>`<div class="pk-slot r-${g.c.rar}" style="--rc:var(--${g.c.rar});--i:${i}"><button class="pk-card" data-act="pkflip:${i}" aria-label="Retourner la carte ${i+1}"><span class="pk-in"><span class="pk-back"></span><span class="pk-front">${card(g.c,true,true)}</span></span></button><span class="tag">${g.tag}</span></div>`).join('')}</div>
+  <div class="pk-cards${got.length>8?' nmany':got.length>3?' n5':''}">${got.map((g,i)=>`<div class="pk-slot r-${g.c.rar}" style="--rc:var(--${g.c.rar});--i:${i}"><button class="pk-card" data-act="pkflip:${i}" aria-label="Retourner la carte ${i+1}"><span class="pk-in"><span class="pk-back"></span><span class="pk-front">${card(g.c,true,true)}</span></span></button><span class="tag">${g.tag}</span></div>`).join('')}</div>
   <div class="pk-foot"><button class="btn ghost" data-act="pkall">Tout révéler</button><button class="btn big" data-act="ovclose">Continuer</button></div>
   <button class="pk-skip" data-act="pkskip" aria-label="Passer les animations">Passer <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5l9 7-9 7zM13 5l9 7-9 7z"/></svg></button>
   <div class="pk-flash"></div><div class="pk-leg" hidden></div>`;
