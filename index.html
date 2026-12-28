@@ -772,6 +772,7 @@ body.wcol #page .cy{color:var(--wc);border-color:rgba(var(--wr),.6)}
 .bsdif{flex:none;font-size:9.5px;font-family:var(--disp);letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;color:var(--bc);border:1px solid var(--bc)}.bsdif.d1{--bc:#7be0a0}.bsdif.d2{--bc:#ffb547}.bsdif.d3{--bc:#ff5a5a}
 .bschips{display:flex;flex-wrap:wrap;gap:3px}.bschips span{font-size:10.5px;padding:1px 6px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);white-space:nowrap}
 .bsgoatt{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;margin-top:2px;font-family:var(--disp);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#ff6a4a,#c8281e);border:none;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);box-shadow:0 0 14px rgba(255,90,60,.35)}.bsgoatt img{width:22px;height:22px;object-fit:contain}.bsgoatt:disabled{filter:grayscale(1);opacity:.45}
+.bsdoc img{width:64px;height:64px;object-fit:contain}.bsdocon{display:flex;gap:10px;align-items:center;margin-top:6px}.bsdocon img{width:56px;height:56px;object-fit:contain}.bsdocon p{margin:0}
 .bstest .btn{flex:1 1 140px;font-size:11px}
 .bsset h3{margin:4px 0}.bslab{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mut);margin:10px 0}.bslab input{font:inherit;font-size:15px;padding:9px 10px;background:rgba(0,0,0,.35);color:var(--ink,#e8f0ff);border:1px solid var(--line)}
 .bsdec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 12px}.bsdec button{padding:0;border:2px solid transparent;background:none;cursor:pointer;position:relative;color:#fff}.bsdec button.on{border-color:var(--acc,#46e1ff)}.bsdec img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.bsdec span{position:absolute;left:0;right:0;bottom:0;font-size:10px;padding:3px;background:rgba(0,0,0,.65)}
@@ -2893,7 +2894,7 @@ const bsCost=(t,l)=>{const g=Math.round(BSB[t].g*Math.pow(1.75,l)*(t==='centre'?
 const bsTime=(t,l)=>Math.round(300*Math.pow(1.6,l)*(t==='centre'?1.5:1)*Math.max(.3,1-R('build')/100))*1000;
 const bsImg=(t,l)=>{const a=l<=4?1:l<=8?2:3;
  if(BSAGEIMG.has(a+'-'+t))return `art/bas/a${a}-${t}.webp`;if(t==='wall')return `art/bas/wall${a}.webp`;if(t==='tur')return `art/bas/tur${a}.webp`;return BSOLD.includes(t)?`art/bas/d-${t}.webp`:''};
-const BSAGEIMG=new Set([]); /* rempli quand les planches d'âges arrivent */
+const BSAGEIMG=new Set([1,2,3].flatMap(a=>Object.keys(BSB).map(t=>a+'-'+t))); /* rempli quand les planches d'âges arrivent */
 const bsIco=(t,l,cls='')=>{const u=bsImg(t,l);return u?`<img class="${cls}" src="${u}" alt="">`:`<span class="bse ${cls}">${BSB[t].e}</span>`};
 /* --------- personnages : caractéristiques de combat --------- */
 const BSRV={c:1,r:1.6,e:2.6,l:4,u:5.5,x:7.5};
@@ -2969,7 +2970,7 @@ function vBas(){if(!bsOn())return head('Bastion','Verrouillé')+`<div class="pan
    else h+=`${bsNeeds(x.t,x.l)}`;
    h+=`<div class="bsact">${!job&&x.l<mx?`<button class="bsup" data-act="bsup:${bsSel}">⬆ Niveau ${x.l+1}</button>`:''}${x.t!=='centre'&&!job?`<button class="bsdel" data-act="bsdel:${bsSel}">Démolir</button>`:''}</div></div>`}
   else if(bsOpen(bsSel)){h+=`<div class="panel bssheet"><div class="bsshd"><b>Construire sur cette parcelle</b><button class="bsx" data-act="bssel:${bsSel}" aria-label="Fermer">×</button></div><div class="bslist">${Object.keys(BSB).filter(t=>t!=='centre').map(t=>{const d=BSB[t],c=bsCount(t),ok=d.a<=ag&&c<d.m;return `<div class="bsit${ok?'':' off'}"><div class="bsiti">${bsIco(t,1)}</div><div class="bsitb"><div class="bsitn"><b>${d.n}</b><span class="bstag">${d.a>ag?`🔒 ${BSAGE[d.a]}`:`${c}/${d.m}`}</span></div><small>${d.d}</small>${ok?bsNeeds(t,0):''}</div>${ok?`<button class="bsbtn" data-act="bsbuild:${bsSel}:${t}"${job?' disabled':''} aria-label="Construire ${d.n}">＋</button>`:''}</div>`}).join('')}</div></div>`}}
- if(L>=5){h+=`<div class="panel"><b>Doctrine de défense</b>${B.doc?`<p>${BSDOC[B.doc][2]} <b>${BSDOC[B.doc][0]}</b> · ${BSDOC[B.doc][1]}</p>`:`<p class="mut">Ton Centre a atteint l’âge Forteresse : choisis un style de défense. Ce choix est définitif.</p><div class="bsdoc">${Object.keys(BSDOC).map(k=>`<button data-act="bsdoc:${k}"><span>${BSDOC[k][2]}</span><b>${BSDOC[k][0]}</b><small>${BSDOC[k][1]}</small></button>`).join('')}</div>`}</div>`}
+ if(L>=5){h+=`<div class="panel"><b>Doctrine de défense</b>${B.doc?`<div class="bsdocon"><img src="art/bas/doc-${B.doc}.webp" alt=""><p><b>${BSDOC[B.doc][0]}</b><br><small class="mut">${BSDOC[B.doc][1]}</small></p></div>`:`<p class="mut">Ton Centre a atteint l’âge Forteresse : choisis un style de défense. Ce choix est définitif.</p><div class="bsdoc">${Object.keys(BSDOC).map(k=>`<button data-act="bsdoc:${k}"><img src="art/bas/doc-${k}.webp" alt=""><b>${BSDOC[k][0]}</b><small>${BSDOC[k][1]}</small></button>`).join('')}</div>`}</div>`}
  h+=`<div class="panel"><b>Défense actuelle</b><div class="bsst">${[['PV',D.hp],['Bouclier',D.sh],['Tirs / manche',D.dmg+D.tesla],['Mortier',D.mort],['Canon orbital',D.orb]].map(([n,v])=>`<span><small>${n}</small><b>${fmt(v)}</b></span>`).join('')}${[['Anti-drones',D.aa],['Mines',D.mi],['Coffre',D.vault],['Réparation',D.rep],['Leurres',D.decoy]].map(([n,v])=>`<span><small>${n}</small><b>${Math.round(v)} %</b></span>`).join('')}</div>
  <p class="mut">Garnison : ×${D.gm.toFixed(2)} sur toute la défense. Recherches de défense au laboratoire : remparts +${Math.round(R('bhp'))} %, tourelles +${Math.round(R('bdmg'))} %, bouclier +${Math.round(R('bsh'))} %.</p>
  <div class="bstest">${BSBOT.map(b=>`<button class="btn ghost" data-act="bstest:${b.id}">Tester contre ${b.n}</button>`).join('')}</div></div>`;
@@ -3533,7 +3534,7 @@ function c3build(b){
   g.add(pad);return {pad,ring,plus,big,obj:null,key:''}});
  /* drones */
  const dm=new THREE.MeshStandardMaterial({color:'#cfd6e4',metalness:.7,roughness:.3,emissive:'#5fd9ff',emissiveIntensity:.6});
- for(let k=0;k<5;k++){const d=new THREE.Mesh(new THREE.OctahedronGeometry(.16,0),dm);d.scale.set(1.6,.6,1.6);g.add(d);C.drones.push({m:d,a:0,b:0,t:rnd(),sp:.12+rnd()*.1,h:2+rnd()*1.5})}
+ const dtx=new THREE.TextureLoader().load('art/misc/drone.webp');dtx.encoding=THREE.sRGBEncoding;for(let k=0;k<5;k++){const d=new THREE.Sprite(new THREE.SpriteMaterial({map:dtx,transparent:true,depthWrite:false}));d.scale.set(.75,.75,1);g.add(d);C.drones.push({m:d,a:0,b:0,t:rnd(),sp:.12+rnd()*.1,h:2+rnd()*1.5})}
 }
 function c3tex(u,cb){const C=C3;if(C.tex[u])return C.tex[u];const img=SPRC[u]||(SPRC[u]=Object.assign(new Image(),{src:u}));
  const t=new THREE.Texture(img);t.encoding=THREE.sRGBEncoding;t.cc={ok:false};const go=()=>{t.needsUpdate=true;t.cc.ok=true;t.cc.w=img.naturalWidth;t.cc.h=img.naturalHeight};
@@ -3783,7 +3784,7 @@ function buildShipFx(pos){
  for(const[x,r]of[[-.25,.5],[.3,.46]]){const t=add(new THREE.Mesh(new THREE.TorusGeometry(r,.007,6,72),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.8,blending:AB,depthWrite:false})),4,'ring','col');t.position.x=x;t.rotation.y=Math.PI/2}
  
  for(let k=0;k<2;k++){const d=add(new THREE.Group(),5,'esc');d.userData.k=k;
-  d.add(new THREE.Mesh(new THREE.OctahedronGeometry(.065),new THREE.MeshStandardMaterial({color:0xe6ecf6,metalness:.5,roughness:.3,emissive:0x3a6f9a,emissiveIntensity:.8})));const gl=spr(.2);gl.material.color.setHex(0xffffff);d.add(gl)}
+  {const tx=new THREE.TextureLoader().load('art/misc/drone.webp');tx.encoding=THREE.sRGBEncoding;const ds=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));ds.scale.set(.32,.32,1);d.add(ds)}const gl=spr(.2);gl.material.color.setHex(0xffffff);d.add(gl)}
  const N=180,pp=new Float32Array(N*3);for(let i=0;i<N;i++){const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),r=.95+Math.random()*.35;pp[i*3]=Math.cos(a)*Math.sin(b)*r*1.15;pp[i*3+1]=Math.cos(b)*r*.55;pp[i*3+2]=Math.sin(a)*Math.sin(b)*r*.7}
  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
  add(new THREE.Points(pg,new THREE.PointsMaterial({map:tex,color:0xffffff,size:.045,transparent:true,blending:AB,depthWrite:false})),6,'aura','gold');
