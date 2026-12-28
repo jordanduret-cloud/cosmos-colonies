@@ -3073,7 +3073,7 @@ function render(){if(view==='dev'&&!devOk())view='opts';collCheck();shopInit();t
  const sh=$('#sheet');sh.hidden=!(sys&&lockSel);if(!sh.hidden)$('#sheetBody').innerHTML=vLock();
  if(view!=='dev'&&!inCol(BODIES.findIndex(b=>b.id===shipSel)))shipSel='terre';
  if(view==='ship'||view==='dev')mountShip();
- if(view==='dev'){try{syncShip()}catch(e){}}
+ if(view==='dev'||view==='ship'){try{syncShip()}catch(e){}}
  {const T={sys:['CARTE STELLAIRE','SYSTÈME'],col:[S.pseudo?`CMDT ${S.pseudo.toUpperCase()} · COLONIE`:'CMDT · COLONIE',`COLONIE ${BY[sel].name.toUpperCase()}`],ship:[`CHANTIER ORBITAL · ${BY[shipSel].name.toUpperCase()}`,'ATELIER'],dev:['OUTILS','DÉVELOPPEMENT'],crew:['REGISTRE DE BORD','ÉQUIPAGE'],packs:['COMPTOIR','BOUTIQUE'],evt:['ÉVÉNEMENT EN COURS','ÉVÉNEMENT'],opts:['INVENTAIRE','STOCKS'],lab:['LABORATOIRE','RECHERCHE'],army:['TROUPES','RECRUTEMENT']}[view]||['COSMOS','COLONIES'];$('#hudK').textContent=T[0];$('#hudT').textContent=T[1];const wc=view==='col';document.body.classList.toggle('wcol',wc);if(wc){document.body.style.setProperty('--wc',wcol(sel));document.body.style.setProperty('--wr',wrgb(sel))}}
  S.mast=S.mast||{};for(const k of colIdx()){const b=BODIES[k];if(!S.mast[b.id]&&mastered(b.id)){S.mast[b.id]=1;S.shards+=75;S.gold+=5000;save();setTimeout(()=>toast(`${b.name} maîtrisée ! Production ×1,5 sur ce monde, +5 % partout · +75 éclats · +5 000 or`),300);if(b.id==='saru')setTimeout(()=>toast('Kōzan est maîtrisée : le Pack du Shogunat est disponible dans la Boutique !'),4500);if(b.id==='sable'||b.id==='rebut')setTimeout(()=>toast(`${b.name} est maîtrisée : le ${HWI[b.id].pack} est disponible dans la Boutique !`),4500)}}
  S.spw=S.spw||{};if(!S.spw.saru&&mastered('terre')){S.spw.saru=1;colOf('saru');S.res.bambou=(S.res.bambou||0)+1500;S.res.jade=(S.res.jade||0)+1000;S.gold+=1000;save();setTimeout(()=>{toast('Un passage s’ouvre derrière Neptune… La Planète des Singes, Kōzan, rejoint tes colonies !');try{kzShow()}catch(e){}},1200);try{syncLocks()}catch(e){}}
@@ -3681,7 +3681,7 @@ function initShip(){
  for(const s of[-1,1])add(g,box(1.1,.34,.34,dark,.2,-.46,s*.62),3);
  g=part('bouclier');
  for(const s of[-1,1]){m=cone(.07,.5,gold);m.position.set(.7,.6,s*.3);add(g,m);add(g,sph(.07,cy,.7,.88,s*.3),1,{glow:1})}
- m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,2),new THREE.MeshBasicMaterial({color:0x5fd9ff,wireframe:true,transparent:true,opacity:.13}));m.scale.set(3.6,1.6,2.6);m.position.x=-.3;add(g,m,1,{glow:1});
+ 
  g=part('nav');
  add(g,cyl(.03,.03,.7,dark,.2,.72,0));
  m=new THREE.Mesh(new THREE.SphereGeometry(.3,16,8,0,6.2832,0,1.1),dish);m.rotation.set(Math.PI,0,.4);m.position.set(.2,1.36,0);add(g,m);
@@ -3723,22 +3723,23 @@ function loadShip(){const nm=shipMName(shipSel);if(shipBusy===nm||(shipName===nm
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setIndex(new THREE.BufferAttribute(idxOf(j),1));
   geo.setAttribute('uv',new THREE.BufferAttribute(b64(j.uv,Uint16Array),2,true));geo.setAttribute('normal',new THREE.BufferAttribute(b64(j.nrm,Int8Array),3,true));
   const tx=new THREE.TextureLoader().load(j.tex);tx.flipY=false;tx.anisotropy=4;
-  shipMat=new THREE.ShaderMaterial({uniforms:{map:{value:tx},uB:{value:[0,0,0,0,0,0]},uT:{value:0},uJob:{value:-1},uLv:{value:0},uC:{value:new THREE.Color(0x5fd9ff)}},
+  shipMat=new THREE.ShaderMaterial({uniforms:{map:{value:tx},uMin:{value:new THREE.Vector3(...j.min)},uMax:{value:new THREE.Vector3(...j.max)},uB:{value:[0,0,0,0,0,0]},uT:{value:0},uJob:{value:-1},uLv:{value:0},uC:{value:new THREE.Color(0x5fd9ff)}},
    vertexShader:'varying vec2 vUv;varying vec3 vN;varying vec3 vV;varying vec3 vP;void main(){vUv=uv;vP=position;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.0);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
    fragmentShader:`uniform sampler2D map;uniform float uB[6];uniform float uT;uniform float uJob;uniform float uLv;uniform vec3 uC;varying vec2 vUv;varying vec3 vN;varying vec3 vV;varying vec3 vP;
-float part(vec3 p){
- if(abs(p.x-0.145)<0.075&&length(vec2(p.y+0.04,p.z))>0.24)return 2.0;
- if(p.x>0.42&&abs(p.z)>0.27)return 1.0;
- if(p.y>0.2&&p.x>0.2&&p.x<0.44&&abs(p.z)<0.15)return 5.0;
- if(p.x>0.44&&p.y>0.1&&abs(p.z)<0.27)return 4.0;
- if(p.y<-0.24&&p.x>-0.2&&p.x<0.06&&abs(p.z)<0.15)return 3.0;
+uniform vec3 uMin;uniform vec3 uMax;
+float part(vec3 p){vec3 q=(p-uMin)/max(uMax-uMin,vec3(1e-4));float nz=abs(q.z*2.0-1.0);
+ if(q.x>0.84)return 1.0;
+ if(nz>0.58&&q.x>0.25)return 4.0;
+ if(q.y>0.72&&q.x<0.6)return 5.0;
+ if(q.x>0.56&&nz<0.55)return 2.0;
+ if(q.y<0.32&&q.x>0.18&&q.x<0.62)return 3.0;
  return 0.0;}
 void main(){float id=part(vP);float b=0.0;for(int i=0;i<6;i++){if(abs(float(i)-id)<0.5)b=uB[i];}
  vec3 n=normalize(vN);float fr=pow(1.0-abs(dot(n,normalize(vV))),2.0);
  if(b>0.5){vec3 c=texture2D(map,vUv).rgb;float l=0.5+0.75*max(dot(n,normalize(vec3(0.4,0.7,0.6))),0.0);vec3 col=c*l+vec3(0.25,0.6,0.8)*fr*0.3;if(uLv>2.5){float ln=step(0.968,fract(vP.x*15.0-uT*0.5))*(0.6+0.4*sin(uT*3.0+vP.z*20.0));col+=uC*(fr*0.9+ln*1.2);}if(uLv>4.5)col+=uC*0.1*(0.6+0.4*sin(uT*2.2));if(uLv>5.5)col=mix(col,col*vec3(1.12,1.0,0.78)+vec3(0.35,0.24,0.04)*fr*1.6,0.65);gl_FragColor=vec4(col,1.0);}
- else{float job=abs(uJob-id)<0.5?1.0:0.0;float pulse=job>0.5?0.75+0.25*sin(uT*6.0):1.0;
+ else{float job=abs(uJob-id)<0.5?1.0:0.0;float pulse=job>0.5?0.8+0.35*sin(uT*6.0):0.85+0.25*sin(uT*2.5+id);
   vec3 hc=mix(vec3(0.3,0.85,1.0),vec3(1.0,0.71,0.28),job);vec3 c=texture2D(map,vUv).rgb;float g=dot(c,vec3(0.3,0.59,0.11));
-  float l=0.55+0.6*max(dot(n,normalize(vec3(0.4,0.7,0.6))),0.0);vec3 col=mix(vec3(g),hc,0.45)*l*0.85+hc*fr*0.55;
+  float l=0.55+0.6*max(dot(n,normalize(vec3(0.4,0.7,0.6))),0.0);vec3 col=mix(vec3(g),hc,0.55)*l*0.9+hc*fr*1.1+hc*0.12;
   col+=hc*0.12*step(0.97,fract(vP.x*10.0-uT*0.35));gl_FragColor=vec4(col*pulse,1.0);}}`});
   if(shipModel){ship.remove(shipModel);shipModel.traverse(o=>{if(o.geometry)o.geometry.dispose()})}shipName=nm;shipBusy='';
   const m=new THREE.Mesh(geo,shipMat),K=3.3;shipModel=new THREE.Group();shipModel.scale.setScalar(K);shipModel.add(m);shipModel.add(buildShipFx(pos));
@@ -3780,7 +3781,7 @@ function buildShipFx(pos){
   fl.rotation.z=Math.PI/2;fl.position.set(n[0]+.02,n[1],n[2])});
  for(const i of[izmax,izmin]){const l=add(spr(.1),2,'blink',i===izmax?null:'col');l.position.set(pos[i],pos[i+1],pos[i+2])}
  for(const[x,r]of[[-.25,.5],[.3,.46]]){const t=add(new THREE.Mesh(new THREE.TorusGeometry(r,.007,6,72),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.8,blending:AB,depthWrite:false})),4,'ring','col');t.position.x=x;t.rotation.y=Math.PI/2}
- const sh=add(new THREE.Mesh(new THREE.IcosahedronGeometry(1,2),new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.06,blending:AB,depthWrite:false})),5,'shield','col');sh.scale.set(1.2,.62,.78);
+ 
  for(let k=0;k<2;k++){const d=add(new THREE.Group(),5,'esc');d.userData.k=k;
   d.add(new THREE.Mesh(new THREE.OctahedronGeometry(.065),new THREE.MeshStandardMaterial({color:0xe6ecf6,metalness:.5,roughness:.3,emissive:0x3a6f9a,emissiveIntensity:.8})));const gl=spr(.2);gl.material.color.setHex(0xffffff);d.add(gl)}
  const N=180,pp=new Float32Array(N*3);for(let i=0;i<N;i++){const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),r=.95+Math.random()*.35;pp[i*3]=Math.cos(a)*Math.sin(b)*r*1.15;pp[i*3+1]=Math.cos(b)*r*.55;pp[i*3+2]=Math.sin(a)*Math.sin(b)*r*.7}
