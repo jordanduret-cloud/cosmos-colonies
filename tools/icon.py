@@ -9,6 +9,6 @@ for i,(ev,ty,st) in enumerate(plan):
     if d<=today<d+datetime.timedelta(days=days): cur=ev
 base=f'icon-{cur}' if cur else 'icon2'
 m=json.load(open('manifest.json',encoding='utf-8'))
-m['icons']=[{"src":f"{base}-192.png","sizes":"192x192","type":"image/png"},{"src":f"{base}-512.png","sizes":"512x512","type":"image/png"}]
+m['icons']=[{"src":f"{base}-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":f"{base}-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":f"{base}-mask-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]
 json.dump(m,open('manifest.json','w',encoding='utf-8'),indent=1,ensure_ascii=False)
 print('icône :',base)
