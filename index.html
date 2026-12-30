@@ -1835,7 +1835,7 @@ const bIdx=id=>BODIES.findIndex(b=>b.id===id),oBase=id=>15*Math.pow(1.65,wIdx(id
 const upw=u=>UNITS[u].pw*(1+R(u==='drone'?'dpow':'spow')/100)*(1+(bonus('ship','army')+R('apow')+CB('army'))/100);
 const tPow=army=>Object.keys(army).reduce((a,u)=>a+(UNITS[u]?(army[u]||0)*upw(u):0),0);
 const GIMG=new Set(['sable','rebut','saru','terre','lune','mars','proxima','charon','pluton','triton','titania','eris','encelade','titan','callisto','ganymede','europe','io','ceres','vesta','mercure','venus','phobos','tr1b','tr1c','tr1d','tr1e','tr1f','tr1g','tr1h']);
-const gWeak=id=>{const i=bIdx(id);return i?'u_'+BODIES[i-1].id:'drone'};
+const gWeak=id=>{const i=bIdx(id),me=BODIES[i],hw=me&&me.sp&&!me.sat,t8=bIdx('tr1h');for(let j=i-1;j>=0;j--){const x=BODIES[j];if(x.sat)continue;if(hw&&!x.sp&&j>t8)continue;if(UNITS['u_'+x.id])return 'u_'+x.id}return 'drone'};
 /* gardiens : environ 10 assauts avec une bonne composition ; pertes réduites si on envoie son point faible */
 const gHP=id=>Math.round(5000*Math.pow(1.65,wIdx(id))*(BY[id]&&BY[id].sp?4:1));
 const GRW=2.5,gMax=w=>Math.round(gHP(w)*2);
@@ -1929,7 +1929,7 @@ function opsPanel(b){if(S.unlocked<3)return `<div class="panel ops lockp"><b>�
  <div class="cmdstrip"><button class="cmdc none${opCmd[w]?'':' on'}" data-act="opcmd:${w}:" aria-pressed="${!opCmd[w]}">Aucun</button>${own.map(c=>`<button class="cmdc${opCmd[w]===c.id?' on':''}${TAL[c.id]?' tl':''}" style="--rc:${RCOL[c.rar]}" data-act="opcmd:${w}:${c.id}" aria-pressed="${opCmd[w]===c.id}" aria-label="${c.n}, ${RAR[c.rar]} niveau ${lvlOf(c.id)}">${c.art?`<img src="${c.art}" alt="" loading="lazy">`:NOART}<i>${RAR[c.rar]}</i><span>${c.n.split(' ')[0]}</span><small class="cmt">${MET[metOf(c)]}</small><em>${lvlOf(c.id)}</em></button>`).join('')}</div>
  ${opCmd[w]?`<p class="mut">Bonus du commandant : butin +${Math.round((gm-1)*100)} %, pertes −${Math.round((1-lm)*100)} % · métier : ${MET[metOf(cm)].toLowerCase()}.</p>`:''}${cm&&TAL[cm.id]?`<p class="otal"><b>Talent · ${TAL[cm.id][0]}</b> ${TAL[cm.id][1]}</p>`:''}`;
  h+=dqHTML();
- if(S.unlocked<4)h+=`<p class="lockp mut">🔒 Gardiens : se débloquent au 4ᵉ monde atteint.</p>`;else{
+ if(b.sat){}else if(S.unlocked<4)h+=`<p class="lockp mut">🔒 Gardiens : se débloquent au 4ᵉ monde atteint.</p>`;else{
  const B=gBoss(w),hp=B.hp,dead=B.dead,run=S.ops.find(o=>o.k==='boss'&&o.w===w),wk=gWeak(w);
  h+=`<div class="gard${dead?' dead':''}" style="--gc:${b.col}">${GIMG.has(w)?`<button class="gimg" data-act="gfull:${w}" aria-label="Voir ${GARD[w][0]} en grand"><img src="art/gardiens/${w}.webp" alt="" loading="lazy"></button>`:`<div class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3 6 6 1-4.5 4.3 1 6.2L12 16.8 6.5 19.5l1-6.2L3 9l6-1z"/></svg></div>`}<div class="gt"><small>GARDIEN DE ${b.name.toUpperCase()}</small><b>${GARD[w][0]}</b><span>${GARD[w][1]}</span>
  ${dead?`<em>Vaincu · trophée : +15 % de production ici</em>`:`</div><div class="gfoot"><div class="hp"><i style="width:${Math.max(1,hp/gMax(w)*100)}%"></i></div><span class="mut">${fmt(hp)} / ${fmt(gMax(w))} PV · point faible : ${UNITS[wk].n.toLowerCase()} (dégâts ×2,5) · à chaque assaut : éclats selon les dégâts · victoire : 120 éclats, beaucoup d’or et de ressources, packs gratuits rechargés, trophée +15 % de production</span>
