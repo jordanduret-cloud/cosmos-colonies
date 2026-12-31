@@ -1,5 +1,5 @@
 /* Cosmos Colonies : met en cache les images et modèles pour un chargement rapide et un usage hors ligne */
-const V='cc-v212';
+const V='cc-v213';
 /* les images et modèles 3D gardent leur propre cache d'une version à l'autre : une mise à jour ne fait plus tout retélécharger.
    Chaque image servie depuis le cache est revérifiée en arrière-plan (requête conditionnelle), donc une image remplacée se met à jour au chargement suivant. */
 const ART='cc-art-1';
