@@ -3072,7 +3072,7 @@ let opMetF='';const MET={pil:'Pilote',ing:'Ingénieur',sci:'Savant',cmb:'Combatt
 const MRX=[['neg',/marchand|contrebandier|courtier|comptable|messag|seigneur du marché|changeur|appelle les épaves|couturi/],
  ['sci',/géolog|archiv|ia ancienne|alchim|botan|écouteuse|prêtresse|chaman|hydropon|symbiote|jardin|stratège|rêve|étoile|reine|souveraine|berceur|tisseu|chanteuse|buveuse|entité|feu bleu/],
  ['pil',/pilote|navig|amiral|flotte|coursier|convoy|traîneuse|dérive|passeur|courants/],
- ['chs',/éclaireu|traqu|crevasse|dresseuse|dépeceuse|pêcheuse|prospect|cueill|œufs|chevaucheuse/],
+ ['chs',/éclaireu|traqu|crevasse|dresseuse|dépeceuse|pêcheuse|prospect|cueill|œufs|chevaucheuse|chasseu|archè|archer|guetteu|veilleu|vigie|sentinelle|espion|pisteu|cartograph|explorat|infiltr|assassin|ombre|héraut/],
  ['ing',/mécan|ingénieur|architecte|soudeu|chantier|contremaître|fondeu|forge|plieur|robot|docker|briseuse|logisticien|forage|foreuse|terrassement|mineur|mues|statue|apprenti/]];
 const metOf=c=>{if(!c)return null;const j=c.job.toLowerCase();const m=MRX.find(([,r])=>r.test(j));return m?m[0]:'cmb'};
 const MJOB=[['ing','chs'],['cmb','chs'],['sci','ing'],['pil','neg'],['chs','cmb'],['pil','sci']];
