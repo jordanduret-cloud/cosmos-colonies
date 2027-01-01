@@ -1853,9 +1853,13 @@ const gLoss=(w,send,lm)=>.16*(1-.7*gWeakShare(w,send))*lm;
 const cmdBusy=()=>new Set(S.ops.map(o=>o.cmd).filter(Boolean));
 const cmdM=id=>{const ch=id&&CHARS.find(c=>c.id===id);if(!ch)return[1,1];const r=RORD.indexOf(ch.rar),l=lvlOf(id);return[1+r*.1+l*.02,Math.max(.4,1-r*.07-l*.015)]};
 let opCmd={};
-function oGen(w){const t=Math.floor(Math.random()*OPT.length),[h,f]=ODUR[Math.floor(Math.random()*ODUR.length)],i=bIdx(w);
+function oGen(w){const t=Math.floor(Math.random()*OPT.length),[h,f]=ODUR[Math.floor(Math.random()*ODUR.length)],i=wIdx(w);
  const o={t,h,pw:Math.ceil(oBase(w)*f*(.9+Math.random()*.2)),gold:Math.round(150*GU()*(1+.05*i)*h*(.9+Math.random()*.3)),res:Math.round(h*Math.max(...BY[w].res.map(r=>rate(r)),60*Math.pow(1.4,i))*.7),sh:Math.round(h*.7)+(Math.random()<.2?1:0),pk:h>=4&&Math.random()<.2};if(Math.random()<.3){o.jb=MJOB[t][Math.floor(Math.random()*2)];o.gold*=2;o.res*=2;o.sh*=2}return o}
-function oSlots(w){const e=S.exp[w]||(S.exp[w]={g:0,m:[]}),t=now();if(t-e.g>ORENEW){e.g=t;e.m=e.m.map((m,k)=>m&&m.run?m:oGen(w))}while(e.m.length<3)e.m.push(oGen(w));e.m=e.m.map(m=>m||oGen(w));return e.m}
+/* correctif : les missions des mondes cachés avaient été calculées avec un mauvais rang de monde (gains énormes) */
+function fixHWops(){if(S.fixHW1)return;S.fixHW1=1;const cap=(w,m)=>{const i=wIdx(w),g=Math.round(150*GU()*(1+.05*i)*m.h*1.2*(m.jb?2:1)),r=Math.round(m.h*Math.max(...BY[w].res.map(x=>rate(x)),60*Math.pow(1.4,i))*.7*(m.jb?2:1));m.gold=Math.min(m.gold,g);m.res=Math.min(m.res,r)};
+ for(const w in S.exp||{}){if(!BY[w]||!BY[w].sp)continue;(S.exp[w].m||[]).forEach(m=>{if(m)cap(w,m)})}
+ (S.ops||[]).forEach(o=>{if(o.k==='exp'&&BY[o.w]&&BY[o.w].sp&&o.m)cap(o.w,o.m)})}
+function oSlots(w){fixHWops();const e=S.exp[w]||(S.exp[w]={g:0,m:[]}),t=now();if(t-e.g>ORENEW){e.g=t;e.m=e.m.map((m,k)=>m&&m.run?m:oGen(w))}while(e.m.length<3)e.m.push(oGen(w));e.m=e.m.map(m=>m||oGen(w));return e.m}
 /* affinités : chaque type de mission favorise certaines troupes */
 const OAFF=[{drone:1.5,soldat:.8,spec:1,home:1},{soldat:1.4,drone:1,spec:1.1,home:1.1},{soldat:.8,drone:1,spec:1.2,home:1.6},{soldat:1.2,drone:1.2,spec:1,home:1},{soldat:1.1,drone:.8,spec:1.3,home:1.3},{drone:1.4,soldat:1,spec:1,home:1}];
 const affOf=(c,u)=>{if(c.kind==='boss')return u===gWeak(c.w)?2.5:1;const a=OAFF[c.m.t];return u==='soldat'||u==='drone'?a[u]:UNITS[u].home===c.w?a.home:a.spec};
@@ -1895,7 +1899,7 @@ function compGo(){const c=comp,w=c.w,send={};for(const u in c.sel){const n=Math.
 function takeTroops(need){const av=tPow(S.army);if(av<need)return null;const r=Math.min(1,need/av),send={};let got=0;
  for(const u in S.army){const n=Math.min(S.army[u]||0,Math.ceil((S.army[u]||0)*r));if(n>0){send[u]=n;got+=n*upw(u)}}
  for(const u in send)S.army[u]-=send[u];return send}
-function opResolve(o){const LU={},keep=(u,n)=>{S.army[u]=(S.army[u]||0)+n;LU[u]=(o.send[u]||0)-n};let lost=0,msg='';const RP={k:o.k,w:o.w,t:now(),send:Object.assign({},o.send),cmd:o.cmd||null,lu:LU};
+function opResolve(o){fixHWops();const LU={},keep=(u,n)=>{S.army[u]=(S.army[u]||0)+n;LU[u]=(o.send[u]||0)-n};let lost=0,msg='';const RP={k:o.k,w:o.w,t:now(),send:Object.assign({},o.send),cmd:o.cmd||null,lu:LU};
  const T=tx(o.cmd),LX=T.loss*(1-CB('loss')/100),SX=T.sh*(1+CB('shard')/100);
  if(o.k==='exp'){dqHit('exp');shopInit();if(Math.random()<.2){S.tk.m15++;msg+=' · +1 accélérateur 15 min';RP.tk=1}const[gm,lm]=cmdM(o.cmd),loss=o.loss*lm*LX;for(const u in o.send){const l=Math.round(o.send[u]*loss);lost+=l;keep(u,o.send[u]-l)}
   const m=o.m,g=Math.round(m.gold*gm*T.gold*(1+CB('gold')/100)),r=Math.round(m.res*gm*T.res),shx=Math.round(m.sh*SX),pk=m.pk||Math.random()<T.pk;S.gold+=g;BY[o.w].res.forEach(x=>S.res[x]=(S.res[x]||0)+r);S.shards=(S.shards||0)+shx;if(pk)S.packT=Math.max(S.packT-pkI(),now()-PKMAX*pkI());Object.assign(RP,{n:OPT[m.t][0],g,r,sh:shx,pk:!!pk});
@@ -1905,7 +1909,7 @@ function opResolve(o){const LU={},keep=(u,n)=>{S.army[u]=(S.army[u]||0)+n;LU[u]=
   const dmg=Math.round(Object.keys(o.send).reduce((a,u)=>a+o.send[u]*upw(u)*(u===wk?2.5:1),0)*gm*T.dmg*(B.hp>=gMax(o.w)?T.first:1)*(1+CB('gdmg')/100)*(o.ct?2:1));B.hp=Math.max(0,B.hp-dmg);
   const ls=gLoss(o.w,o.send,lm)*LX;for(const u in o.send){const l=Math.round(o.send[u]*ls);lost+=l;keep(u,o.send[u]-l)}
   const shp=Math.max(1,Math.round(dmg/gMax(o.w)*15*SX));S.shards=(S.shards||0)+shp;Object.assign(RP,{dmg,hp1:B.hp,sh:shp,ct:!!o.ct});
-  if(B.hp<=0&&!B.dead){B.dead=true;const wn=0;B.wins=1;if(RELIC[o.w]){S.relic=S.relic||{};if(!S.relic[o.w]){S.relic[o.w]=1;setTimeout(()=>toast(`Relique obtenue : ${RELIC[o.w][0]} ! Elle débloque les pièces du Mécatech en ${MATN[MATW[o.w]][0].toLowerCase()}.`),2500)}}const i=bIdx(o.w),gx=1+.6*wn,g=Math.round(20000*GU()*(1+.1*i)*gx),rr=Math.round(12*Math.max(...BY[o.w].res.map(r=>rate(r)),60*Math.pow(1.4,i))*gx);S.shards=(S.shards||0)+120+30*wn;S.gold+=g;BY[o.w].res.forEach(x=>S.res[x]=(S.res[x]||0)+rr);Object.assign(RP,{kill:1,g,r:rr,sh:shp+120+30*wn,pk:1});S.packT=Math.max(S.packT-PKMAX*pkI(),now()-PKMAX*pkI());msg=`♛ ${GARD[o.w][0]} est vaincu ! +120 éclats, +${fmt(g)} or, +${fmt(rr)} de chaque ressource, packs gratuits rechargés et trophée : +15 % de production sur ${BY[o.w].name}.`}
+  if(B.hp<=0&&!B.dead){B.dead=true;const wn=0;B.wins=1;if(RELIC[o.w]){S.relic=S.relic||{};if(!S.relic[o.w]){S.relic[o.w]=1;setTimeout(()=>toast(`Relique obtenue : ${RELIC[o.w][0]} ! Elle débloque les pièces du Mécatech en ${MATN[MATW[o.w]][0].toLowerCase()}.`),2500)}}const i=wIdx(o.w),gx=1+.6*wn,g=Math.round(20000*GU()*(1+.1*i)*gx),rr=Math.round(12*Math.max(...BY[o.w].res.map(r=>rate(r)),60*Math.pow(1.4,i))*gx);S.shards=(S.shards||0)+120+30*wn;S.gold+=g;BY[o.w].res.forEach(x=>S.res[x]=(S.res[x]||0)+rr);Object.assign(RP,{kill:1,g,r:rr,sh:shp+120+30*wn,pk:1});S.packT=Math.max(S.packT-PKMAX*pkI(),now()-PKMAX*pkI());msg=`♛ ${GARD[o.w][0]} est vaincu ! +120 éclats, +${fmt(g)} or, +${fmt(rr)} de chaque ressource, packs gratuits rechargés et trophée : +15 % de production sur ${BY[o.w].name}.`}
   else msg=`Assaut sur ${GARD[o.w][0]} : ${fmt(dmg)} dégâts (+${shp} éclats), il lui reste ${fmt(B.hp)} / ${fmt(gMax(o.w))}${lost?` · ${fmt(lost)} pertes`:''}`}
  RP.lost=lost;RP.msg=msg;(S.reps=S.reps||[]).unshift(RP);S.reps.length=Math.min(S.reps.length,12);(S.olog=S.olog||[]).unshift(msg);S.olog.length=Math.min(S.olog.length,4);return msg}
 const uSrc=u=>{const h=UNITS[u].home;return h&&TRP.has(h)?`src="art/troupes/${h}.webp"`:`src="art/misc/${h?'soldat':u}.webp"${h?` style="filter:hue-rotate(${UNITS[u].hue}deg) saturate(1.5) brightness(1.1)"`:''}`};
