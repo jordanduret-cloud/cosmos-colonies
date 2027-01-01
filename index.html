@@ -3668,7 +3668,7 @@ document.addEventListener('click',e=>{
 const gl=$('#gl'),renderer=new THREE.WebGLRenderer({canvas:gl,antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,5000);
-scene.add(new THREE.AmbientLight(0xffffff,.22));
+scene.add(new THREE.AmbientLight(0xffffff,.55));scene.add(new THREE.HemisphereLight(0xdfe8ff,0x1a1f33,.35));
 scene.add(new THREE.PointLight(0xfff2dd,1.9,0,0));
 function tex(b){const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');x.fillStyle=b.col;x.fillRect(0,0,256,128);
  if(b.bands)for(let y=0;y<128;y+=3+Math.random()*7){x.globalAlpha=.2+Math.random()*.45;x.fillStyle=Math.random()<.6?b.col2:'#000';x.fillRect(0,y,256,2+Math.random()*6)}
