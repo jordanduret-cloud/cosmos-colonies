@@ -1981,7 +1981,8 @@ const NEEDT=[0,25,400,3000,15000,80000],needPower=i=>Math.ceil((i<NEEDT.length?N
 /* premier monde d'un nouveau système : le vaisseau du monde précédent doit être au niveau maximum */
 const SYSN=new Set(['proxima','tr1b','aca','sirius','vega','betel','antares','rigel','aldeb','polaris','canopus','arctur','deneb']);
 const newSys=i=>!!(BODIES[i]&&SYSN.has(BODIES[i].id));
-const shipReq=i=>{const t=Math.min(PMAX-1,1+Math.floor((i-1)/4)),o=[{j:i-1,lv:newSys(i)?PMAX:t}];if(i>=2)o.push({j:i-2,lv:t+1});return o};
+/* le vaisseau du monde situé 5 étapes plus tôt doit être complet (niveau 6) : Vesta demande celui de Mars, Io celui de Cérès… */
+const shipReq=i=>{const t=Math.min(PMAX-1,1+Math.floor((i-1)/4)),o=[{j:i-1,lv:newSys(i)?PMAX:t}];if(i>=2)o.push({j:i-2,lv:t+1});if(i>=7&&BODIES[i-5]&&!BODIES[i-5].sp)o.push({j:i-5,lv:PMAX});return o};
 const shipOk=i=>shipReq(i).every(q=>shipLvl(BODIES[q.j].id)>=q.lv);
 const lotOf=(u,l)=>{const bo=R('lot')+(UNITS[u].home?RL(UNITS[u].home,'rec'):0),b=UNITS[u].lot*l;return Math.max(1,bo>0?Math.ceil(b*(1+bo/100)-1e-9):Math.round(b))};
 function accrue(dt){if(dt<=0)return;
